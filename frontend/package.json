@@ -1,0 +1,25 @@
+{
+  "name": "uoc-tinh-vat-tu-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Giao diện (PWA) hệ thống ước tính vật tư và chi phí xây dựng",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "antd": "^6.7.0",
+    "dayjs": "^1.11.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.2.1",
+    "vite": "^8.3.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

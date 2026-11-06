@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS nguoi_dung (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   ho_ten        TEXT NOT NULL,
   email         TEXT NOT NULL UNIQUE,
+  so_dien_thoai TEXT NOT NULL UNIQUE,   -- 10 chữ số, bắt đầu bằng 0
+  tinh_thanh    TEXT,
   mat_khau_hash TEXT NOT NULL,
   vai_tro       TEXT NOT NULL DEFAULT 'chu_thau' CHECK (vai_tro IN ('admin', 'chu_thau')),
   tao_luc       TEXT NOT NULL DEFAULT (datetime('now'))
