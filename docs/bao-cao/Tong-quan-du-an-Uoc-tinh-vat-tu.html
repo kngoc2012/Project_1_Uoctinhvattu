@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hệ thống Ước tính Vật tư và Chi phí Xây dựng</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm 16mm;
+    @bottom-left { content: "Hệ thống Ước tính Vật tư và Chi phí Xây dựng — Tổng quan đề tài"; font: 8pt Arial, sans-serif; color: #888; }
+    @bottom-right { content: "Trang " counter(page); font: 8pt Arial, sans-serif; color: #888; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, "Segoe UI", sans-serif; font-size: 10pt; line-height: 1.42; color: #222; margin: 0; }
+  h1 { color: #1f5fa8; font-size: 21pt; margin: 0 0 2pt; }
+  .sub { color: #666; font-size: 10.5pt; margin: 0 0 10pt; }
+  h2 { color: #1f5fa8; font-size: 14pt; margin: 14pt 0 5pt; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 9pt 0 4pt; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: #1f3864; color: #fff; text-align: left; padding: 4pt 6pt; font-weight: bold; }
+  td { border-bottom: 1px solid #d6dce6; padding: 3.5pt 6pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f7fb; }
+  figure { margin: 6pt 0 10pt; text-align: center; page-break-inside: avoid; }
+  figcaption { font-style: italic; color: #666; font-size: 8.5pt; margin-top: 3pt; }
+  svg { max-width: 100%; height: auto; }
+  .formula { background: #f4f7fb; border-left: 3px solid #1f5fa8; padding: 5pt 9pt; margin: 4pt 0 8pt; font-family: Consolas, monospace; font-size: 9.5pt; }
+  .note { color: #555; font-size: 9pt; }
+  .avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Hệ thống Ước tính Vật tư và Chi phí Xây dựng</h1>
+<p class="sub">Tổng quan đề tài Project I — Đại học Bách khoa Hà Nội · Sinh viên: [Họ tên] – [MSSV] · GVHD: [Tên giảng viên]</p>
+
+<p><b>Ý tưởng chính:</b> một ứng dụng web (PWA, cài được trên điện thoại như app) giúp chủ thầu nhà dân ước tính nhanh khối lượng vật tư (xi măng, cát, đá, gạch, thép…) và chi phí dự trù, thay cho việc tính tay. Lõi của hệ thống là <b>hai chế độ tính dùng chung một bộ dữ liệu định mức</b>: ước tính nhanh theo m² khi chưa có bản vẽ, và bóc tách chi tiết theo cấu kiện khi đã có bản vẽ. Mọi kết quả đều tất định (cùng đầu vào cho cùng đầu ra) và kiểm chứng được bằng số liệu công trình thật.</p>
+
+<figure>
+<svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a78b0"/></marker></defs>
+  <g fill="#dbe8f6" stroke="#4a78b0" stroke-width="1.2">
+    <rect x="8" y="10" width="124" height="58" rx="6"/><rect x="154" y="10" width="124" height="58" rx="6"/><rect x="300" y="10" width="124" height="58" rx="6"/><rect x="446" y="10" width="124" height="58" rx="6"/><rect x="592" y="10" width="124" height="58" rx="6"/>
+  </g>
+  <g stroke="#4a78b0" stroke-width="1.2" marker-end="url(#a1)"><line x1="132" y1="39" x2="152" y2="39"/><line x1="278" y1="39" x2="298" y2="39"/><line x1="424" y1="39" x2="444" y2="39"/><line x1="570" y1="39" x2="590" y2="39"/></g>
+  <g text-anchor="middle" font-weight="bold" fill="#1f3864">
+    <text x="70" y="32">1. Tạo công trình</text>
+    <text x="216" y="32">2. Ước tính nhanh</text><text x="216" y="45">theo m²</text>
+    <text x="362" y="32">3. Nhập hạng mục</text><text x="362" y="45">&amp; cấu kiện</text>
+    <text x="508" y="32">4. Tổng hợp vật tư</text><text x="508" y="45">&amp; chi phí</text>
+    <text x="654" y="32">5. Xuất báo giá</text><text x="654" y="45">&amp; danh sách mua</text>
+  </g>
+  <g text-anchor="middle" font-style="italic" font-size="9" fill="#555">
+    <text x="70" y="60">Chủ thầu</text><text x="216" y="60">Chủ thầu</text><text x="362" y="60">Chủ thầu</text><text x="508" y="60">Hệ thống</text><text x="654" y="60">Chủ thầu → Khách</text>
+  </g>
+  <g stroke="#d9534f" stroke-dasharray="3 2" stroke-width="1"><line x1="70" y1="68" x2="70" y2="88"/><line x1="216" y1="68" x2="216" y2="88"/><line x1="362" y1="68" x2="362" y2="88"/><line x1="508" y1="68" x2="508" y2="88"/><line x1="654" y1="68" x2="654" y2="88"/></g>
+  <g fill="#fdecea" stroke="#d9534f" stroke-dasharray="3 2" stroke-width="1">
+    <rect x="18" y="88" width="104" height="40" rx="5"/><rect x="164" y="88" width="104" height="40" rx="5"/><rect x="310" y="88" width="104" height="40" rx="5"/><rect x="456" y="88" width="104" height="40" rx="5"/><rect x="602" y="88" width="104" height="40" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-size="9" fill="#a33">
+    <text x="70" y="104">Diện tích &gt; 0</text><text x="70" y="117">số tầng 1–5</text>
+    <text x="216" y="104">Hệ số theo loại</text><text x="216" y="117">móng, mái</text>
+    <text x="362" y="104">Kích thước &gt; 0</text><text x="362" y="117">cửa &lt; diện tích tường</text>
+    <text x="508" y="104">Cộng hao hụt</text><text x="508" y="117">0–10% mỗi vật tư</text>
+    <text x="654" y="104">Đơn giá theo</text><text x="654" y="117">ngày hiệu lực</text>
+  </g>
+</svg>
+<figcaption>Hình 1. Quy trình nghiệp vụ 5 bước; ô đỏ là luật kiểm tra ở từng bước</figcaption>
+</figure>
+
+<h2>1. Vấn đề đặt ra và bài toán giải quyết</h2>
+<ul>
+  <li><b>Tính tay mất thời gian:</b> mỗi công trình mất vài giờ đến vài ngày để bóc tách và cộng dồn vật tư trên giấy hoặc Excel tự lập.</li>
+  <li><b>Dễ sai sót:</b> hàng trăm phép nhân, cộng từ nhiều cấu kiện; sai một con số là lệch cả báo giá.</li>
+  <li><b>Giá vật liệu biến động:</b> mỗi lần giá đổi phải tính lại từ đầu.</li>
+  <li><b>Không lưu trữ có hệ thống:</b> khó tham khảo công trình cũ, khó so sánh phương án.</li>
+  <li><b>Phần mềm dự toán chuyên nghiệp đắt và phức tạp:</b> dành cho kỹ sư dự toán, không hợp với chủ thầu nhà dân.</li>
+</ul>
+<p><b>Bài toán:</b> xây dựng hệ thống nhận thông số công trình (diện tích hoặc kích thước cấu kiện), tự nhân với định mức vật tư của Bộ Xây dựng và đơn giá hiện hành, cho ra danh sách vật tư cần mua và chi phí dự trù; người dùng tự cập nhật được định mức và giá. Ý tưởng xuất phát từ công việc thực tế của bố sinh viên, một chủ thầu xây nhà dân đang phải tính tay.</p>
+
+<h2>2. Input</h2>
+<table>
+  <tr><th style="width:24%">Dữ liệu đầu vào</th><th style="width:16%">Người nhập</th><th>Nội dung chính</th></tr>
+  <tr><td>Thông tin công trình</td><td>Chủ thầu</td><td>Tên, chủ nhà, địa chỉ, kích thước đất, số tầng, trạng thái</td></tr>
+  <tr><td>Thông số ước tính nhanh</td><td>Chủ thầu</td><td>Diện tích mỗi sàn, loại móng (đơn / băng / cọc), loại mái (tôn / BTCT / ngói), tầng hầm, tum, gói thi công (thô / trọn gói), mức vật liệu</td></tr>
+  <tr><td>Hạng mục &amp; cấu kiện</td><td>Chủ thầu</td><td>Móng, cột, dầm, sàn, tường, cầu thang, hoàn thiện: kích thước (dài, rộng, cao), số lượng, mác bê tông, loại gạch, diện tích cửa trừ ra</td></tr>
+  <tr><td>Định mức vật tư</td><td>Admin / Chủ thầu</td><td>Công tác (VD: bê tông M250 đá 1×2) → lượng từng vật tư trên 1 đơn vị; nguồn: định mức Bộ Xây dựng, hiệu chỉnh theo kinh nghiệm</td></tr>
+  <tr><td>Đơn giá vật tư</td><td>Chủ thầu</td><td>Giá, ngày áp dụng, nhà cung cấp; tham khảo công bố giá của Sở Xây dựng Hà Nội</td></tr>
+  <tr><td>Hệ số quy đổi &amp; đơn giá/m²</td><td>Chủ thầu</td><td>Hệ số móng, mái, tầng hầm; đơn giá/m² theo gói; tỷ lệ hao hụt từng vật tư</td></tr>
+  <tr><td>Tài khoản</td><td>Admin</td><td>Thông tin người dùng và vai trò</td></tr>
+</table>
+
+<h2>3. Output</h2>
+<table>
+  <tr><th style="width:24%">Đầu ra</th><th style="width:16%">Dành cho</th><th>Mô tả</th></tr>
+  <tr><td>Kết quả ước tính nhanh</td><td>Chủ thầu, Khách</td><td>Diện tích quy đổi từng phần, tổng chi phí dự kiến, vật tư chính sơ bộ (VD: 400 m² × 4 triệu = 1,6 tỷ)</td></tr>
+  <tr><td>Bảng khối lượng</td><td>Chủ thầu</td><td>Khối lượng từng cấu kiện theo hạng mục: m³ bê tông, kg thép, m² ván khuôn, m² tường</td></tr>
+  <tr><td>Bảng tổng hợp vật tư</td><td>Chủ thầu, cửa hàng VLXD</td><td>Vật tư · đơn vị · số lượng · hao hụt · cần mua · quy đổi (bao, xe) · đơn giá · thành tiền</td></tr>
+  <tr><td>Dự trù chi phí</td><td>Chủ thầu, Khách</td><td>Vật tư + nhân công + chi phí khác + dự phòng; biểu đồ tỷ lệ theo vật tư và hạng mục</td></tr>
+  <tr><td>File Excel / PDF</td><td>Chủ thầu, Khách</td><td>Danh sách đi mua (Excel) và báo giá gửi khách (PDF)</td></tr>
+  <tr><td>So sánh dự trù – thực tế</td><td>Chủ thầu</td><td>(Mở rộng) chênh lệch giữa hai chế độ tính, cảnh báo khi vật tư đã mua vượt dự trù</td></tr>
+</table>
+
+<h2>4. Actor và Use case</h2>
+<table>
+  <tr><th style="width:18%">Actor</th><th style="width:24%">Mô tả</th><th>Use case chính</th></tr>
+  <tr><td>Chủ thầu</td><td>Người dùng chính</td><td>Quản lý công trình; ước tính nhanh; nhập hạng mục &amp; cấu kiện; xem tổng hợp vật tư &amp; chi phí; xuất Excel/PDF; cập nhật định mức &amp; đơn giá</td></tr>
+  <tr><td>Admin</td><td>Quản trị hệ thống</td><td>Quản lý tài khoản; quản lý thư viện định mức chuẩn</td></tr>
+  <tr><td>Chủ nhà / Khách</td><td>Không cần đăng nhập</td><td>Xem báo giá qua link chia sẻ</td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666"/></marker></defs>
+  <rect x="160" y="8" width="400" height="384" fill="#f7f9fc" stroke="#4a78b0" stroke-width="1.2"/>
+  <text x="360" y="26" text-anchor="middle" font-weight="bold" font-size="11" fill="#1f3864">Hệ thống Ước tính Vật tư</text>
+  <!-- actors -->
+  <g stroke="#333" stroke-width="1.2" fill="none">
+    <circle cx="60" cy="170" r="9"/><line x1="60" y1="179" x2="60" y2="205"/><line x1="44" y1="188" x2="76" y2="188"/><line x1="60" y1="205" x2="47" y2="224"/><line x1="60" y1="205" x2="73" y2="224"/>
+    <circle cx="660" cy="70" r="9"/><line x1="660" y1="79" x2="660" y2="105"/><line x1="644" y1="88" x2="676" y2="88"/><line x1="660" y1="105" x2="647" y2="124"/><line x1="660" y1="105" x2="673" y2="124"/>
+    <circle cx="660" cy="300" r="9"/><line x1="660" y1="309" x2="660" y2="335"/><line x1="644" y1="318" x2="676" y2="318"/><line x1="660" y1="335" x2="647" y2="354"/><line x1="660" y1="335" x2="673" y2="354"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" fill="#222"><text x="60" y="240">Chủ thầu</text><text x="660" y="140">Admin</text><text x="660" y="370">Chủ nhà /</text><text x="660" y="382">Khách</text></g>
+  <!-- associations -->
+  <g stroke="#555" stroke-width="0.9">
+    <line x1="76" y1="188" x2="196" y2="60"/><line x1="76" y1="188" x2="196" y2="115"/><line x1="76" y1="188" x2="196" y2="170"/><line x1="76" y1="188" x2="196" y2="225"/><line x1="76" y1="188" x2="196" y2="280"/><line x1="76" y1="188" x2="196" y2="335"/>
+    <line x1="644" y1="88" x2="524" y2="70"/><line x1="644" y1="88" x2="352" y2="335"/>
+    <line x1="644" y1="318" x2="524" y2="330"/>
+  </g>
+  <!-- use cases -->
+  <g fill="#dbe8f6" stroke="#4a78b0" stroke-width="1.1">
+    <ellipse cx="270" cy="60" rx="76" ry="19"/><ellipse cx="270" cy="115" rx="76" ry="19"/><ellipse cx="270" cy="170" rx="76" ry="19"/><ellipse cx="270" cy="225" rx="76" ry="19"/><ellipse cx="270" cy="280" rx="76" ry="19"/><ellipse cx="270" cy="335" rx="76" ry="19"/>
+    <ellipse cx="450" cy="70" rx="74" ry="19"/><ellipse cx="450" cy="170" rx="74" ry="19"/><ellipse cx="450" cy="250" rx="74" ry="19"/><ellipse cx="450" cy="330" rx="74" ry="19"/>
+  </g>
+  <g text-anchor="middle" fill="#1f3864">
+    <text x="270" y="63">Quản lý công trình</text>
+    <text x="270" y="112">Ước tính nhanh</text><text x="270" y="124">theo m²</text>
+    <text x="270" y="167">Nhập hạng mục</text><text x="270" y="179">&amp; cấu kiện</text>
+    <text x="270" y="222">Tổng hợp vật tư</text><text x="270" y="234">&amp; chi phí</text>
+    <text x="270" y="283">Xuất Excel / PDF</text>
+    <text x="270" y="332">Quản lý định mức</text><text x="270" y="344">&amp; đơn giá</text>
+    <text x="450" y="73">Quản lý tài khoản</text>
+    <text x="450" y="167">Tính khối lượng</text><text x="450" y="179">&amp; vật tư</text>
+    <text x="450" y="247">So sánh dự trù</text><text x="450" y="259">&amp; thực tế</text>
+    <text x="450" y="333">Xem báo giá</text>
+  </g>
+  <!-- include / extend -->
+  <g stroke="#666" stroke-dasharray="4 3" stroke-width="1" fill="none" marker-end="url(#a2)">
+    <line x1="346" y1="170" x2="374" y2="170"/>
+    <line x1="384" y1="241" x2="340" y2="232"/>
+  </g>
+  <g font-size="9" font-style="italic" fill="#555" text-anchor="middle"><text x="360" y="160">«include»</text><text x="372" y="226">«extend»</text></g>
+</svg>
+<figcaption>Hình 2. Sơ đồ Use case tổng quát (các use case nội bộ đều yêu cầu đăng nhập)</figcaption>
+</figure>
+<p><b>Đọc sơ đồ:</b> «include» nghĩa là khi nhập cấu kiện, hệ thống <i>luôn</i> tính khối lượng và vật tư. «extend» nghĩa là việc so sánh dự trù – thực tế chỉ xảy ra khi chủ thầu đã nhập vật tư đã mua.</p>
+
+<h2>5. Các phân hệ chức năng</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:17%">Phân hệ</th><th>Chức năng chính</th><th style="width:13%">Actor</th><th style="width:11%">Ưu tiên</th></tr>
+  <tr><td>1</td><td>Tài khoản</td><td>Đăng nhập, phân quyền theo vai trò</td><td>Admin</td><td>MVP</td></tr>
+  <tr><td>2</td><td>Công trình</td><td>CRUD, nhân bản công trình; lọc theo trạng thái; chuyển trạng thái (Hình 3)</td><td>Chủ thầu</td><td>MVP</td></tr>
+  <tr><td>3</td><td>Ước tính nhanh</td><td>Diện tích × hệ số quy đổi × đơn giá/m²; vật tư sơ bộ theo lượng trung bình/m²</td><td>Chủ thầu</td><td>MVP</td></tr>
+  <tr><td>4</td><td>Bóc tách cấu kiện</td><td>Hạng mục; form riêng cho móng, cột, dầm, sàn, tường, hoàn thiện; nhân bản cấu kiện, sao chép cả tầng; tự tính khối lượng</td><td>Chủ thầu</td><td>MVP</td></tr>
+  <tr><td>5</td><td>Tổng hợp &amp; chi phí</td><td>Gộp vật tư toàn công trình, cộng hao hụt, quy đổi bao/xe; nhân công, dự phòng; biểu đồ tỷ lệ</td><td>Hệ thống</td><td>MVP</td></tr>
+  <tr><td>6</td><td>Dữ liệu nền</td><td>Danh mục vật tư, thư viện ~20 định mức, bảng giá có lịch sử, hệ số quy đổi</td><td>Admin, Chủ thầu</td><td>MVP</td></tr>
+  <tr><td>7</td><td>Báo cáo</td><td>Xuất Excel, PDF báo giá, link chia sẻ cho khách</td><td>Chủ thầu, Khách</td><td>MVP (link: sau)</td></tr>
+  <tr><td>8</td><td>Theo dõi thực tế</td><td>Nhập vật tư đã mua; so sánh dự trù; cảnh báo vượt</td><td>Chủ thầu</td><td>Sau</td></tr>
+</table>
+
+<h2>6. Cơ sở tính toán, luật nghiệp vụ và kiểm thử</h2>
+<p>Hai công thức lõi của hệ thống (k<sub>i</sub>: hệ số quy đổi; định mức lấy theo công tác của cấu kiện):</p>
+<div class="formula">Chế độ 1:&nbsp; S<sub>quy đổi</sub> = Σ S<sub>i</sub> × k<sub>i</sub> &nbsp;&nbsp;→&nbsp;&nbsp; Chi phí = S<sub>quy đổi</sub> × Đơn giá/m²<br>
+Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối lượng × Định mức<sub>j</sub> × (1 + hao hụt<sub>j</sub>) &nbsp;&nbsp;→&nbsp;&nbsp; Chi phí = Σ Vật tư<sub>j</sub> × Đơn giá<sub>j</sub></div>
+<table class="avoid">
+  <tr><th style="width:34%">Ví dụ tính tay: 12 cột 22×22 cm, cao 3,6 m, bê tông M250</th><th style="width:36%">Phép tính</th><th>Kết quả</th></tr>
+  <tr><td>Thể tích bê tông</td><td>0,22 × 0,22 × 3,6 × 12</td><td>≈ 2,1 m³</td></tr>
+  <tr><td>Xi măng (định mức ≈ 400 kg/m³)</td><td>2,1 × 400</td><td>≈ 840 kg (≈ 17 bao)</td></tr>
+  <tr><td>Cát vàng (≈ 0,45 m³/m³)</td><td>2,1 × 0,45</td><td>≈ 0,95 m³</td></tr>
+  <tr><td>Đá 1×2 (≈ 0,89 m³/m³)</td><td>2,1 × 0,89</td><td>≈ 1,9 m³</td></tr>
+</table>
+<p>Các luật dưới đây được kiểm tra ngay trên giao diện kèm thông báo lỗi rõ ràng. Mỗi luật có test case với expected output rõ ràng; module tính toán được unit test với các ví dụ tính tay như trên.</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:33%">Luật</th><th style="width:35%">Ví dụ hợp lệ / bị chặn</th><th>Kỹ thuật kiểm thử</th></tr>
+  <tr><td>R1</td><td>Diện tích sàn &gt; 0 và ≤ 1.000 m²; số tầng từ 1 đến 5</td><td>100 m², 3 tầng hợp lệ; 0 m² hoặc 6 tầng bị chặn</td><td>Boundary value</td></tr>
+  <tr><td>R2</td><td>Hệ số quy đổi chọn theo loại móng, loại mái</td><td>Móng băng → 50%; mái BTCT → 50%</td><td>Decision table</td></tr>
+  <tr><td>R3</td><td>Kích thước và số lượng cấu kiện phải &gt; 0</td><td>Cột 0,22 × 0,22 × 3,6 hợp lệ; chiều cao 0 bị chặn</td><td>Boundary value, equivalence partitioning</td></tr>
+  <tr><td>R4</td><td>Diện tích cửa trừ ra &lt; diện tích tường</td><td>Tường 66 m², cửa 6 m² hợp lệ; cửa 70 m² bị chặn</td><td>Boundary value</td></tr>
+  <tr><td>R5</td><td>Hao hụt mỗi vật tư trong khoảng 0–10%</td><td>3% hợp lệ; 15% hoặc −1% bị chặn</td><td>Boundary value</td></tr>
+  <tr><td>R6</td><td>Đơn giá dùng bản có ngày áp dụng gần nhất ≤ ngày tính</td><td>Giá 01/10 và 01/11, tính ngày 05/11 → dùng giá 01/11</td><td>Equivalence partitioning</td></tr>
+  <tr><td>R7</td><td>Công trình "Hoàn thành" chỉ được xem, không sửa (Hình 3)</td><td>Sửa cấu kiện khi đã hoàn thành bị chặn</td><td>State transition</td></tr>
+</table>
+<p class="note">Định mức và hệ số trên là giá trị tham khảo gần đúng dùng để minh họa; giá trị chính thức được tra từ các văn bản của Bộ Xây dựng (Mục 14) và chủ thầu xác nhận trong Sprint 0.</p>
+
+<h2>7. Vòng đời đối tượng Công trình</h2>
+<figure>
+<svg viewBox="0 0 720 130" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a78b0"/></marker></defs>
+  <circle cx="22" cy="45" r="8" fill="#222"/>
+  <g fill="#dbe8f6" stroke="#4a78b0" stroke-width="1.2"><rect x="70" y="25" width="100" height="40" rx="18"/><rect x="250" y="25" width="120" height="40" rx="18"/><rect x="450" y="25" width="110" height="40" rx="18"/><rect x="620" y="25" width="92" height="40" rx="18"/><rect x="250" y="88" width="120" height="34" rx="16"/></g>
+  <g stroke="#4a78b0" stroke-width="1.2" fill="none" marker-end="url(#a3)"><line x1="30" y1="45" x2="68" y2="45"/><line x1="170" y1="45" x2="248" y2="45"/><line x1="370" y1="45" x2="448" y2="45"/><line x1="560" y1="45" x2="618" y2="45"/><line x1="310" y1="65" x2="310" y2="86"/></g>
+  <g text-anchor="middle" font-weight="bold" fill="#1f3864"><text x="120" y="49">Nháp</text><text x="310" y="49">Đang báo giá</text><text x="505" y="49">Đang thi công</text><text x="666" y="49">Hoàn thành</text><text x="310" y="109">Lưu trữ</text></g>
+  <g text-anchor="middle" font-size="9" font-style="italic" fill="#555"><text x="210" y="24">có kết quả</text><text x="210" y="37">ước tính</text><text x="410" y="37">khách đồng ý</text><text x="589" y="37">bàn giao</text><text x="362" y="80" text-anchor="start">khách không ký</text></g>
+</svg>
+<figcaption>Hình 3. Sơ đồ trạng thái của Công trình</figcaption>
+</figure>
+<table>
+  <tr><th style="width:24%">Trạng thái</th><th>Thao tác cho phép</th></tr>
+  <tr><td>Nháp</td><td>Sửa thông tin, nhập thông số, chạy ước tính</td></tr>
+  <tr><td>Đang báo giá</td><td>Sửa thông số, bóc tách cấu kiện, xuất báo giá PDF</td></tr>
+  <tr><td>Đang thi công</td><td>Xuất danh sách vật tư; (mở rộng) nhập vật tư đã mua</td></tr>
+  <tr><td>Hoàn thành / Lưu trữ</td><td>Chỉ xem, nhân bản làm mẫu cho công trình mới</td></tr>
+</table>
+
+<h2>8. Thiết kế dữ liệu sơ bộ</h2>
+<figure>
+<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9.5">
+  <g fill="#fff" stroke="#4a78b0" stroke-width="1.1">
+    <rect x="8" y="10" width="124" height="66"/><rect x="154" y="10" width="124" height="66"/><rect x="300" y="10" width="124" height="66"/><rect x="446" y="10" width="124" height="66"/><rect x="592" y="10" width="124" height="66"/>
+    <rect x="154" y="130" width="124" height="66"/><rect x="300" y="130" width="124" height="66"/><rect x="446" y="130" width="124" height="66"/><rect x="592" y="130" width="124" height="66"/>
+  </g>
+  <g fill="#1f3864"><rect x="8" y="10" width="124" height="18"/><rect x="154" y="10" width="124" height="18"/><rect x="300" y="10" width="124" height="18"/><rect x="446" y="10" width="124" height="18"/><rect x="592" y="10" width="124" height="18"/><rect x="154" y="130" width="124" height="18"/><rect x="300" y="130" width="124" height="18"/><rect x="446" y="130" width="124" height="18"/><rect x="592" y="130" width="124" height="18"/></g>
+  <g fill="#fff" font-weight="bold" text-anchor="middle"><text x="70" y="23">NguoiDung</text><text x="216" y="23">CongTrinh</text><text x="362" y="23">HangMuc</text><text x="508" y="23">CauKien</text><text x="654" y="23">CongTac</text><text x="216" y="143">HeSoQuyDoi</text><text x="362" y="143">DonGia</text><text x="508" y="143">VatTu</text><text x="654" y="143">DinhMuc</text></g>
+  <g fill="#333">
+    <text x="14" y="42">id, họ tên, email</text><text x="14" y="55">mật khẩu (mã hóa)</text><text x="14" y="68">vai trò</text>
+    <text x="160" y="42">id, tên, chủ nhà</text><text x="160" y="55">diện tích, số tầng</text><text x="160" y="68">trạng thái</text>
+    <text x="306" y="42">id, công trình</text><text x="306" y="55">tên (Móng, Tầng 1…)</text><text x="306" y="68">thứ tự</text>
+    <text x="452" y="42">id, hạng mục, loại</text><text x="452" y="55">dài, rộng, cao</text><text x="452" y="68">số lượng, công tác</text>
+    <text x="598" y="42">id, tên</text><text x="598" y="55">(VD: Bê tông M250)</text><text x="598" y="68">đơn vị</text>
+    <text x="160" y="162">loại hạng mục</text><text x="160" y="175">hệ số</text><text x="160" y="188">đơn giá/m² theo gói</text>
+    <text x="306" y="162">vật tư, giá</text><text x="306" y="175">ngày áp dụng</text><text x="306" y="188">nhà cung cấp</text>
+    <text x="452" y="162">id, tên, đơn vị</text><text x="452" y="175">quy cách (bao 50 kg)</text><text x="452" y="188">tỷ lệ hao hụt</text>
+    <text x="598" y="162">công tác, vật tư</text><text x="598" y="175">số lượng / 1 đơn vị</text>
+  </g>
+  <g stroke="#4a78b0" stroke-width="1.1"><line x1="132" y1="43" x2="154" y2="43"/><line x1="278" y1="43" x2="300" y2="43"/><line x1="424" y1="43" x2="446" y2="43"/><line x1="570" y1="43" x2="592" y2="43"/><line x1="654" y1="76" x2="654" y2="130"/><line x1="570" y1="163" x2="592" y2="163"/><line x1="424" y1="163" x2="446" y2="163"/></g>
+  <line x1="216" y1="76" x2="216" y2="130" stroke="#999" stroke-dasharray="4 3"/>
+  <g font-size="8.5" fill="#555"><text x="135" y="38">1</text><text x="146" y="38">n</text><text x="281" y="38">1</text><text x="292" y="38">n</text><text x="427" y="38">1</text><text x="438" y="38">n</text><text x="573" y="38">n</text><text x="584" y="38">1</text><text x="659" y="92">1</text><text x="659" y="124">n</text><text x="573" y="158">1</text><text x="584" y="158">n</text><text x="427" y="158">n</text><text x="438" y="158">1</text><text x="221" y="106" font-style="italic">dùng cho chế độ 1</text></g>
+</svg>
+<figcaption>Hình 4. Sơ đồ quan hệ dữ liệu: dữ liệu công trình (hàng trên) nối với dữ liệu nền (hàng dưới) qua Công tác</figcaption>
+</figure>
+<p>Chuỗi tính toán: <b>CongTrinh → HangMuc → CauKien → CongTac → DinhMuc → VatTu → DonGia</b>. Định mức và giá nằm trong bảng riêng, nên khi thay đổi chỉ cần sửa dữ liệu, không phải sửa code.</p>
+
+<h2>9. Kế hoạch triển khai theo Agile Scrum</h2>
+<p>Dự án chia thành <b>5 Sprint</b> nối tiếp nhau. Mỗi Sprint kết thúc bằng một bản chạy được để chủ thầu dùng thử và góp ý.</p>
+<figure>
+<svg viewBox="0 0 720 130" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10">
+  <g fill="#dbe8f6" stroke="#4a78b0" stroke-width="1.2"><rect x="10" y="8" width="136" height="70" rx="6"/><rect x="152" y="8" width="136" height="70" rx="6"/><rect x="294" y="8" width="136" height="70" rx="6"/><rect x="436" y="8" width="136" height="70" rx="6"/><rect x="578" y="8" width="136" height="70" rx="6"/></g>
+  <g text-anchor="middle" font-weight="bold" fill="#1f3864"><text x="78" y="28">Sprint 0</text><text x="220" y="28">Sprint 1</text><text x="362" y="28">Sprint 2</text><text x="504" y="28">Sprint 3</text><text x="646" y="28">Sprint 4</text></g>
+  <g text-anchor="middle" fill="#333"><text x="78" y="48">Khảo sát,</text><text x="78" y="61">dữ liệu</text><text x="220" y="48">Nền tảng +</text><text x="220" y="61">ước tính nhanh</text><text x="362" y="48">Bóc tách</text><text x="362" y="61">theo cấu kiện</text><text x="504" y="48">Tổng hợp, chi phí,</text><text x="504" y="61">xuất file</text><text x="646" y="48">Kiểm chứng,</text><text x="646" y="61">báo cáo</text></g>
+  <g fill="#d9534f"><path d="M290 88l7 7l-7 7l-7 -7z"/><path d="M432 88l7 7l-7 7l-7 -7z"/><path d="M574 88l7 7l-7 7l-7 -7z"/><path d="M712 88l7 7l-7 7l-7 -7z"/></g>
+  <g text-anchor="middle" font-size="9" fill="#a33"><text x="290" y="120">Demo 1: ước tính m²</text><text x="432" y="120">Demo 2: căn nhà mẫu</text><text x="574" y="120" font-weight="bold">MVP hoàn chỉnh</text><text x="712" y="120" text-anchor="end">Nộp bài</text></g>
+</svg>
+<figcaption>Hình 5. Lộ trình 5 Sprint; hình thoi đỏ là mốc Sprint Review với chủ thầu</figcaption>
+</figure>
+<table>
+  <tr><th style="width:10%">Sprint</th><th style="width:22%">Mục tiêu</th><th>Công việc chính</th><th style="width:22%">Bàn giao</th></tr>
+  <tr><td>Sprint 0</td><td>Hiểu nghiệp vụ, chuẩn bị dữ liệu</td><td>Phỏng vấn chủ thầu; thu thập ~20 định mức vào Excel; xin số liệu 2–3 công trình cũ; thiết kế CSDL, phác thảo giao diện; tạo repo Git, backlog</td><td>File định mức đã xác nhận, sơ đồ CSDL</td></tr>
+  <tr><td>Sprint 1</td><td>Bản ước tính nhanh dùng được</td><td>US01–US04: dựng khung, đăng nhập, quản lý công trình, dữ liệu nền, chế độ 1</td><td>Demo 1</td></tr>
+  <tr><td>Sprint 2</td><td>Tính vật tư theo cấu kiện</td><td>US05–US08: hạng mục, form cấu kiện, module tính toán, unit test</td><td>Demo 2: căn nhà mẫu</td></tr>
+  <tr><td>Sprint 3</td><td>Danh sách đi mua và báo giá</td><td>US09–US13: tổng hợp vật tư, chi phí, biểu đồ, Excel/PDF, PWA cài trên điện thoại</td><td>MVP hoàn chỉnh</td></tr>
+  <tr><td>Sprint 4</td><td>Kiểm chứng, hoàn thiện</td><td>So sánh với công trình thật; sửa lỗi; US14–US15 nếu kịp; báo cáo, slide</td><td>Bản cuối, bảng kiểm chứng</td></tr>
+</table>
+
+<h3>Product Backlog (User Story)</h3>
+<table>
+  <tr><th style="width:7%">ID</th><th>User Story</th><th style="width:10%">Ưu tiên</th><th style="width:7%">Điểm</th><th style="width:8%">Sprint</th></tr>
+  <tr><td>US01</td><td>Là chủ thầu, tôi muốn đăng nhập để dữ liệu công trình được bảo mật</td><td>Must</td><td>3</td><td>1</td></tr>
+  <tr><td>US02</td><td>Là chủ thầu, tôi muốn tạo, sửa, xóa, nhân bản công trình để lưu nhiều công trình</td><td>Must</td><td>3</td><td>1</td></tr>
+  <tr><td>US03</td><td>Là chủ thầu, tôi muốn quản lý vật tư, định mức, đơn giá để số liệu sát thực tế</td><td>Must</td><td>5</td><td>1</td></tr>
+  <tr><td>US04</td><td>Là chủ thầu, tôi muốn nhập diện tích, số tầng, loại móng, mái để có ngay chi phí sơ bộ</td><td>Must</td><td>5</td><td>1</td></tr>
+  <tr><td>US05</td><td>Là chủ thầu, tôi muốn chia công trình thành hạng mục (móng, các tầng, mái)</td><td>Must</td><td>2</td><td>2</td></tr>
+  <tr><td>US06</td><td>Là chủ thầu, tôi muốn nhập kích thước móng, cột, dầm, sàn, tường từ bản vẽ</td><td>Must</td><td>8</td><td>2</td></tr>
+  <tr><td>US07</td><td>Là chủ thầu, tôi muốn hệ thống tự tính khối lượng và vật tư từng cấu kiện</td><td>Must</td><td>8</td><td>2</td></tr>
+  <tr><td>US08</td><td>Là chủ thầu, tôi muốn nhân bản cấu kiện, sao chép cả tầng để nhập nhanh</td><td>Should</td><td>3</td><td>2</td></tr>
+  <tr><td>US09</td><td>Là chủ thầu, tôi muốn xem tổng hợp vật tư có hao hụt để biết cần mua bao nhiêu</td><td>Must</td><td>5</td><td>3</td></tr>
+  <tr><td>US10</td><td>Là chủ thầu, tôi muốn xem tổng chi phí gồm vật tư, nhân công, dự phòng và biểu đồ</td><td>Must</td><td>5</td><td>3</td></tr>
+  <tr><td>US11</td><td>Là chủ thầu, tôi muốn xuất Excel để gửi cửa hàng vật liệu</td><td>Should</td><td>3</td><td>3</td></tr>
+  <tr><td>US12</td><td>Là chủ thầu, tôi muốn xuất PDF báo giá để gửi khách</td><td>Should</td><td>3</td><td>3</td></tr>
+  <tr><td>US13</td><td>Là chủ thầu, tôi muốn cài app (PWA) lên màn hình điện thoại để dùng khi ở công trường</td><td>Should</td><td>3</td><td>3</td></tr>
+  <tr><td>US14</td><td>Là chủ thầu, tôi muốn so sánh kết quả ước tính nhanh với tính chi tiết</td><td>Could</td><td>3</td><td>4</td></tr>
+  <tr><td>US15</td><td>Là chủ thầu, tôi muốn nhập vật tư đã mua và được cảnh báo khi vượt dự trù</td><td>Could</td><td>5</td><td>4</td></tr>
+</table>
+
+<h3>Vai trò, hoạt động và Definition of Done</h3>
+<ul>
+  <li><b>Product Owner:</b> chủ thầu (bố của sinh viên) cung cấp yêu cầu, xác nhận định mức, nghiệm thu cuối Sprint.</li>
+  <li><b>Scrum Master &amp; Development Team:</b> sinh viên lập kế hoạch, phân tích, thiết kế, lập trình, kiểm thử.</li>
+  <li><b>Stakeholder:</b> giảng viên hướng dẫn góp ý định hướng, đánh giá kết quả.</li>
+  <li><b>Sự kiện:</b> Sprint Planning đầu Sprint (chọn User Story, chia task trên bảng Kanban); daily check ghi ngắn mỗi ngày; Sprint Review demo cho chủ thầu; Retrospective tự đánh giá sau Review.</li>
+  <li><b>Artifact:</b> product backlog, sprint backlog trên GitHub Projects / Trello, bản build cuối mỗi Sprint.</li>
+  <li><b>Definition of Done:</b> code chạy đúng; phần tính toán có unit test qua; đã commit lên Git; được chủ thầu dùng thử.</li>
+</ul>
+
+<h2>10. Kịch bản demo (khoảng 10 phút)</h2>
+<ol>
+  <li>Tạo công trình "Nhà phố 3 tầng 5×20 m, móng băng, mái BTCT".</li>
+  <li>Chạy ước tính nhanh: diện tích quy đổi 400 m², chi phí dự kiến hiển thị ngay; xuất PDF báo giá sơ bộ.</li>
+  <li>Chuyển trạng thái sang "Đang báo giá", nhập hạng mục và cấu kiện; nhân bản 12 cột, sao chép tầng 1 sang tầng 2.</li>
+  <li>Xem bảng tổng hợp vật tư có hao hụt, quy đổi ra bao xi măng; biểu đồ tỷ lệ chi phí.</li>
+  <li>Thử nhập sai (chiều cao 0, cửa lớn hơn tường): hệ thống chặn và báo lỗi (R3, R4).</li>
+  <li>Đổi giá xi măng, tính lại chi phí; xuất Excel danh sách đi mua.</li>
+  <li>Trình bày bảng kiểm chứng: kết quả app so với vật tư thực tế của một công trình đã thi công.</li>
+</ol>
+
+<h2>11. Phạm vi và công nghệ</h2>
+<p><b>Ngoài phạm vi:</b> tự động đọc bản vẽ PDF / ảnh / DWG (bài toán mức nghiên cứu, sai một kích thước là lệch toàn bộ chi phí); nhà cao tầng, công trình công nghiệp; điện nước, nội thất chi tiết; ứng dụng di động native (React Native, Flutter) phát hành trên kho ứng dụng.</p>
+<table>
+  <tr><th style="width:22%">Lớp</th><th style="width:34%">Công nghệ</th><th>Vai trò</th></tr>
+  <tr><td>Giao diện</td><td>React + Vite, Ant Design / MUI; PWA (vite-plugin-pwa: manifest, service worker)</td><td>Form nhập, bảng kết quả, biểu đồ; giao diện responsive, cài được lên màn hình điện thoại như app</td></tr>
+  <tr><td>Backend</td><td>Node.js + Express, REST API</td><td>Xác thực, CRUD; module tính toán tách riêng để unit test</td></tr>
+  <tr><td>Cơ sở dữ liệu</td><td>SQLite (phát triển), có thể chuyển MySQL</td><td>Công trình, cấu kiện, định mức, đơn giá</td></tr>
+  <tr><td>Xuất file</td><td>ExcelJS, thư viện tạo PDF</td><td>Danh sách vật tư, báo giá</td></tr>
+  <tr><td>Quản lý mã nguồn</td><td>Git + GitHub</td><td>Nhánh main / develop / feature/*; commit theo User Story</td></tr>
+  <tr><td>Hỗ trợ lập trình</td><td>Công cụ AI (giảng viên cho phép)</td><td>Dựng khung, phần lặp lại, review; logic tính toán do sinh viên kiểm soát và đối chiếu tay</td></tr>
+</table>
+
+<h2>12. Ma trận truy vết yêu cầu (Traceability matrix)</h2>
+<table>
+  <tr><th style="width:24%">Yêu cầu</th><th style="width:28%">Use case liên quan</th><th style="width:12%">Phân hệ</th><th>Test case</th></tr>
+  <tr><td>R1 – Diện tích, số tầng</td><td>Ước tính nhanh theo m²</td><td>PH3</td><td>TC-R1-01..04 (boundary value)</td></tr>
+  <tr><td>R2 – Hệ số quy đổi</td><td>Ước tính nhanh theo m²</td><td>PH3, PH6</td><td>TC-R2-01..06 (decision table)</td></tr>
+  <tr><td>R3 – Kích thước cấu kiện</td><td>Nhập hạng mục &amp; cấu kiện</td><td>PH4</td><td>TC-R3-01..04 (boundary value)</td></tr>
+  <tr><td>R4 – Cửa &lt; tường</td><td>Nhập hạng mục &amp; cấu kiện</td><td>PH4</td><td>TC-R4-01..03 (boundary value)</td></tr>
+  <tr><td>R5 – Hao hụt 0–10%</td><td>Tổng hợp vật tư &amp; chi phí</td><td>PH5, PH6</td><td>TC-R5-01..04 (boundary value)</td></tr>
+  <tr><td>R6 – Đơn giá hiệu lực</td><td>Quản lý định mức &amp; đơn giá</td><td>PH6</td><td>TC-R6-01..03 (equivalence partitioning)</td></tr>
+  <tr><td>R7 – Trạng thái công trình</td><td>Quản lý công trình</td><td>PH2</td><td>TC-R7-xx (ma trận chuyển trạng thái)</td></tr>
+  <tr><td>Công thức tính (Mục 6)</td><td>Tính khối lượng &amp; vật tư</td><td>PH4, PH5</td><td>TC-CALC-xx (so với ví dụ tính tay)</td></tr>
+</table>
+
+<h2>13. Đánh giá, rủi ro và hướng phát triển</h2>
+<table>
+  <tr><th style="width:24%">Tiêu chí chấm điểm</th><th>Dự án đáp ứng thế nào</th></tr>
+  <tr><td>Khả năng giải quyết vấn đề</td><td>Bài toán thực tế, có người dùng thật; mục tiêu sai lệch ≤ 10% so với 2–3 công trình đã thi công, thời gian lập dự trù dưới 1 giờ</td></tr>
+  <tr><td>Mã nguồn (có dùng AI)</td><td>Chia module rõ ràng (Controller → Service → Repository, module tính toán riêng); unit test; ghi rõ phần dùng AI trong báo cáo</td></tr>
+  <tr><td>Báo cáo</td><td>Đặt vấn đề, phân tích, thiết kế, cài đặt, kiểm thử, kiểm chứng thực tế; có sơ đồ và bảng</td></tr>
+  <tr><td>Git</td><td>Repo từ Sprint 0; commit theo từng User Story; nhánh theo tính năng; README hướng dẫn chạy</td></tr>
+</table>
+<table>
+  <tr><th style="width:38%">Rủi ro</th><th style="width:12%">Mức độ</th><th>Cách xử lý</th></tr>
+  <tr><td>Hiểu sai định mức (không học ngành xây dựng)</td><td>Cao</td><td>Dành trọn Sprint 0 hỏi chủ thầu; mọi định mức đều được xác nhận</td></tr>
+  <tr><td>Phạm vi phình to</td><td>Trung bình</td><td>Giới hạn 6 loại cấu kiện, ~20 công tác; phần khác đưa vào backlog</td></tr>
+  <tr><td>Thiếu số liệu thực tế để kiểm chứng</td><td>Trung bình</td><td>Xin số liệu, hóa đơn công trình cũ ngay trong Sprint 0</td></tr>
+  <tr><td>Chậm ở phần bóc tách chi tiết</td><td>Trung bình</td><td>Chế độ 1 xong từ Sprint 1 nên luôn có sản phẩm chạy được</td></tr>
+</table>
+<p><b>Hướng phát triển:</b> đọc file DXF để lấy sẵn chiều dài tường; tự hiệu chỉnh đơn giá/m² từ công trình đã hoàn thành; quản lý chấm công và lương đội thợ; kế hoạch nhập vật tư theo giai đoạn thi công; làm thêm app native bằng React Native dùng chung backend và API hiện có.</p>
+
+<h2>14. Nguồn dữ liệu và căn cứ pháp lý</h2>
+<p>Mọi số liệu nền của hệ thống (định mức, cấp phối, đơn giá, suất vốn) lấy từ văn bản do <b>Chính phủ, Bộ Xây dựng và Sở Xây dựng</b> ban hành hoặc công bố, cùng các <b>Tiêu chuẩn quốc gia (TCVN)</b>. Kinh nghiệm của chủ thầu chỉ dùng để hiệu chỉnh và kiểm chứng, không thay thế các nguồn này.</p>
+<table>
+  <tr><th style="width:20%">Dữ liệu trong app</th><th style="width:36%">Văn bản / nguồn</th><th style="width:16%">Cơ quan</th><th>Dùng để</th></tr>
+  <tr><td>Định mức hao phí vật liệu theo công tác (bê tông, xây, trát, lát, cốt thép…)</td><td><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/38-bxd.signed.pdf">Thông tư 38/2026/TT-BXD</a> ban hành định mức xây dựng (ngày 26/6/2026, hiệu lực 01/7/2026; thay thế Thông tư 12/2021/TT-BXD, 09/2024/TT-BXD, 08/2025/TT-BXD)</td><td>Bộ Xây dựng</td><td>Bảng DinhMuc: lượng vật tư trên 1 đơn vị công tác; tỷ lệ hao hụt</td></tr>
+  <tr><td>Cấp phối vữa, bê tông; định mức vật tư chi tiết</td><td><a href="https://thuvienphapluat.vn/cong-van/xay-dung-do-thi/cong-van-1784-bxd-vp-cong-bo-dinh-muc-vat-tu-xay-dung-59068.aspx">Văn bản 1784/BXD-VP</a> công bố Định mức vật tư trong xây dựng (ngày 16/8/2007)</td><td>Bộ Xây dựng</td><td>Quy đổi 1 m³ bê tông, vữa ra kg xi măng, m³ cát, đá, lít nước</td></tr>
+  <tr><td>Đơn giá vật liệu xây dựng</td><td>Công bố giá vật liệu xây dựng TP Hà Nội theo tháng / quý (VD: Công bố 02.01/2026/CBGVL-SXD, Quý 2/2026) trên <a href="https://soxaydung.hanoi.gov.vn">soxaydung.hanoi.gov.vn</a></td><td>Sở Xây dựng Hà Nội</td><td>Bảng DonGia: giá theo ngày áp dụng (luật R6)</td></tr>
+  <tr><td>Đơn giá/m² tham chiếu cho chế độ ước tính nhanh</td><td><a href="https://moc.gov.vn/Images/FileVanBan/BXD_425-QD-BXD_30032026.pdf">Quyết định 425/QĐ-BXD</a> công bố suất vốn đầu tư xây dựng và giá xây dựng tổng hợp bộ phận kết cấu công trình năm 2025 (ngày 30/3/2026; <a href="https://moc.gov.vn/Images/FileVanBan/BXD_425-QD-BXD_30032026_Phuluc.pdf">phụ lục</a>)</td><td>Bộ Xây dựng</td><td>Đối chiếu đơn giá/m² nhà ở thấp tầng mà chủ thầu nhập</td></tr>
+  <tr><td>Phương pháp lập và quản lý chi phí</td><td>Nghị định 206/2026/NĐ-CP về quản lý chi phí đầu tư xây dựng (thay thế Nghị định 10/2021/NĐ-CP)</td><td>Chính phủ</td><td>Cơ cấu chi phí: vật liệu, nhân công, máy, chi phí khác, dự phòng</td></tr>
+  <tr><td>Quy cách vật liệu</td><td>TCVN 6260:2020 Xi măng poóc lăng hỗn hợp; TCVN 1451:1998 Gạch đặc đất sét nung; TCVN 7570:2006 Cốt liệu cho bê tông và vữa; TCVN 1651-2:2018 Thép cốt bê tông</td><td>Bộ KH&amp;CN công bố</td><td>Bảng VatTu: tên, quy cách (bao 50 kg, gạch 220×105×60 mm), đơn vị</td></tr>
+  <tr><td>Hệ số quy đổi diện tích (móng, mái, tầng hầm)</td><td>Thông lệ của các nhà thầu nhà ở dân dụng; <b>không phải quy định của Nhà nước</b></td><td>Chủ thầu</td><td>Bảng HeSoQuyDoi; hiển thị rõ là số tham khảo, người dùng chỉnh được</td></tr>
+</table>
+<p><b>Nơi tra cứu văn bản gốc:</b> Cổng thông tin điện tử Bộ Xây dựng (<a href="https://moc.gov.vn">moc.gov.vn</a>), Cơ sở dữ liệu quốc gia về văn bản pháp luật (<a href="https://vbpl.vn">vbpl.vn</a>), Công báo Chính phủ (<a href="https://datafiles.chinhphu.vn">chinhphu.vn</a>).</p>
+<p class="note">Văn bản về định mức và giá thay đổi thường xuyên: Thông tư 38/2026/TT-BXD đã có Công văn 9947/BXD-VPB (29/6/2026) thay thế một số phụ lục. Trước khi nhập dữ liệu chính thức, cần kiểm tra lại tình trạng hiệu lực trên vbpl.vn và ghi rõ số hiệu, ngày ban hành của văn bản đã dùng vào bảng định mức (mỗi định mức lưu kèm trường "nguồn"). Tra cứu ngày 05/11/2026.</p>
+
+</body>
+</html>

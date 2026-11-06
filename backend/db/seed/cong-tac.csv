@@ -1,0 +1,11 @@
+﻿ma,ten,don_vi,nhom,nguon
+BT_M150,Bê tông lót móng M150 đá 1x2,m3,be_tong,Tham khảo ĐM vật tư 1784/BXD-VP
+BT_M200,Bê tông M200 đá 1x2,m3,be_tong,Tham khảo ĐM vật tư 1784/BXD-VP
+BT_M250,Bê tông M250 đá 1x2,m3,be_tong,Tham khảo ĐM vật tư 1784/BXD-VP
+COT_THEP,Gia công lắp dựng cốt thép,kg,cot_thep,Thông lệ (1 kg thép / 1 kg cốt thép)
+VAN_KHUON,Ván khuôn cột dầm sàn móng,m2,van_khuon,Thông lệ (1 m2 ván / 1 m2 ván khuôn)
+XAY_GACH_DAC,Xây tường gạch đặc vữa XM M75,m3,xay,Tham khảo ĐM vật tư 1784/BXD-VP
+TRAT_TUONG,Trát tường dày 1.5 cm vữa XM M75,m2,hoan_thien,Tham khảo ĐM vật tư 1784/BXD-VP
+LANG_NEN,Láng nền dày 2 cm vữa XM M75,m2,hoan_thien,Tham khảo ĐM vật tư 1784/BXD-VP
+LAT_NEN_600,Lát nền gạch 600x600 vữa XM M75,m2,hoan_thien,Tham khảo ĐM vật tư 1784/BXD-VP
+BT_M250_PCB40,Bê tông M250 đá 1x2 xi măng PCB40 (đổ mái),m3,be_tong,Chủ thầu cung cấp 06/11/2026

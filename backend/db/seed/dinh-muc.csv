@@ -1,0 +1,33 @@
+﻿cong_tac,vat_tu,so_luong,da_xac_nhan,nguon,ghi_chu
+BT_M150,XM_PCB30,288,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
+BT_M150,CAT_VANG,0.505,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M150,DA_1X2,0.913,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M150,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M200,XM_PCB30,350,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
+BT_M200,CAT_VANG,0.481,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M200,DA_1X2,0.900,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M200,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M250,XM_PCB30,415,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
+BT_M250,CAT_VANG,0.455,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M250,DA_1X2,0.887,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M250,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
+BT_M250_PCB40,XM_PCB40,380,1,Chủ thầu cung cấp 06/11/2026,Xi măng PCB40 cho bê tông đổ mái
+BT_M250_PCB40,CAT_VANG,0.455,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30 - chủ thầu chỉ xác nhận lượng xi măng
+BT_M250_PCB40,DA_1X2,0.887,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30
+BT_M250_PCB40,NUOC,185,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30
+COT_THEP,THEP_CB,1,1,Thông lệ,Hao hụt tính ở bảng vật tư
+VAN_KHUON,VAN_KHUON,1,1,Thông lệ,Hao hụt tính ở bảng vật tư
+XAY_GACH_DAC,GACH_DAC,550,1,Tham khảo ĐM 1784/BXD-VP,Gạch 220x105x60 / 1 m3 xây; chủ thầu xác nhận 06/11/2026
+XAY_GACH_DAC,XM_PCB30,71.63,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 247 kg XM/m3 vữa
+XAY_GACH_DAC,CAT_DEN,0.3161,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 1.09 m3 cát/m3 vữa
+XAY_GACH_DAC,NUOC,75.4,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 260 lít/m3 vữa
+TRAT_TUONG,XM_PCB30,4.20,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.017 m3 vữa M75 / 1 m2 trát; chủ thầu xác nhận 06/11/2026
+TRAT_TUONG,CAT_DEN,0.0185,1,Tham khảo ĐM 1784/BXD-VP,
+TRAT_TUONG,NUOC,4.42,1,Tham khảo ĐM 1784/BXD-VP,
+LANG_NEN,XM_PCB30,6.18,0,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.025 m3 vữa M75 / 1 m2 láng
+LANG_NEN,CAT_DEN,0.0273,0,Tham khảo ĐM 1784/BXD-VP,
+LANG_NEN,NUOC,6.5,0,Tham khảo ĐM 1784/BXD-VP,
+LAT_NEN_600,GACH_LAT_600,1,0,Tham khảo ĐM 1784/BXD-VP,Hao hụt gạch tính ở bảng vật tư
+LAT_NEN_600,XM_PCB30,6.18,0,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.025 m3 vữa lót M75 / 1 m2 lát
+LAT_NEN_600,CAT_DEN,0.0273,0,Tham khảo ĐM 1784/BXD-VP,
+LAT_NEN_600,NUOC,6.5,0,Tham khảo ĐM 1784/BXD-VP,

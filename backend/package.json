@@ -1,0 +1,13 @@
+{
+  "name": "uoc-tinh-vat-tu-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend hệ thống ước tính vật tư và chi phí xây dựng",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "db:reset": "node db/init-db.mjs"
+  }
+}
