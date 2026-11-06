@@ -1,0 +1,240 @@
+:root {
+  --mau-chinh: #a0620f;
+  --mau-chinh-dam: #7a4a0b;
+  --mau-chu: #1f2a24;
+  --mau-chu-phu: #5f6b63;
+  --nen: #f4f5f0;
+}
+
+body {
+  margin: 0;
+  background: var(--nen);
+  color: var(--mau-chu);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.trang {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Thanh trên cùng */
+.dau-trang {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #e6e7e1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mau-chu);
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.logo img {
+  border-radius: 8px;
+}
+
+.dau-trang .ant-menu {
+  flex: 1;
+  min-width: 0;
+  border-bottom: none;
+  background: transparent;
+}
+
+.so-lon {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--mau-chinh-dam);
+}
+
+/* Trang đăng nhập / đăng ký */
+.xt-nen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.xt-khung {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(31, 42, 36, 0.08);
+}
+
+.xt-form {
+  padding: 40px 44px;
+  animation: hien-dan 0.4s ease-out;
+}
+
+.xt-form h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--mau-chu);
+}
+
+.xt-phu {
+  color: var(--mau-chu-phu);
+  margin: 0 0 24px;
+}
+
+.xt-form .ant-form-item-label > label {
+  font-weight: 600;
+}
+
+.xt-form .ant-input-affix-wrapper,
+.xt-form .ant-input {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.xt-panel {
+  background: var(--mau-chinh);
+  color: #fff;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  animation: truot-phai 0.5s ease-out;
+}
+
+.xt-khung.dang-ky .xt-panel {
+  order: -1;
+  animation-name: truot-trai;
+}
+
+.xt-hinh {
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.logo span {
+  letter-spacing: 0.04em;
+}
+
+.xt-panel h2 {
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+}
+
+.xt-panel p {
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.xt-tinh-nang {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: grid;
+  gap: 12px;
+  text-align: left; /* khối danh sách nằm giữa, các dòng vẫn thẳng hàng bên trái */
+}
+
+.xt-tinh-nang li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xt-tinh-nang .bieu-tuong {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.xt-nut-vien {
+  color: #fff !important;
+  border: 1.5px solid #fff !important;
+  background: transparent !important;
+}
+
+.xt-nut-vien:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+@keyframes hien-dan {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes truot-phai {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes truot-trai {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xt-form, .xt-panel { animation: none; }
+}
+
+/* Điện thoại, máy tính bảng dọc: một cột, ẩn khung khẩu hiệu */
+@media (max-width: 860px) {
+  .xt-khung {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    box-shadow: none;
+    background: transparent;
+  }
+  .xt-panel {
+    display: none;
+  }
+  .xt-form {
+    padding: 8px 4px;
+  }
+  .xt-form h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 576px) {
+  .trang {
+    padding: 14px 12px;
+  }
+  .logo .chu {
+    display: none;
+  }
+}

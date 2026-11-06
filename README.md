@@ -29,12 +29,30 @@ docs/
 
 ## Chạy thử
 
-Yêu cầu Node.js 22.13 trở lên.
+Yêu cầu Node.js 22.13 trở lên. Cần mở **2 terminal**.
+
+**Terminal 1 – backend** (http://localhost:4000)
 
 ```bash
 cd backend
-npm run db:reset
+npm install
+npm run db:reset   # chỉ lần đầu; chạy lại sẽ XÓA toàn bộ dữ liệu
+npm run dev
 ```
+
+**Terminal 2 – giao diện** (http://localhost:5173)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên là admin). Tắt server bằng `Ctrl + C`.
+
+**Chạy test** (trong `backend`): `npm test`
+
+**Cài lên điện thoại (PWA):** chạy `npm run build` rồi `npm run preview` trong `frontend`; mở trang bằng Chrome trên điện thoại (cùng mạng Wi-Fi) và chọn "Thêm vào màn hình chính".
 
 ## Nguồn dữ liệu
 
@@ -44,8 +62,8 @@ npm run db:reset
 
 | Sprint | Nội dung | Trạng thái |
 |---|---|---|
-| Sprint 0 | Khảo sát, thiết kế CSDL, dữ liệu nền | Đang làm |
-| Sprint 1 | Nền tảng + ước tính nhanh | Chưa bắt đầu |
+| Sprint 0 | Khảo sát, thiết kế CSDL, dữ liệu nền | Xong |
+| Sprint 1 | Nền tảng + ước tính nhanh | Xong, chờ chủ thầu dùng thử |
 | Sprint 2 | Tính chi tiết theo cấu kiện | Chưa bắt đầu |
 | Sprint 3 | Tổng hợp vật tư, chi phí, xuất file, PWA | Chưa bắt đầu |
 | Sprint 4 | Kiểm chứng, hoàn thiện | Chưa bắt đầu |

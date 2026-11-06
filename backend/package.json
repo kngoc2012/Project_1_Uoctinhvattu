@@ -8,6 +8,14 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "db:reset": "node db/init-db.mjs"
+    "db:reset": "node --disable-warning=ExperimentalWarning db/init-db.mjs",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3"
   }
 }
