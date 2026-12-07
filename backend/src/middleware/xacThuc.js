@@ -13,3 +13,11 @@ export function yeuCauDangNhap(req, res, next) {
     next(new LoiNghiepVu(401, 'Phiên đăng nhập hết hạn hoặc không hợp lệ'));
   }
 }
+
+// Dữ liệu dùng chung (định mức của Bộ, giá công bố, hệ số...) chỉ quản trị viên được sửa
+export const CHI_ADMIN = 'Chỉ quản trị viên được sửa dữ liệu dùng chung';
+
+export function yeuCauAdmin(req, res, next) {
+  if (req.nguoiDung?.vai_tro !== 'admin') return next(new LoiNghiepVu(403, CHI_ADMIN));
+  next();
+}

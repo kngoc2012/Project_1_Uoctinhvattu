@@ -5,7 +5,7 @@ import { uocTinhNhanh } from '../src/services/uocTinhNhanh.js';
 
 const bang = {
   heSo: {
-    'mong.don': 0.3, 'mong.bang': 0.5, 'mong.coc': 0.4,
+    'mong.don': 0.3, 'mong.bang': 0.5, 'mong.coc': 0.4, 'mong.be': 0.35,
     'mai.ton': 0.3, 'mai.btct': 0.5, 'mai.ngoi': 0.7,
     'tang.thuong': 1.0, 'tang_ham.thuong': 1.3,
     'phu.san': 0.1, 'phu.ban_cong': 0.1, 'phu.tum': 0.1,
@@ -50,6 +50,9 @@ describe('Ước tính nhanh – ví dụ trong báo cáo', () => {
   it('R2 – hệ số móng theo bảng quyết định (móng đơn 30%, móng cọc 40%)', () => {
     assert.equal(uocTinhNhanh({ ...nhaMau, loai_mong: 'don' }, bang).chiTiet[0].quy_doi, 30);
     assert.equal(uocTinhNhanh({ ...nhaMau, loai_mong: 'coc' }, bang).chiTiet[0].quy_doi, 40);
+    const be = uocTinhNhanh({ ...nhaMau, loai_mong: 'be' }, bang).chiTiet[0];
+    assert.equal(be.hang_muc, 'Móng bè');
+    assert.equal(be.quy_doi, 35);
   });
 });
 
@@ -70,12 +73,25 @@ describe('R1 – giá trị biên diện tích và số tầng', () => {
   });
 
   it('Loại móng, mái, gói không hợp lệ bị chặn', () => {
-    loiDauVao(() => uocTinhNhanh({ ...nhaMau, loai_mong: 'be' }, bang));
+    loiDauVao(() => uocTinhNhanh({ ...nhaMau, loai_mong: 'abc' }, bang));
     loiDauVao(() => uocTinhNhanh({ ...nhaMau, goi: 'abc' }, bang));
   });
 
   it('Diện tích phần phụ âm bị chặn', () => {
     loiDauVao(() => uocTinhNhanh({ ...nhaMau, phu: { ban_cong: -1 } }, bang));
+  });
+
+  it('Đơn giá riêng thay cho giá mặc định; vẫn trả về giá mặc định để so sánh', () => {
+    const kq = uocTinhNhanh({ ...nhaMau, don_gia_m2: 4_500_000 }, bang);
+    assert.equal(kq.chiPhi, 1_800_000_000);
+    assert.equal(kq.laGiaRieng, true);
+    assert.equal(kq.donGiaMacDinh, 4_000_000);
+    assert.equal(uocTinhNhanh(nhaMau, bang).laGiaRieng, false);
+  });
+
+  it('Đơn giá riêng bằng 0 hoặc âm bị chặn', () => {
+    loiDauVao(() => uocTinhNhanh({ ...nhaMau, don_gia_m2: 0 }, bang));
+    loiDauVao(() => uocTinhNhanh({ ...nhaMau, don_gia_m2: -1 }, bang));
   });
 
   it('Thiếu đơn giá cho gói/mức đã chọn thì báo lỗi rõ ràng', () => {

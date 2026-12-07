@@ -1,3 +1,4 @@
 ﻿ma,gia_tri,don_vi,mo_ta,nguon
 NHAN_CONG_M2,1500000,đ/m2 sàn,Đơn giá nhân công trọn gói theo m2 sàn (không tính móng mái quy đổi),Chủ thầu cung cấp 06/11/2026
 DU_PHONG,0.10,tỷ lệ,Tỷ lệ dự phòng trên tổng chi phí,Chủ thầu cung cấp 06/11/2026
+HAO_HUT_VUA_BE_TONG,0.025,tỷ lệ,Hao hụt vữa bê tông đổ tại chỗ bằng thủ công (vận chuyển và đổ),TT38/2026 PL VII mã 21.2001

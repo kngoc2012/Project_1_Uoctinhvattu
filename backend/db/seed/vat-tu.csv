@@ -1,11 +1,11 @@
-﻿ma,ten,don_vi,quy_cach,don_vi_mua,he_so_mua,ty_le_hao_hut
-XM_PCB30,Xi măng PCB30,kg,Bao 50 kg (TCVN 6260:2020),bao,50,0.01
-CAT_VANG,Cát vàng (đổ bê tông),m3,Cát hạt to (TCVN 7570:2006),m3,1,0.02
-CAT_DEN,Cát đen (xây trát),m3,Cát mịn ML 1.5-2.0 (TCVN 7570:2006),m3,1,0.02
-DA_1X2,Đá dăm 1x2,m3,Đá 10-20 mm (TCVN 7570:2006),m3,1,0.015
-NUOC,Nước thi công,lit,,m3,1000,0
-GACH_DAC,Gạch đặc đất sét nung,vien,220x105x60 mm (TCVN 1451:1998),vien,1,0.015
-GACH_LAT_600,Gạch lát nền 600x600,m2,600x600 mm,m2,1,0.02
-THEP_CB,Thép cốt bê tông,kg,Thép thanh vằn (TCVN 1651-2:2018),kg,1,0.02
-VAN_KHUON,Ván khuôn (khấu hao),m2,Ván ép phủ phim,m2,1,0
-XM_PCB40,Xi măng PCB40 (đổ mái),kg,Bao 50 kg (TCVN 6260:2020),bao,50,0.01
+﻿ma,ten,don_vi,quy_cach,don_vi_mua,he_so_mua,ty_le_hao_hut,nguon_hao_hut
+XM_PCB30,Xi măng PCB30,kg,Bao 50 kg (TCVN 6260:2020),bao,50,0.01,TT38/2026 mã 21.1135
+CAT_VANG,Cát vàng (đổ bê tông),m3,Cát hạt to mô đun >2 (TCVN 7570:2006),m3,1,0.02,TT38/2026 mã 21.1010
+CAT_DEN,Cát mịn (xây trát),m3,Cát mịn mô đun 1.5÷2 (TCVN 7570:2006),m3,1,0.035,TT38/2026 mã 21.1011
+DA_1X2,Đá dăm 1x2,m3,Đá 10-20 mm (TCVN 7570:2006),m3,1,0.03,TT38/2026 mã 21.1033
+NUOC,Nước thi công,lit,,m3,1000,0,Không có trong bảng hao hụt
+GACH_DAC,Gạch đặc đất sét nung,vien,220x105x60 mm (TCVN 1451:1998),vien,1,0.015,TT38/2026 mã 21.1048
+GACH_LAT_600,Gạch lát nền 600x600,m2,600x600 mm,m2,1,0.01,TT38/2026 mã 21.1058
+THEP_CB,Thép cốt bê tông,kg,Thép thanh vằn (TCVN 1651-2:2018),kg,1,0.02,TT38/2026 mã 21.1105
+VAN_KHUON,Ván khuôn (khấu hao),m2,Ván ép phủ phim,m2,1,0,Ván ép luân chuyển; gỗ ván khuôn gia công lần đầu là 5% (mã 21.1072)
+XM_PCB40,Xi măng PCB40 (đổ mái),kg,Bao 50 kg (TCVN 6260:2020),bao,50,0.01,TT38/2026 mã 21.1135

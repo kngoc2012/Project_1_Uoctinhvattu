@@ -1,0 +1,126 @@
+// Test API Sprint 2: hạng mục, cấu kiện, bóc tách (CSDL tạm, dữ liệu định mức thật từ seed)
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, describe, it } from 'node:test';
+import { taoCsdl } from '../db/init-db.mjs';
+import { taoApp } from '../src/app.js';
+import { moCsdl } from '../src/db.js';
+
+let server, db, base, token, congTac;
+const thuMuc = mkdtempSync(join(tmpdir(), 'boc-tach-'));
+
+async function goi(phuongThuc, duongDan, body) {
+  const res = await fetch(base + duongDan, {
+    method: phuongThuc,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const text = await res.text();
+  return { status: res.status, data: text ? JSON.parse(text) : null };
+}
+
+before(async () => {
+  const dbPath = join(thuMuc, 'test.db');
+  taoCsdl(dbPath);
+  db = moCsdl(dbPath);
+  server = taoApp(db).listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://localhost:${server.address().port}/api`;
+  const dk = await goi('POST', '/auth/dang-ky', {
+    ho_ten: 'Chủ thầu', email: 'bo@test.vn', so_dien_thoai: '0912345678', mat_khau: 'matkhau1',
+  });
+  token = dk.data.token;
+  congTac = Object.fromEntries((await goi('GET', '/du-lieu-nen/cong-tac')).data.map((c) => [c.ma, c.id]));
+});
+
+after(() => {
+  server.close();
+  db.close();
+  rmSync(thuMuc, { recursive: true, force: true });
+});
+
+const tim = (ds, ma) => ds.find((x) => x.ma === ma);
+
+describe('Sprint 2 – bóc tách theo cấu kiện', () => {
+  let ctId, tang1, cot;
+
+  it('US05 – tạo công trình và các hạng mục theo thứ tự', async () => {
+    ctId = (await goi('POST', '/cong-trinh', { ten: 'Nhà 5×20' })).data.id;
+    for (const ten of ['Móng', 'Tầng 1', 'Mái']) {
+      assert.equal((await goi('POST', `/cong-trinh/${ctId}/hang-muc`, { ten })).status, 201);
+    }
+    const ds = (await goi('GET', `/cong-trinh/${ctId}/hang-muc`)).data;
+    assert.deepEqual(ds.map((h) => [h.ten, h.thu_tu]), [['Móng', 1], ['Tầng 1', 2], ['Mái', 3]]);
+    tang1 = ds[1].id;
+  });
+
+  it('US06 – thêm 12 cột M250 và 1 tường 220', async () => {
+    const r = await goi('POST', `/hang-muc/${tang1}/cau-kien`, {
+      loai: 'cot', ten: 'Cột C1', dai: 0.22, rong: 0.22, cao: 3.6, so_luong: 12, cong_tac_id: congTac.BT_M250, ham_luong_thep: 150,
+    });
+    assert.equal(r.status, 201);
+    cot = r.data.id;
+    assert.equal((await goi('POST', `/hang-muc/${tang1}/cau-kien`, {
+      loai: 'tuong', ten: 'Tường trục A', dai: 20, cao: 3.3, rong: 0.22, cong_tac_id: congTac.XAY_GACH_DAC, dien_tich_tru: 6,
+    })).status, 201);
+  });
+
+  it('R3, R4 và công tác sai loại bị chặn', async () => {
+    const coSai = { loai: 'cot', ten: 'X', dai: 0.22, rong: 0.22, cao: 0, so_luong: 1, cong_tac_id: congTac.BT_M250 };
+    assert.equal((await goi('POST', `/hang-muc/${tang1}/cau-kien`, coSai)).status, 400);
+    assert.equal((await goi('POST', `/hang-muc/${tang1}/cau-kien`, {
+      loai: 'tuong', ten: 'T', dai: 20, cao: 3.3, rong: 0.22, cong_tac_id: congTac.XAY_GACH_DAC, dien_tich_tru: 70,
+    })).status, 400);
+    assert.equal((await goi('POST', `/hang-muc/${tang1}/cau-kien`, { ...coSai, cao: 3, cong_tac_id: congTac.TRAT_TUONG })).status, 400);
+  });
+
+  it('US07 – bóc tách công trình: vật tư của 12 cột khớp ví dụ tính tay', async () => {
+    const { data } = await goi('GET', `/cong-trinh/${ctId}/boc-tach`);
+    const hm = data.hangMuc.find((h) => h.id === tang1);
+    const c = hm.cauKien.find((k) => k.id === cot);
+    assert.equal(tim(c.khoiLuong, 'BT_M250').khoi_luong, 2.0909);
+    assert.equal(tim(c.vatTu, 'XM_PCB30').so_luong, 777.815); // 2,0909 m³ × 372 kg (TT38/2026 mã 11.11324)
+    // Tường 13,2 m³ × 542 viên (TT38/2026 mã 12.21103)
+    assert.equal(tim(data.tongVatTu, 'GACH_DAC').so_luong, 7154.4);
+    // Xi măng toàn công trình = cột + vữa xây tường (13,2 m³ × 97,15 kg)
+    assert.equal(tim(data.tongVatTu, 'XM_PCB30').so_luong, Math.round((2.0909 * 372 + 13.2 * 97.15) * 1000) / 1000);
+  });
+
+  it('US08 – nhân bản cấu kiện và sao chép cả tầng', async () => {
+    assert.equal((await goi('POST', `/cau-kien/${cot}/nhan-ban`)).data.ten, 'Cột C1 (bản sao)');
+    const tang2 = await goi('POST', `/hang-muc/${tang1}/sao-chep`, { ten: 'Tầng 2' });
+    assert.equal(tang2.status, 201);
+    const { data } = await goi('GET', `/cong-trinh/${ctId}/boc-tach`);
+    const t1 = data.hangMuc.find((h) => h.id === tang1);
+    const t2 = data.hangMuc.find((h) => h.id === tang2.data.id);
+    assert.equal(t2.cauKien.length, t1.cauKien.length);
+    assert.deepEqual(t2.tongVatTu, t1.tongVatTu);
+  });
+
+  it('Sửa cấu kiện thì kết quả tính lại; xóa cấu kiện', async () => {
+    const r = await goi('PUT', `/cau-kien/${cot}`, { so_luong: 6 });
+    assert.equal(r.data.so_luong, 6);
+    assert.equal((await goi('DELETE', `/cau-kien/${cot}`)).status, 204);
+    assert.equal((await goi('PUT', `/cau-kien/${cot}`, { so_luong: 2 })).status, 404);
+  });
+
+  it('Nhân bản công trình sao chép cả hạng mục và cấu kiện', async () => {
+    const banSao = (await goi('POST', `/cong-trinh/${ctId}/nhan-ban`)).data;
+    const goc = (await goi('GET', `/cong-trinh/${ctId}/boc-tach`)).data;
+    const moi = (await goi('GET', `/cong-trinh/${banSao.id}/boc-tach`)).data;
+    assert.deepEqual(moi.tongVatTu, goc.tongVatTu);
+  });
+
+  it('R7 – công trình hoàn thành thì không sửa được hạng mục, cấu kiện', async () => {
+    for (const tt of ['dang_bao_gia', 'dang_thi_cong', 'hoan_thanh']) {
+      await goi('PUT', `/cong-trinh/${ctId}/trang-thai`, { trang_thai: tt });
+    }
+    assert.equal((await goi('POST', `/cong-trinh/${ctId}/hang-muc`, { ten: 'Tum' })).status, 409);
+    assert.equal((await goi('POST', `/hang-muc/${tang1}/cau-kien`, {
+      loai: 'san', ten: 'Sàn', dai: 5, rong: 20, cao: 0.1, cong_tac_id: congTac.BT_M250,
+    })).status, 409);
+    assert.equal((await goi('GET', `/cong-trinh/${ctId}/boc-tach`)).status, 200);
+  });
+});

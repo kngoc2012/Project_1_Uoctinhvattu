@@ -51,6 +51,7 @@ export function authService(db) {
         ho_ten: ho_ten.trim(), email: emailChuan, so_dien_thoai: sdt,
         tinh_thanh: tinh_thanh?.trim() || null, mat_khau_hash: bamMatKhau(mat_khau), vai_tro,
       });
+      if (vai_tro === 'admin') repo.nhanGiaThucTeMau(id);
       const nd = repo.timTheoId(id);
       return { nguoiDung: nd, token: taoToken(nd) };
     },

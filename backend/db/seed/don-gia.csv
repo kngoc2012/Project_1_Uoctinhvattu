@@ -1,11 +1,25 @@
-﻿vat_tu,gia,ngay_ap_dung,nha_cung_cap,nguon
-XM_PCB30,1400,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu (70.000 đ/bao 50 kg)
-CAT_VANG,750000,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu
-CAT_DEN,430000,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu
-DA_1X2,500000,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu
-GACH_DAC,1400,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu
-THEP_CB,14000,2026-11-06,Cửa hàng lẻ,Giá thực tế chủ thầu
-NUOC,15,2026-10-01,,Giá minh họa - chưa có giá thực tế
-GACH_LAT_600,180000,2026-10-01,,Giá minh họa - chưa có giá thực tế
-VAN_KHUON,60000,2026-10-01,,Giá minh họa - chưa có giá thực tế
-XM_PCB40,1400,2026-11-06,,Tạm bằng giá PCB30 - cần hỏi giá PCB40
+﻿vat_tu,tinh,khu_vuc,loai_gia,gia,ngay_ap_dung,so_van_ban,nha_cung_cap,nguon
+XM_PCB30,ninh-binh,Khu vực 5,cong_bo,1732,2026-09-01,11452/CB-SXD,,Xi măng bao PCB30 – trang 7 – giá bình quân tháng 9/2026 chưa VAT
+XM_PCB30,ninh-binh,Khu vực 6,cong_bo,1732,2026-09-01,11452/CB-SXD,,Xi măng bao PCB30 – trang 7 – giá bình quân tháng 9/2026 chưa VAT
+XM_PCB40,ninh-binh,Khu vực 5,cong_bo,1795,2026-09-01,11452/CB-SXD,,Xi măng bao PCB40 – trang 7 – chưa VAT
+XM_PCB40,ninh-binh,Khu vực 6,cong_bo,1795,2026-09-01,11452/CB-SXD,,Xi măng bao PCB40 – trang 7 – chưa VAT
+CAT_VANG,ninh-binh,Khu vực 5,cong_bo,670000,2026-09-01,11452/CB-SXD,,Cát vàng mô đun >2.0 – giá trung bình khu vực – trang 24 – chưa VAT
+CAT_VANG,ninh-binh,Khu vực 6,cong_bo,680000,2026-09-01,11452/CB-SXD,,Cát vàng mô đun >2.0 – giá trung bình khu vực – trang 24 – chưa VAT
+CAT_DEN,ninh-binh,Khu vực 5,cong_bo,400000,2026-09-01,11452/CB-SXD,,Cát xây trát mô đun 0.7÷2.0 – giá trung bình khu vực – trang 24 – chưa VAT
+CAT_DEN,ninh-binh,Khu vực 6,cong_bo,410000,2026-09-01,11452/CB-SXD,,Cát xây trát mô đun 0.7÷2.0 – giá trung bình khu vực – trang 24 – chưa VAT
+DA_1X2,ninh-binh,Khu vực 5,cong_bo,440000,2026-09-01,11452/CB-SXD,,Đá 1x2 – giá bán tại mỏ trang 16 – CHƯA gồm vận chuyển đến công trình
+DA_1X2,ninh-binh,Khu vực 6,cong_bo,440000,2026-09-01,11452/CB-SXD,,Đá 1x2 – giá bán tại mỏ trang 16 – CHƯA gồm vận chuyển đến công trình
+GACH_DAC,ninh-binh,Khu vực 5,cong_bo,2000,2026-09-01,11452/CB-SXD,,Gạch đặc – trang 34 nhóm gạch xây – chưa VAT
+GACH_DAC,ninh-binh,Khu vực 6,cong_bo,2000,2026-09-01,11452/CB-SXD,,Gạch đặc – trang 34 nhóm gạch xây – chưa VAT
+THEP_CB,ninh-binh,Khu vực 5,cong_bo,16700,2026-09-01,11452/CB-SXD,,Thép thanh vằn CB300-V D12÷20 L=11.7m – trang 11 – chưa VAT
+THEP_CB,ninh-binh,Khu vực 6,cong_bo,16700,2026-09-01,11452/CB-SXD,,Thép thanh vằn CB300-V D12÷20 L=11.7m – trang 11 – chưa VAT
+GACH_LAT_600,ninh-binh,Khu vực 5,cong_bo,216000,2026-09-01,11452/CB-SXD,Viglacera,Gạch semi-porcelain 60x60 – trang 150 – chưa VAT
+GACH_LAT_600,ninh-binh,Khu vực 6,cong_bo,216000,2026-09-01,11452/CB-SXD,Viglacera,Gạch semi-porcelain 60x60 – trang 150 – chưa VAT
+XM_PCB30,ninh-binh,Khu vực 5,thuc_te,1400,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế (70.000 đ/bao 50 kg)
+CAT_VANG,ninh-binh,Khu vực 5,thuc_te,750000,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế
+CAT_DEN,ninh-binh,Khu vực 5,thuc_te,430000,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế
+DA_1X2,ninh-binh,Khu vực 5,thuc_te,500000,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế
+GACH_DAC,ninh-binh,Khu vực 5,thuc_te,1400,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế
+THEP_CB,ninh-binh,Khu vực 5,thuc_te,14000,2026-11-06,,Cửa hàng lẻ,Giá chủ thầu mua thực tế
+NUOC,ninh-binh,Khu vực 5,thuc_te,15,2026-10-01,,,Giá minh họa – công bố giá không có nước thi công
+VAN_KHUON,ninh-binh,Khu vực 5,thuc_te,60000,2026-10-01,,,Giá minh họa – chưa có giá thực tế

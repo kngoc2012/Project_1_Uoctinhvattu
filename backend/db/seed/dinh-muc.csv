@@ -1,33 +1,33 @@
-﻿cong_tac,vat_tu,so_luong,da_xac_nhan,nguon,ghi_chu
-BT_M150,XM_PCB30,288,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
-BT_M150,CAT_VANG,0.505,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M150,DA_1X2,0.913,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M150,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M200,XM_PCB30,350,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
-BT_M200,CAT_VANG,0.481,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M200,DA_1X2,0.900,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M200,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M250,XM_PCB30,415,1,Tham khảo ĐM 1784/BXD-VP,Cấp phối 1 m3 bê tông theo xi măng PC30; chủ thầu xác nhận 06/11/2026
-BT_M250,CAT_VANG,0.455,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M250,DA_1X2,0.887,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M250,NUOC,185,1,Tham khảo ĐM 1784/BXD-VP,
-BT_M250_PCB40,XM_PCB40,380,1,Chủ thầu cung cấp 06/11/2026,Xi măng PCB40 cho bê tông đổ mái
-BT_M250_PCB40,CAT_VANG,0.455,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30 - chủ thầu chỉ xác nhận lượng xi măng
-BT_M250_PCB40,DA_1X2,0.887,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30
-BT_M250_PCB40,NUOC,185,0,Tham khảo ĐM 1784/BXD-VP,Tạm lấy như M250 PCB30
-COT_THEP,THEP_CB,1,1,Thông lệ,Hao hụt tính ở bảng vật tư
-VAN_KHUON,VAN_KHUON,1,1,Thông lệ,Hao hụt tính ở bảng vật tư
-XAY_GACH_DAC,GACH_DAC,550,1,Tham khảo ĐM 1784/BXD-VP,Gạch 220x105x60 / 1 m3 xây; chủ thầu xác nhận 06/11/2026
-XAY_GACH_DAC,XM_PCB30,71.63,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 247 kg XM/m3 vữa
-XAY_GACH_DAC,CAT_DEN,0.3161,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 1.09 m3 cát/m3 vữa
-XAY_GACH_DAC,NUOC,75.4,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.29 m3 vữa M75 x 260 lít/m3 vữa
-TRAT_TUONG,XM_PCB30,4.20,1,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.017 m3 vữa M75 / 1 m2 trát; chủ thầu xác nhận 06/11/2026
-TRAT_TUONG,CAT_DEN,0.0185,1,Tham khảo ĐM 1784/BXD-VP,
-TRAT_TUONG,NUOC,4.42,1,Tham khảo ĐM 1784/BXD-VP,
-LANG_NEN,XM_PCB30,6.18,0,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.025 m3 vữa M75 / 1 m2 láng
-LANG_NEN,CAT_DEN,0.0273,0,Tham khảo ĐM 1784/BXD-VP,
-LANG_NEN,NUOC,6.5,0,Tham khảo ĐM 1784/BXD-VP,
-LAT_NEN_600,GACH_LAT_600,1,0,Tham khảo ĐM 1784/BXD-VP,Hao hụt gạch tính ở bảng vật tư
-LAT_NEN_600,XM_PCB30,6.18,0,Tham khảo ĐM 1784/BXD-VP,Quy đổi 0.025 m3 vữa lót M75 / 1 m2 lát
-LAT_NEN_600,CAT_DEN,0.0273,0,Tham khảo ĐM 1784/BXD-VP,
-LAT_NEN_600,NUOC,6.5,0,Tham khảo ĐM 1784/BXD-VP,
+﻿cong_tac,vat_tu,so_luong,da_gom_hao_hut,nguon,ghi_chu
+BT_M150,XM_PCB30,275,0,TT38/2026 mã 11.11322,Cấp phối 1 m3 bê tông
+BT_M150,CAT_VANG,0.508,0,TT38/2026 mã 11.11322,
+BT_M150,DA_1X2,0.829,0,TT38/2026 mã 11.11322,
+BT_M150,NUOC,191,0,TT38/2026 mã 11.11322,
+BT_M200,XM_PCB30,324,0,TT38/2026 mã 11.11323,Cấp phối 1 m3 bê tông
+BT_M200,CAT_VANG,0.497,0,TT38/2026 mã 11.11323,
+BT_M200,DA_1X2,0.811,0,TT38/2026 mã 11.11323,
+BT_M200,NUOC,191,0,TT38/2026 mã 11.11323,
+BT_M250,XM_PCB30,372,0,TT38/2026 mã 11.11324,Cấp phối 1 m3 bê tông; chủ thầu quen dùng khoảng 415 kg (đặt ở định mức riêng nếu muốn)
+BT_M250,CAT_VANG,0.486,0,TT38/2026 mã 11.11324,
+BT_M250,DA_1X2,0.793,0,TT38/2026 mã 11.11324,
+BT_M250,NUOC,191,0,TT38/2026 mã 11.11324,
+BT_M250_PCB40,XM_PCB40,310,0,TT38/2026 mã 11.12323,Chủ thầu quen dùng 380 kg (đặt ở định mức riêng nếu muốn)
+BT_M250_PCB40,CAT_VANG,0.501,0,TT38/2026 mã 11.12323,
+BT_M250_PCB40,DA_1X2,0.817,0,TT38/2026 mã 11.12323,
+BT_M250_PCB40,NUOC,190,0,TT38/2026 mã 11.12323,
+COT_THEP,THEP_CB,1,0,Thông lệ,Hao hụt tính ở bảng vật tư
+VAN_KHUON,VAN_KHUON,1,0,Thông lệ,Hao hụt tính ở bảng vật tư
+XAY_GACH_DAC,GACH_DAC,542,0,TT38/2026 mã 12.21103,Tường dày ≤33 cm
+XAY_GACH_DAC,XM_PCB30,97.15,0,TT38/2026 mã 12.21103 + 12.10144,Quy đổi 0.29 m3 vữa M75 × 335 kg XM/m3 vữa
+XAY_GACH_DAC,CAT_DEN,0.3219,0,TT38/2026 mã 12.21103 + 12.10144,Quy đổi 0.29 m3 vữa M75 × 1.11 m3 cát/m3 vữa
+XAY_GACH_DAC,NUOC,78.88,0,TT38/2026 mã 12.21103 + 12.10144,Quy đổi 0.29 m3 vữa M75 × 272 lít/m3 vữa
+TRAT_TUONG,XM_PCB30,5.695,1,TT38/2026 mã 12.31102 + 12.10144,17 lít vữa M75 / 1 m2 trát; đã gồm hao hụt thi công
+TRAT_TUONG,CAT_DEN,0.01887,1,TT38/2026 mã 12.31102 + 12.10144,
+TRAT_TUONG,NUOC,4.624,1,TT38/2026 mã 12.31102 + 12.10144,
+LANG_NEN,XM_PCB30,8.375,1,TT38/2026 mã 12.31602 + 12.10144,25 lít vữa M75 / 1 m2 láng dày 2 cm; đã gồm hao hụt thi công
+LANG_NEN,CAT_DEN,0.02775,1,TT38/2026 mã 12.31602 + 12.10144,
+LANG_NEN,NUOC,6.8,1,TT38/2026 mã 12.31602 + 12.10144,
+LAT_NEN_600,GACH_LAT_600,1,0,TT38/2026 mã 12.32118,Gạch tiết diện ≤0.36 m2; hao hụt gạch tính ở bảng vật tư
+LAT_NEN_600,XM_PCB30,6.744,1,TT38/2026 mã 12.32118 + 12.10143,25 lít vữa lót M50 (6.1 kg) + 0.644 kg XM; chưa tính 0.099 kg xi măng trắng
+LAT_NEN_600,CAT_DEN,0.029,1,TT38/2026 mã 12.32118 + 12.10143,
+LAT_NEN_600,NUOC,6.9,1,TT38/2026 mã 12.32118 + 12.10143,

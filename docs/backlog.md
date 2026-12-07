@@ -10,10 +10,10 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US02 | Tạo, sửa, xóa, nhân bản công trình | Must | 3 | 1 | Xong |
 | US03 | Quản lý vật tư, định mức, đơn giá | Must | 5 | 1 | Xong |
 | US04 | Ước tính nhanh theo diện tích, số tầng, móng, mái | Must | 5 | 1 | Xong |
-| US05 | Chia công trình thành hạng mục | Must | 2 | 2 | Chưa làm |
-| US06 | Nhập kích thước móng, cột, dầm, sàn, tường | Must | 8 | 2 | Chưa làm |
-| US07 | Tự tính khối lượng và vật tư từng cấu kiện | Must | 8 | 2 | Chưa làm |
-| US08 | Nhân bản cấu kiện, sao chép cả tầng | Should | 3 | 2 | Chưa làm |
+| US05 | Chia công trình thành hạng mục | Must | 2 | 2 | Xong |
+| US06 | Nhập kích thước móng, cột, dầm, sàn, tường | Must | 8 | 2 | Xong |
+| US07 | Tự tính khối lượng và vật tư từng cấu kiện | Must | 8 | 2 | Xong |
+| US08 | Nhân bản cấu kiện, sao chép cả tầng | Should | 3 | 2 | Xong |
 | US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Chưa làm |
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Chưa làm |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Chưa làm |
@@ -51,7 +51,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 - [x] Backend Node.js + Express, chia lớp routes → services → repositories
 - [x] US01 Đăng ký / đăng nhập (scrypt + JWT); người đăng ký đầu tiên là admin
 - [x] US02 Công trình: tạo, sửa, xóa, nhân bản, lọc theo trạng thái, vòng đời trạng thái (R7)
-- [x] US03 Dữ liệu nền: sửa hao hụt (R5), thêm giá theo ngày (R6), sửa / xác nhận định mức, hệ số, đơn giá/m², tham số
+- [x] US03 Dữ liệu nền: sửa hao hụt (R5), thêm giá theo ngày (R6), sửa định mức, hệ số, đơn giá/m², tham số
 - [x] US04 Ước tính nhanh: tự tính lại khi đổi thông số, có phần phụ (sân, ban công, tum) và dự phòng
 - [x] Giao diện React + Ant Design, responsive, PWA (manifest, service worker, icon)
 - [x] 25 test tự động (unit + API) đều đạt
@@ -60,3 +60,34 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 - [ ] Sprint Review: chủ thầu dùng thử bản demo 1, ghi lại góp ý
 
 **Retrospective:** _(ghi sau Sprint Review)_
+
+## Sprint 2 – Tính chi tiết theo cấu kiện
+
+**Mục tiêu:** nhập cấu kiện từ bản vẽ và tự tính khối lượng, vật tư.
+
+- [x] US05 Hạng mục: thêm, đổi tên, xóa, sắp theo thứ tự
+- [x] US06 Form cấu kiện theo loại: móng, cột, dầm, sàn, tường, hoàn thiện (tiết diện nhập bằng cm, chiều dài bằng m)
+- [x] US07 Module tính toán `khoiLuong.js`: khối lượng bê tông / xây / hoàn thiện, ván khuôn, cốt thép theo hàm lượng; nhân định mức ra vật tư; cộng dồn theo hạng mục và cả công trình
+- [x] US08 Nhân bản cấu kiện, sao chép cả hạng mục (tầng 2 giống tầng 1)
+- [x] R3, R4 kiểm tra ở máy chủ; công tác phải đúng loại cấu kiện; R7 chặn sửa công trình đã hoàn thành
+- [x] Đối chiếu ví dụ tính tay: 12 cột 22×22, cao 3,6 m, M250 → 2,09 m³ bê tông, 777,8 kg xi măng (372 kg/m³ theo Thông tư 38/2026)
+- [x] 48 test tự động đều đạt (thêm 14 unit test tính khối lượng, 8 test API)
+- [ ] Nhập thử công trình thật của chủ thầu khi có bản vẽ kết cấu (dùng ở Sprint 4)
+- [ ] Sprint Review với chủ thầu
+
+**Retrospective:** _(ghi sau Sprint Review)_
+
+### Bổ sung Sprint 2 – Dữ liệu theo văn bản Bộ Xây dựng và giá theo khu vực (07/11/2026)
+
+- [x] Định mức, cấp phối, hao hụt theo **Phụ lục VII Thông tư 38/2026/TT-BXD** (thay văn bản 1784/BXD-VP năm 2007); đánh dấu công tác trát, láng, lát đã gồm hao hụt
+- [x] Danh mục **34 tỉnh, thành** (địa giới từ 01/7/2025), mỗi tỉnh có "Toàn tỉnh" và khu vực con theo công bố giá của Sở Xây dựng
+- [x] Hai loại giá: **công bố** (bắt buộc số văn bản) và **thực tế**; khu vực chưa có giá riêng dùng giá toàn tỉnh
+- [x] Giá thật Ninh Bình khu vực 5, 6 (Nam Định cũ) từ công bố **11452/CB-SXD** tháng 9/2026
+- [x] Nhập cả bảng giá từ file CSV (Excel), tải file mẫu; một dòng sai thì không lưu dòng nào
+- [x] Công trình chọn khu vực và nguồn giá (dùng ở Sprint 3 khi tính tiền)
+- [x] **Phân quyền:** định mức của Bộ, hao hụt, giá công bố, hệ số, đơn giá/m² mặc định và tham số dùng chung chỉ admin sửa được (kiểm tra ở backend, trả 403)
+- [x] **Định mức riêng** của từng chủ thầu: chỉ áp dụng cho công trình của người đó, có nút "Về định mức của Bộ", màn hình bóc tách báo rõ khi đang dùng; bỏ cột "Xác nhận"
+- [x] **Giá thực tế** thuộc riêng người nhập; giá công bố dùng chung
+- [x] 61 test tự động đều đạt
+- [x] Định mức xi măng: theo Thông tư 38/2026 (M250 = 372 kg/m³ ở độ sụt 6÷8 cm); số của chủ thầu chỉ để tham khảo
+- [x] Thêm móng bè hệ số 35% (số của chủ thầu, tham khảo; chưa tìm thấy văn bản Bộ Xây dựng quy định hệ số này)

@@ -3,6 +3,7 @@ import express from 'express';
 import { xuLyLoi } from './loi.js';
 import { yeuCauDangNhap } from './middleware/xacThuc.js';
 import { authRoutes } from './routes/authRoutes.js';
+import { bocTachRoutes } from './routes/bocTachRoutes.js';
 import { congTrinhRoutes } from './routes/congTrinhRoutes.js';
 import { duLieuNenRoutes } from './routes/duLieuNenRoutes.js';
 import { duLieuNenService } from './services/duLieuNenService.js';
@@ -19,6 +20,7 @@ export function taoApp(db) {
   app.use('/api', yeuCauDangNhap);
   app.use('/api/cong-trinh', congTrinhRoutes(db));
   app.use('/api/du-lieu-nen', duLieuNenRoutes(db));
+  app.use('/api', bocTachRoutes(db));
 
   const duLieuNen = duLieuNenService(db);
   app.post('/api/uoc-tinh-nhanh', (req, res) => res.json(uocTinhNhanh(req.body ?? {}, duLieuNen.bangUocTinh())));

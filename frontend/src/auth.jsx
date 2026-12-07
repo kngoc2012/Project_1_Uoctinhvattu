@@ -42,3 +42,4 @@ export function AuthProvider({ children }) {
 }
 
 export const useAuth = () => useContext(AuthContext);
+export const useLaAdmin = () => useAuth().nguoiDung?.vai_tro === 'admin';
