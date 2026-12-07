@@ -48,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên là admin). Tắt server bằng `Ctrl + C`.
+Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên là admin: sửa được định mức của Bộ, giá công bố và các số liệu dùng chung; tài khoản sau là chủ thầu: có giá thực tế và định mức riêng của mình). Tắt server bằng `Ctrl + C`.
 
 **Chạy test** (trong `backend`): `npm test`
 
@@ -56,7 +56,9 @@ Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên l
 
 ## Nguồn dữ liệu
 
-Định mức tham khảo Định mức vật tư trong xây dựng (văn bản 1784/BXD-VP) và Thông tư 38/2026/TT-BXD; đơn giá theo công bố giá vật liệu của Sở Xây dựng Hà Nội. Dữ liệu hiện tại là **giá trị tham khảo, chờ chủ thầu xác nhận** (cột `da_xac_nhan` trong bảng `dinh_muc`). Chi tiết ở Mục 14 của báo cáo.
+- **Định mức, cấp phối, hao hụt:** Phụ lục VII "Định mức sử dụng vật liệu xây dựng" kèm Thông tư 38/2026/TT-BXD của Bộ Xây dựng (mã hiệu ghi trong cột `nguon` của bảng `dinh_muc`, `vat_tu`).
+- **Giá vật liệu:** công bố giá của Sở Xây dựng từng tỉnh, thành (34 đơn vị), theo khu vực; mỗi dòng giá ghi số văn bản. Dữ liệu mẫu: Ninh Bình khu vực 5, 6 (Nam Định cũ) theo công bố 11452/CB-SXD tháng 9/2026. Tỉnh khác: vào **Dữ liệu nền → Vật tư & giá → Nhập bảng giá** (file CSV).
+- Chi tiết ở Mục 14 của báo cáo.
 
 ## Tiến độ
 
@@ -64,6 +66,6 @@ Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên l
 |---|---|---|
 | Sprint 0 | Khảo sát, thiết kế CSDL, dữ liệu nền | Xong |
 | Sprint 1 | Nền tảng + ước tính nhanh | Xong, chờ chủ thầu dùng thử |
-| Sprint 2 | Tính chi tiết theo cấu kiện | Chưa bắt đầu |
+| Sprint 2 | Tính chi tiết theo cấu kiện | Xong, chờ chủ thầu dùng thử |
 | Sprint 3 | Tổng hợp vật tư, chi phí, xuất file, PWA | Chưa bắt đầu |
 | Sprint 4 | Kiểm chứng, hoàn thiện | Chưa bắt đầu |

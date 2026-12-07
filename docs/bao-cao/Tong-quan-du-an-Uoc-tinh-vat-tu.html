@@ -85,11 +85,11 @@
 <table>
   <tr><th style="width:24%">Dữ liệu đầu vào</th><th style="width:16%">Người nhập</th><th>Nội dung chính</th></tr>
   <tr><td>Thông tin công trình</td><td>Chủ thầu</td><td>Tên, chủ nhà, địa chỉ, kích thước đất, số tầng, trạng thái</td></tr>
-  <tr><td>Thông số ước tính nhanh</td><td>Chủ thầu</td><td>Diện tích mỗi sàn, loại móng (đơn / băng / cọc), loại mái (tôn / BTCT / ngói), tầng hầm, tum, gói thi công (thô / trọn gói), mức vật liệu</td></tr>
-  <tr><td>Hạng mục &amp; cấu kiện</td><td>Chủ thầu</td><td>Móng, cột, dầm, sàn, tường, cầu thang, hoàn thiện: kích thước (dài, rộng, cao), số lượng, mác bê tông, loại gạch, diện tích cửa trừ ra</td></tr>
-  <tr><td>Định mức vật tư</td><td>Admin / Chủ thầu</td><td>Công tác (VD: bê tông M250 đá 1×2) → lượng từng vật tư trên 1 đơn vị; nguồn: định mức Bộ Xây dựng, hiệu chỉnh theo kinh nghiệm</td></tr>
-  <tr><td>Đơn giá vật tư</td><td>Chủ thầu</td><td>Giá, ngày áp dụng, nhà cung cấp; tham khảo công bố giá của Sở Xây dựng Hà Nội</td></tr>
-  <tr><td>Hệ số quy đổi &amp; đơn giá/m²</td><td>Chủ thầu</td><td>Hệ số móng, mái, tầng hầm; đơn giá/m² theo gói; tỷ lệ hao hụt từng vật tư</td></tr>
+  <tr><td>Thông số ước tính nhanh</td><td>Chủ thầu</td><td>Diện tích mỗi sàn, loại móng (đơn / băng / cọc / bè), loại mái (tôn / BTCT / ngói), tầng hầm, tum, gói thi công (thô / trọn gói), mức vật liệu</td></tr>
+  <tr><td>Hạng mục &amp; cấu kiện</td><td>Chủ thầu</td><td>Móng, cột, dầm, sàn, tường, hoàn thiện: kích thước (dài, rộng, cao), số lượng, mác bê tông, loại gạch, diện tích cửa trừ ra</td></tr>
+  <tr><td>Định mức vật tư</td><td>Admin / Chủ thầu</td><td>Công tác (VD: bê tông M250 đá 1×2) → lượng từng vật tư trên 1 đơn vị. Admin quản lý <b>định mức của Bộ Xây dựng</b> (dùng chung); mỗi chủ thầu có thể nhập <b>định mức riêng</b> theo kinh nghiệm, chỉ áp dụng cho công trình của mình</td></tr>
+  <tr><td>Đơn giá vật tư</td><td>Admin / Chủ thầu</td><td>Theo khu vực (34 tỉnh, thành và khu vực con của từng tỉnh): giá công bố của Sở Xây dựng (kèm số văn bản, admin nhập, dùng chung) và giá thực tế (chủ thầu nhập, chỉ người nhập thấy); nhập cả bảng giá từ file CSV</td></tr>
+  <tr><td>Hệ số quy đổi &amp; đơn giá/m²</td><td>Admin</td><td>Hệ số móng, mái, tầng hầm; đơn giá/m² mặc định theo gói; tỷ lệ hao hụt từng vật tư. Chủ thầu đổi được đơn giá/m² riêng cho từng công trình</td></tr>
   <tr><td>Tài khoản</td><td>Admin</td><td>Thông tin người dùng và vai trò</td></tr>
 </table>
 
@@ -107,8 +107,8 @@
 <h2>4. Actor và Use case</h2>
 <table>
   <tr><th style="width:18%">Actor</th><th style="width:24%">Mô tả</th><th>Use case chính</th></tr>
-  <tr><td>Chủ thầu</td><td>Người dùng chính</td><td>Quản lý công trình; ước tính nhanh; nhập hạng mục &amp; cấu kiện; xem tổng hợp vật tư &amp; chi phí; xuất Excel/PDF; cập nhật định mức &amp; đơn giá</td></tr>
-  <tr><td>Admin</td><td>Quản trị hệ thống</td><td>Quản lý tài khoản; quản lý thư viện định mức chuẩn</td></tr>
+  <tr><td>Chủ thầu</td><td>Người dùng chính</td><td>Quản lý công trình; ước tính nhanh; nhập hạng mục &amp; cấu kiện; xem tổng hợp vật tư &amp; chi phí; xuất Excel/PDF; nhập giá thực tế và định mức riêng</td></tr>
+  <tr><td>Admin</td><td>Quản trị hệ thống</td><td>Quản lý tài khoản; quản lý dữ liệu dùng chung: định mức của Bộ, giá công bố, hệ số quy đổi, đơn giá/m² mặc định</td></tr>
   <tr><td>Chủ nhà / Khách</td><td>Không cần đăng nhập</td><td>Xem báo giá qua link chia sẻ</td></tr>
 </table>
 
@@ -127,7 +127,7 @@
   <!-- associations -->
   <g stroke="#555" stroke-width="0.9">
     <line x1="76" y1="188" x2="196" y2="60"/><line x1="76" y1="188" x2="196" y2="115"/><line x1="76" y1="188" x2="196" y2="170"/><line x1="76" y1="188" x2="196" y2="225"/><line x1="76" y1="188" x2="196" y2="280"/><line x1="76" y1="188" x2="196" y2="335"/>
-    <line x1="644" y1="88" x2="524" y2="70"/><line x1="644" y1="88" x2="352" y2="335"/>
+    <line x1="644" y1="88" x2="524" y2="70"/>
     <line x1="644" y1="318" x2="524" y2="330"/>
   </g>
   <!-- use cases -->
@@ -141,8 +141,8 @@
     <text x="270" y="167">Nhập hạng mục</text><text x="270" y="179">&amp; cấu kiện</text>
     <text x="270" y="222">Tổng hợp vật tư</text><text x="270" y="234">&amp; chi phí</text>
     <text x="270" y="283">Xuất Excel / PDF</text>
-    <text x="270" y="332">Quản lý định mức</text><text x="270" y="344">&amp; đơn giá</text>
-    <text x="450" y="73">Quản lý tài khoản</text>
+    <text x="270" y="332">Giá thực tế &amp;</text><text x="270" y="344">định mức riêng</text>
+    <text x="450" y="67">Quản lý tài khoản &amp;</text><text x="450" y="79">dữ liệu dùng chung</text>
     <text x="450" y="167">Tính khối lượng</text><text x="450" y="179">&amp; vật tư</text>
     <text x="450" y="247">So sánh dự trù</text><text x="450" y="259">&amp; thực tế</text>
     <text x="450" y="333">Xem báo giá</text>
@@ -161,12 +161,12 @@
 <h2>5. Các phân hệ chức năng</h2>
 <table>
   <tr><th style="width:4%">#</th><th style="width:17%">Phân hệ</th><th>Chức năng chính</th><th style="width:13%">Actor</th><th style="width:11%">Ưu tiên</th></tr>
-  <tr><td>1</td><td>Tài khoản</td><td>Đăng nhập, phân quyền theo vai trò</td><td>Admin</td><td>MVP</td></tr>
+  <tr><td>1</td><td>Tài khoản</td><td>Đăng ký, đăng nhập (email hoặc số điện thoại); phân quyền: admin sửa dữ liệu dùng chung, chủ thầu có dữ liệu riêng</td><td>Admin, Chủ thầu</td><td>MVP</td></tr>
   <tr><td>2</td><td>Công trình</td><td>CRUD, nhân bản công trình; lọc theo trạng thái; chuyển trạng thái (Hình 3)</td><td>Chủ thầu</td><td>MVP</td></tr>
   <tr><td>3</td><td>Ước tính nhanh</td><td>Diện tích × hệ số quy đổi × đơn giá/m²; vật tư sơ bộ theo lượng trung bình/m²</td><td>Chủ thầu</td><td>MVP</td></tr>
   <tr><td>4</td><td>Bóc tách cấu kiện</td><td>Hạng mục; form riêng cho móng, cột, dầm, sàn, tường, hoàn thiện; nhân bản cấu kiện, sao chép cả tầng; tự tính khối lượng</td><td>Chủ thầu</td><td>MVP</td></tr>
   <tr><td>5</td><td>Tổng hợp &amp; chi phí</td><td>Gộp vật tư toàn công trình, cộng hao hụt, quy đổi bao/xe; nhân công, dự phòng; biểu đồ tỷ lệ</td><td>Hệ thống</td><td>MVP</td></tr>
-  <tr><td>6</td><td>Dữ liệu nền</td><td>Danh mục vật tư, thư viện ~20 định mức, bảng giá có lịch sử, hệ số quy đổi</td><td>Admin, Chủ thầu</td><td>MVP</td></tr>
+  <tr><td>6</td><td>Dữ liệu nền</td><td>Danh mục vật tư, định mức theo Thông tư 38/2026 và định mức riêng, bảng giá theo 34 tỉnh, thành có lịch sử, hệ số quy đổi</td><td>Admin, Chủ thầu</td><td>MVP</td></tr>
   <tr><td>7</td><td>Báo cáo</td><td>Xuất Excel, PDF báo giá, link chia sẻ cho khách</td><td>Chủ thầu, Khách</td><td>MVP (link: sau)</td></tr>
   <tr><td>8</td><td>Theo dõi thực tế</td><td>Nhập vật tư đã mua; so sánh dự trù; cảnh báo vượt</td><td>Chủ thầu</td><td>Sau</td></tr>
 </table>
@@ -178,9 +178,9 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
 <table class="avoid">
   <tr><th style="width:34%">Ví dụ tính tay: 12 cột 22×22 cm, cao 3,6 m, bê tông M250</th><th style="width:36%">Phép tính</th><th>Kết quả</th></tr>
   <tr><td>Thể tích bê tông</td><td>0,22 × 0,22 × 3,6 × 12</td><td>≈ 2,1 m³</td></tr>
-  <tr><td>Xi măng (định mức ≈ 400 kg/m³)</td><td>2,1 × 400</td><td>≈ 840 kg (≈ 17 bao)</td></tr>
-  <tr><td>Cát vàng (≈ 0,45 m³/m³)</td><td>2,1 × 0,45</td><td>≈ 0,95 m³</td></tr>
-  <tr><td>Đá 1×2 (≈ 0,89 m³/m³)</td><td>2,1 × 0,89</td><td>≈ 1,9 m³</td></tr>
+  <tr><td>Xi măng PCB30 (372 kg/m³, mã 11.11324)</td><td>2,09 × 372</td><td>≈ 778 kg (≈ 15,6 bao)</td></tr>
+  <tr><td>Cát vàng (0,486 m³/m³)</td><td>2,09 × 0,486</td><td>≈ 1,02 m³</td></tr>
+  <tr><td>Đá 1×2 (0,793 m³/m³)</td><td>2,09 × 0,793</td><td>≈ 1,66 m³</td></tr>
 </table>
 <p>Các luật dưới đây được kiểm tra ngay trên giao diện kèm thông báo lỗi rõ ràng. Mỗi luật có test case với expected output rõ ràng; module tính toán được unit test với các ví dụ tính tay như trên.</p>
 <table>
@@ -192,8 +192,9 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
   <tr><td>R5</td><td>Hao hụt mỗi vật tư trong khoảng 0–10%</td><td>3% hợp lệ; 15% hoặc −1% bị chặn</td><td>Boundary value</td></tr>
   <tr><td>R6</td><td>Đơn giá dùng bản có ngày áp dụng gần nhất ≤ ngày tính</td><td>Giá 01/10 và 01/11, tính ngày 05/11 → dùng giá 01/11</td><td>Equivalence partitioning</td></tr>
   <tr><td>R7</td><td>Công trình "Hoàn thành" chỉ được xem, không sửa (Hình 3)</td><td>Sửa cấu kiện khi đã hoàn thành bị chặn</td><td>State transition</td></tr>
+  <tr><td>R8</td><td>Chỉ admin sửa dữ liệu dùng chung; định mức riêng và giá thực tế chỉ có tác dụng với chính người nhập</td><td>Chủ thầu sửa định mức của Bộ → bị chặn (403); chủ thầu đặt định mức riêng → chỉ công trình của họ đổi</td><td>Decision table</td></tr>
 </table>
-<p class="note">Định mức và hệ số trên là giá trị tham khảo gần đúng dùng để minh họa; giá trị chính thức được tra từ các văn bản của Bộ Xây dựng (Mục 14) và chủ thầu xác nhận trong Sprint 0.</p>
+<p class="note">Định mức trong ví dụ lấy theo Phụ lục VII Thông tư 38/2026/TT-BXD (Mục 14); hệ số quy đổi ở R2 là thông lệ của chủ thầu, chỉ để tham khảo. Kinh nghiệm của chủ thầu chỉ để tham khảo và kiểm chứng; ai muốn dùng số khác thì nhập định mức riêng.</p>
 
 <h2>7. Vòng đời đối tượng Công trình</h2>
 <figure>
@@ -241,7 +242,7 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
 </svg>
 <figcaption>Hình 4. Sơ đồ quan hệ dữ liệu: dữ liệu công trình (hàng trên) nối với dữ liệu nền (hàng dưới) qua Công tác</figcaption>
 </figure>
-<p>Chuỗi tính toán: <b>CongTrinh → HangMuc → CauKien → CongTac → DinhMuc → VatTu → DonGia</b>. Định mức và giá nằm trong bảng riêng, nên khi thay đổi chỉ cần sửa dữ liệu, không phải sửa code.</p>
+<p>Chuỗi tính toán: <b>CongTrinh → HangMuc → CauKien → CongTac → DinhMuc → VatTu → DonGia</b>. Định mức và giá nằm trong bảng riêng, nên khi thay đổi chỉ cần sửa dữ liệu, không phải sửa code. Ngoài các bảng trên còn có: <b>TinhThanh, KhuVuc</b> (giá theo vùng), <b>DinhMucRieng</b> (định mức riêng của từng chủ thầu, ưu tiên hơn định mức của Bộ khi tính), <b>DonGiaM2, ThamSo</b>.</p>
 
 <h2>9. Kế hoạch triển khai theo Agile Scrum</h2>
 <p>Dự án chia thành <b>5 Sprint</b> nối tiếp nhau. Mỗi Sprint kết thúc bằng một bản chạy được để chủ thầu dùng thử và góp ý.</p>
@@ -257,7 +258,7 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
 </figure>
 <table>
   <tr><th style="width:10%">Sprint</th><th style="width:22%">Mục tiêu</th><th>Công việc chính</th><th style="width:22%">Bàn giao</th></tr>
-  <tr><td>Sprint 0</td><td>Hiểu nghiệp vụ, chuẩn bị dữ liệu</td><td>Phỏng vấn chủ thầu; thu thập ~20 định mức vào Excel; xin số liệu 2–3 công trình cũ; thiết kế CSDL, phác thảo giao diện; tạo repo Git, backlog</td><td>File định mức đã xác nhận, sơ đồ CSDL</td></tr>
+  <tr><td>Sprint 0</td><td>Hiểu nghiệp vụ, chuẩn bị dữ liệu</td><td>Phỏng vấn chủ thầu; thu thập định mức theo văn bản Bộ Xây dựng; xin số liệu 2–3 công trình cũ; thiết kế CSDL, phác thảo giao diện; tạo repo Git, backlog</td><td>Bảng định mức có ghi nguồn, sơ đồ CSDL</td></tr>
   <tr><td>Sprint 1</td><td>Bản ước tính nhanh dùng được</td><td>US01–US04: dựng khung, đăng nhập, quản lý công trình, dữ liệu nền, chế độ 1</td><td>Demo 1</td></tr>
   <tr><td>Sprint 2</td><td>Tính vật tư theo cấu kiện</td><td>US05–US08: hạng mục, form cấu kiện, module tính toán, unit test</td><td>Demo 2: căn nhà mẫu</td></tr>
   <tr><td>Sprint 3</td><td>Danh sách đi mua và báo giá</td><td>US09–US13: tổng hợp vật tư, chi phí, biểu đồ, Excel/PDF, PWA cài trên điện thoại</td><td>MVP hoàn chỉnh</td></tr>
@@ -286,11 +287,11 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
 
 <h3>Vai trò, hoạt động và Definition of Done</h3>
 <ul>
-  <li><b>Product Owner:</b> chủ thầu (bố của sinh viên) cung cấp yêu cầu, xác nhận định mức, nghiệm thu cuối Sprint.</li>
+  <li><b>Product Owner:</b> chủ thầu (bố của sinh viên) cung cấp yêu cầu và kinh nghiệm thực tế, dùng thử và nghiệm thu cuối Sprint.</li>
   <li><b>Scrum Master &amp; Development Team:</b> sinh viên lập kế hoạch, phân tích, thiết kế, lập trình, kiểm thử.</li>
   <li><b>Stakeholder:</b> giảng viên hướng dẫn góp ý định hướng, đánh giá kết quả.</li>
   <li><b>Sự kiện:</b> Sprint Planning đầu Sprint (chọn User Story, chia task trên bảng Kanban); daily check ghi ngắn mỗi ngày; Sprint Review demo cho chủ thầu; Retrospective tự đánh giá sau Review.</li>
-  <li><b>Artifact:</b> product backlog, sprint backlog trên GitHub Projects / Trello, bản build cuối mỗi Sprint.</li>
+  <li><b>Artifact:</b> product backlog, sprint backlog lưu ngay trong repo (docs/backlog.md), bản build cuối mỗi Sprint.</li>
   <li><b>Definition of Done:</b> code chạy đúng; phần tính toán có unit test qua; đã commit lên Git; được chủ thầu dùng thử.</li>
 </ul>
 
@@ -313,7 +314,7 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
   <tr><td>Backend</td><td>Node.js + Express, REST API</td><td>Xác thực, CRUD; module tính toán tách riêng để unit test</td></tr>
   <tr><td>Cơ sở dữ liệu</td><td>SQLite (phát triển), có thể chuyển MySQL</td><td>Công trình, cấu kiện, định mức, đơn giá</td></tr>
   <tr><td>Xuất file</td><td>ExcelJS, thư viện tạo PDF</td><td>Danh sách vật tư, báo giá</td></tr>
-  <tr><td>Quản lý mã nguồn</td><td>Git + GitHub</td><td>Nhánh main / develop / feature/*; commit theo User Story</td></tr>
+  <tr><td>Quản lý mã nguồn</td><td>Git + GitHub</td><td>Nhánh main và một nhánh cho mỗi Sprint (sprint-0, sprint-1…), gộp vào main sau Sprint Review</td></tr>
   <tr><td>Hỗ trợ lập trình</td><td>Công cụ AI (giảng viên cho phép)</td><td>Dựng khung, phần lặp lại, review; logic tính toán do sinh viên kiểm soát và đối chiếu tay</td></tr>
 </table>
 
@@ -325,8 +326,9 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
   <tr><td>R3 – Kích thước cấu kiện</td><td>Nhập hạng mục &amp; cấu kiện</td><td>PH4</td><td>TC-R3-01..04 (boundary value)</td></tr>
   <tr><td>R4 – Cửa &lt; tường</td><td>Nhập hạng mục &amp; cấu kiện</td><td>PH4</td><td>TC-R4-01..03 (boundary value)</td></tr>
   <tr><td>R5 – Hao hụt 0–10%</td><td>Tổng hợp vật tư &amp; chi phí</td><td>PH5, PH6</td><td>TC-R5-01..04 (boundary value)</td></tr>
-  <tr><td>R6 – Đơn giá hiệu lực</td><td>Quản lý định mức &amp; đơn giá</td><td>PH6</td><td>TC-R6-01..03 (equivalence partitioning)</td></tr>
+  <tr><td>R6 – Đơn giá hiệu lực theo khu vực</td><td>Quản lý định mức &amp; đơn giá</td><td>PH6</td><td>TC-R6-01..03 (equivalence partitioning)</td></tr>
   <tr><td>R7 – Trạng thái công trình</td><td>Quản lý công trình</td><td>PH2</td><td>TC-R7-xx (ma trận chuyển trạng thái)</td></tr>
+  <tr><td>R8 – Phân quyền dữ liệu</td><td>Quản lý tài khoản &amp; dữ liệu dùng chung; Giá thực tế &amp; định mức riêng</td><td>PH1, PH6</td><td>TC-R8-xx (decision table theo vai trò)</td></tr>
   <tr><td>Công thức tính (Mục 6)</td><td>Tính khối lượng &amp; vật tư</td><td>PH4, PH5</td><td>TC-CALC-xx (so với ví dụ tính tay)</td></tr>
 </table>
 
@@ -336,12 +338,12 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
   <tr><td>Khả năng giải quyết vấn đề</td><td>Bài toán thực tế, có người dùng thật; mục tiêu sai lệch ≤ 10% so với 2–3 công trình đã thi công, thời gian lập dự trù dưới 1 giờ</td></tr>
   <tr><td>Mã nguồn (có dùng AI)</td><td>Chia module rõ ràng (Controller → Service → Repository, module tính toán riêng); unit test; ghi rõ phần dùng AI trong báo cáo</td></tr>
   <tr><td>Báo cáo</td><td>Đặt vấn đề, phân tích, thiết kế, cài đặt, kiểm thử, kiểm chứng thực tế; có sơ đồ và bảng</td></tr>
-  <tr><td>Git</td><td>Repo từ Sprint 0; commit theo từng User Story; nhánh theo tính năng; README hướng dẫn chạy</td></tr>
+  <tr><td>Git</td><td>Repo từ Sprint 0; mỗi Sprint một nhánh, gộp vào main khi xong; README hướng dẫn chạy</td></tr>
 </table>
 <table>
   <tr><th style="width:38%">Rủi ro</th><th style="width:12%">Mức độ</th><th>Cách xử lý</th></tr>
-  <tr><td>Hiểu sai định mức (không học ngành xây dựng)</td><td>Cao</td><td>Dành trọn Sprint 0 hỏi chủ thầu; mọi định mức đều được xác nhận</td></tr>
-  <tr><td>Phạm vi phình to</td><td>Trung bình</td><td>Giới hạn 6 loại cấu kiện, ~20 công tác; phần khác đưa vào backlog</td></tr>
+  <tr><td>Hiểu sai định mức (không học ngành xây dựng)</td><td>Cao</td><td>Lấy định mức theo Thông tư 38/2026 của Bộ Xây dựng, ghi mã hiệu từng định mức; hỏi chủ thầu để hiểu nghiệp vụ và kiểm chứng</td></tr>
+  <tr><td>Phạm vi phình to</td><td>Trung bình</td><td>Giới hạn 6 loại cấu kiện, các công tác chính của nhà dân; phần khác đưa vào backlog</td></tr>
   <tr><td>Thiếu số liệu thực tế để kiểm chứng</td><td>Trung bình</td><td>Xin số liệu, hóa đơn công trình cũ ngay trong Sprint 0</td></tr>
   <tr><td>Chậm ở phần bóc tách chi tiết</td><td>Trung bình</td><td>Chế độ 1 xong từ Sprint 1 nên luôn có sản phẩm chạy được</td></tr>
 </table>
@@ -352,15 +354,15 @@ Chế độ 2:&nbsp; Vật tư<sub>j</sub> = Σ<sub>cấu kiện</sub> Khối l�
 <table>
   <tr><th style="width:20%">Dữ liệu trong app</th><th style="width:36%">Văn bản / nguồn</th><th style="width:16%">Cơ quan</th><th>Dùng để</th></tr>
   <tr><td>Định mức hao phí vật liệu theo công tác (bê tông, xây, trát, lát, cốt thép…)</td><td><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/38-bxd.signed.pdf">Thông tư 38/2026/TT-BXD</a> ban hành định mức xây dựng (ngày 26/6/2026, hiệu lực 01/7/2026; thay thế Thông tư 12/2021/TT-BXD, 09/2024/TT-BXD, 08/2025/TT-BXD)</td><td>Bộ Xây dựng</td><td>Bảng DinhMuc: lượng vật tư trên 1 đơn vị công tác; tỷ lệ hao hụt</td></tr>
-  <tr><td>Cấp phối vữa, bê tông; định mức vật tư chi tiết</td><td><a href="https://thuvienphapluat.vn/cong-van/xay-dung-do-thi/cong-van-1784-bxd-vp-cong-bo-dinh-muc-vat-tu-xay-dung-59068.aspx">Văn bản 1784/BXD-VP</a> công bố Định mức vật tư trong xây dựng (ngày 16/8/2007)</td><td>Bộ Xây dựng</td><td>Quy đổi 1 m³ bê tông, vữa ra kg xi măng, m³ cát, đá, lít nước</td></tr>
-  <tr><td>Đơn giá vật liệu xây dựng</td><td>Công bố giá vật liệu xây dựng TP Hà Nội theo tháng / quý (VD: Công bố 02.01/2026/CBGVL-SXD, Quý 2/2026) trên <a href="https://soxaydung.hanoi.gov.vn">soxaydung.hanoi.gov.vn</a></td><td>Sở Xây dựng Hà Nội</td><td>Bảng DonGia: giá theo ngày áp dụng (luật R6)</td></tr>
+  <tr><td>Cấp phối bê tông, vữa; định mức xây, trát, láng, lát; <b>tỷ lệ hao hụt</b></td><td><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/38.2026.tt-bxd-pl7dmdtvatlieu_signed1.pdf">Phụ lục VII – Định mức sử dụng vật liệu xây dựng</a> kèm Thông tư 38/2026/TT-BXD (mã 11.11322–11.11324, 11.12323, 12.10143–12.10144, 12.21103, 12.31102, 12.31602, 12.32118; hao hụt 21.1000, 21.2000). Thay cho Văn bản 1784/BXD-VP năm 2007</td><td>Bộ Xây dựng</td><td>Quy đổi 1 m³ bê tông, vữa ra kg xi măng, m³ cát, đá, lít nước; hao hụt từng vật tư</td></tr>
+  <tr><td>Đơn giá vật liệu xây dựng</td><td>Công bố giá vật liệu xây dựng của <b>Sở Xây dựng từng tỉnh, thành</b> (34 đơn vị), hằng tháng, chia khu vực. Dữ liệu mẫu: <a href="https://soxaydung.ninhbinh.gov.vn/thong-tin-gia-vat-lieu-xay-dung-thang-9-nam-2026-tren-dia-ban-tinh-ninh-binh-1957.html">Công bố 11452/CB-SXD</a> – giá tháng 9/2026 tỉnh Ninh Bình, khu vực 5, 6 (Nam Định cũ)</td><td>Sở Xây dựng tỉnh</td><td>Bảng DonGia: giá theo khu vực, loại giá, ngày áp dụng (luật R6)</td></tr>
   <tr><td>Đơn giá/m² tham chiếu cho chế độ ước tính nhanh</td><td><a href="https://moc.gov.vn/Images/FileVanBan/BXD_425-QD-BXD_30032026.pdf">Quyết định 425/QĐ-BXD</a> công bố suất vốn đầu tư xây dựng và giá xây dựng tổng hợp bộ phận kết cấu công trình năm 2025 (ngày 30/3/2026; <a href="https://moc.gov.vn/Images/FileVanBan/BXD_425-QD-BXD_30032026_Phuluc.pdf">phụ lục</a>)</td><td>Bộ Xây dựng</td><td>Đối chiếu đơn giá/m² nhà ở thấp tầng mà chủ thầu nhập</td></tr>
-  <tr><td>Phương pháp lập và quản lý chi phí</td><td>Nghị định 206/2026/NĐ-CP về quản lý chi phí đầu tư xây dựng (thay thế Nghị định 10/2021/NĐ-CP)</td><td>Chính phủ</td><td>Cơ cấu chi phí: vật liệu, nhân công, máy, chi phí khác, dự phòng</td></tr>
+  <tr><td>Phương pháp lập và quản lý chi phí</td><td>Nghị định 206/2026/NĐ-CP ngày 15/6/2026 về quản lý chi phí đầu tư xây dựng (thay thế Nghị định 10/2021/NĐ-CP); Thông tư 36/2026/TT-BXD hướng dẫn phương pháp xác định giá vật liệu đến hiện trường</td><td>Chính phủ</td><td>Cơ cấu chi phí: vật liệu, nhân công, máy, chi phí khác, dự phòng</td></tr>
   <tr><td>Quy cách vật liệu</td><td>TCVN 6260:2020 Xi măng poóc lăng hỗn hợp; TCVN 1451:1998 Gạch đặc đất sét nung; TCVN 7570:2006 Cốt liệu cho bê tông và vữa; TCVN 1651-2:2018 Thép cốt bê tông</td><td>Bộ KH&amp;CN công bố</td><td>Bảng VatTu: tên, quy cách (bao 50 kg, gạch 220×105×60 mm), đơn vị</td></tr>
   <tr><td>Hệ số quy đổi diện tích (móng, mái, tầng hầm)</td><td>Thông lệ của các nhà thầu nhà ở dân dụng; <b>không phải quy định của Nhà nước</b></td><td>Chủ thầu</td><td>Bảng HeSoQuyDoi; hiển thị rõ là số tham khảo, người dùng chỉnh được</td></tr>
 </table>
 <p><b>Nơi tra cứu văn bản gốc:</b> Cổng thông tin điện tử Bộ Xây dựng (<a href="https://moc.gov.vn">moc.gov.vn</a>), Cơ sở dữ liệu quốc gia về văn bản pháp luật (<a href="https://vbpl.vn">vbpl.vn</a>), Công báo Chính phủ (<a href="https://datafiles.chinhphu.vn">chinhphu.vn</a>).</p>
-<p class="note">Văn bản về định mức và giá thay đổi thường xuyên: Thông tư 38/2026/TT-BXD đã có Công văn 9947/BXD-VPB (29/6/2026) thay thế một số phụ lục. Trước khi nhập dữ liệu chính thức, cần kiểm tra lại tình trạng hiệu lực trên vbpl.vn và ghi rõ số hiệu, ngày ban hành của văn bản đã dùng vào bảng định mức (mỗi định mức lưu kèm trường "nguồn"). Tra cứu ngày 05/11/2026.</p>
+<p class="note">Văn bản về định mức và giá thay đổi thường xuyên: Thông tư 38/2026/TT-BXD đã có Công văn 9947/BXD-VPB (29/6/2026) thay thế một số phụ lục. Trước khi nhập dữ liệu chính thức, cần kiểm tra lại tình trạng hiệu lực trên vbpl.vn và ghi rõ số hiệu, ngày ban hành của văn bản đã dùng vào bảng định mức (mỗi định mức lưu kèm trường "nguồn"). Tra cứu ngày 07/11/2026. Định mức trong Phụ lục VII <b>chưa gồm hao hụt</b> (trừ vữa, xi măng của công tác trát, láng, lát, ốp), nên app cộng hao hụt theo bảng 21.1000 cho từng vật tư.</p>
 
 </body>
 </html>

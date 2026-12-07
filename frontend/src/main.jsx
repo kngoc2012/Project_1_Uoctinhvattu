@@ -34,6 +34,7 @@ const THEME = {
   components: {
     Button: { fontWeight: 500, controlHeightLG: 48 },
     Card: { headerFontSize: 16 },
+    Table: { headerBg: '#F7EEE1', headerColor: '#7A4A0B', rowHoverBg: '#FDF8F1' },
   },
 };
 

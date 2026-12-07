@@ -1,6 +1,6 @@
 // Các luật kiểm tra dữ liệu dùng chung (đánh số theo báo cáo, Mục 6)
 
-export const LOAI_MONG = ['don', 'bang', 'coc'];
+export const LOAI_MONG = ['don', 'bang', 'coc', 'be'];
 export const LOAI_MAI = ['ton', 'btct', 'ngoi'];
 export const GOI = ['xay_tho', 'tron_goi'];
 export const MUC = ['pho_thong', 'kha', 'cao_cap'];

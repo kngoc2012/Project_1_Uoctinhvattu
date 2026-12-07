@@ -24,11 +24,29 @@ export function taoCsdl(dbPath = DUONG_DAN_MAC_DINH) {
   const db = new DatabaseSync(dbPath);
   db.exec(readFileSync(join(dir, 'schema.sql'), 'utf8'));
 
+  // 34 tỉnh, thành; mỗi tỉnh có sẵn khu vực "Toàn tỉnh", rồi đến các khu vực con theo công bố giá
+  const insertTinh = db.prepare('INSERT INTO tinh_thanh (ma, ten, loai, sap_nhap_tu) VALUES (?, ?, ?, ?)');
+  const insertKhuVuc = db.prepare('INSERT INTO khu_vuc (tinh_ma, ten, goi_y, mo_ta, thu_tu) VALUES (?, ?, ?, ?, ?)');
+  for (const r of readCsv('tinh-thanh.csv')) {
+    insertTinh.run(r.ma, r.ten, r.loai, r.sap_nhap_tu);
+    insertKhuVuc.run(r.ma, 'Toàn tỉnh', null, 'Áp dụng khi Sở Xây dựng không chia khu vực', 0);
+  }
+  for (const r of readCsv('khu-vuc.csv')) {
+    insertKhuVuc.run(r.tinh, r.ten, r.goi_y, r.mo_ta, Number(r.thu_tu));
+  }
+  const timKhuVuc = db.prepare('SELECT id FROM khu_vuc WHERE tinh_ma = ? AND ten = ?');
+  const idKhuVuc = (tinh, ten) => {
+    const kv = timKhuVuc.get(tinh, ten);
+    if (!kv) throw new Error(`Không tìm thấy khu vực "${ten}" của ${tinh}`);
+    return kv.id;
+  };
+
   const insertVatTu = db.prepare(
-    'INSERT INTO vat_tu (ma, ten, don_vi, quy_cach, don_vi_mua, he_so_mua, ty_le_hao_hut) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    `INSERT INTO vat_tu (ma, ten, don_vi, quy_cach, don_vi_mua, he_so_mua, ty_le_hao_hut, nguon_hao_hut)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
   );
   for (const r of readCsv('vat-tu.csv')) {
-    insertVatTu.run(r.ma, r.ten, r.don_vi, r.quy_cach, r.don_vi_mua, Number(r.he_so_mua), Number(r.ty_le_hao_hut));
+    insertVatTu.run(r.ma, r.ten, r.don_vi, r.quy_cach, r.don_vi_mua, Number(r.he_so_mua), Number(r.ty_le_hao_hut), r.nguon_hao_hut);
   }
 
   const insertCongTac = db.prepare('INSERT INTO cong_tac (ma, ten, don_vi, nhom, nguon) VALUES (?, ?, ?, ?, ?)');
@@ -44,24 +62,29 @@ export function taoCsdl(dbPath = DUONG_DAN_MAC_DINH) {
   };
 
   const insertDinhMuc = db.prepare(
-    'INSERT INTO dinh_muc (cong_tac_id, vat_tu_id, so_luong, da_xac_nhan, nguon, ghi_chu) VALUES (?, ?, ?, ?, ?, ?)'
+    `INSERT INTO dinh_muc (cong_tac_id, vat_tu_id, so_luong, da_gom_hao_hut, nguon, ghi_chu)
+     VALUES (?, ?, ?, ?, ?, ?)`
   );
   for (const r of readCsv('dinh-muc.csv')) {
     insertDinhMuc.run(
       idOf(idCongTac, r.cong_tac, 'cong_tac'),
       idOf(idVatTu, r.vat_tu, 'vat_tu'),
       Number(r.so_luong),
-      Number(r.da_xac_nhan ?? 0),
+      Number(r.da_gom_hao_hut ?? 0),
       r.nguon,
       r.ghi_chu
     );
   }
 
   const insertDonGia = db.prepare(
-    'INSERT INTO don_gia (vat_tu_id, gia, ngay_ap_dung, nha_cung_cap, nguon) VALUES (?, ?, ?, ?, ?)'
+    `INSERT INTO don_gia (vat_tu_id, khu_vuc_id, loai_gia, gia, ngay_ap_dung, so_van_ban, nha_cung_cap, nguon)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
   );
   for (const r of readCsv('don-gia.csv')) {
-    insertDonGia.run(idOf(idVatTu, r.vat_tu, 'vat_tu'), Number(r.gia), r.ngay_ap_dung, r.nha_cung_cap, r.nguon);
+    insertDonGia.run(
+      idOf(idVatTu, r.vat_tu, 'vat_tu'), idKhuVuc(r.tinh, r.khu_vuc), r.loai_gia, Number(r.gia),
+      r.ngay_ap_dung, r.so_van_ban, r.nha_cung_cap, r.nguon
+    );
   }
 
   const insertHeSo = db.prepare('INSERT INTO he_so_quy_doi (nhom, loai, he_so, ghi_chu) VALUES (?, ?, ?, ?)');
@@ -79,7 +102,7 @@ export function taoCsdl(dbPath = DUONG_DAN_MAC_DINH) {
     insertThamSo.run(r.ma, Number(r.gia_tri), r.don_vi, r.mo_ta, r.nguon);
   }
 
-  const bangs = ['vat_tu', 'cong_tac', 'dinh_muc', 'don_gia', 'he_so_quy_doi', 'don_gia_m2', 'tham_so'];
+  const bangs = ['tinh_thanh', 'khu_vuc', 'vat_tu', 'cong_tac', 'dinh_muc', 'don_gia', 'he_so_quy_doi', 'don_gia_m2', 'tham_so'];
   const thongKe = Object.fromEntries(bangs.map((b) => [b, db.prepare(`SELECT COUNT(*) AS n FROM ${b}`).get().n]));
   db.close();
   return thongKe;

@@ -7,7 +7,7 @@ import {
   kiemTraDienTich, kiemTraKhongAm, kiemTraSoTang, kiemTraThuoc,
 } from './kiemTra.js';
 
-const TEN_MONG = { don: 'Móng đơn', bang: 'Móng băng', coc: 'Móng cọc' };
+const TEN_MONG = { don: 'Móng đơn', bang: 'Móng băng', coc: 'Móng cọc', be: 'Móng bè' };
 const TEN_MAI = { ton: 'Mái tôn', btct: 'Mái bê tông', ngoi: 'Mái ngói' };
 const TEN_PHU = { san: 'Sân', ban_cong: 'Ban công', tum: 'Tum' };
 
@@ -24,11 +24,15 @@ export function kiemTraDauVaoUocTinh(dv) {
   for (const k of Object.keys(TEN_PHU)) {
     if (dv.phu?.[k] !== undefined) kiemTraKhongAm(dv.phu[k], `phu.${k}`, loi);
   }
+  if (dv.don_gia_m2 != null && !(typeof dv.don_gia_m2 === 'number' && dv.don_gia_m2 > 0)) {
+    loi.push('don_gia_m2: đơn giá riêng phải lớn hơn 0');
+  }
   if (loi.length) throw loiDauVao(loi);
 }
 
 /**
- * @param dv   { dien_tich_san, so_tang, loai_mong, loai_mai, co_tang_ham, phu: { san, ban_cong, tum }, goi, muc }
+ * @param dv   { dien_tich_san, so_tang, loai_mong, loai_mai, co_tang_ham, phu: { san, ban_cong, tum }, goi, muc,
+ *               don_gia_m2? — giá riêng người dùng tự nhập, thay cho giá mặc định của gói/mức }
  * @param bang { heSo: { 'mong.bang': 0.5, ... }, donGiaM2: { 'xay_tho.pho_thong': 4000000, ... }, duPhong: 0.1 }
  */
 export function uocTinhNhanh(dv, bang) {
@@ -54,8 +58,12 @@ export function uocTinhNhanh(dv, bang) {
   }
 
   const tongQuyDoi = lamTron2(chiTiet.reduce((s, r) => s + r.quy_doi, 0));
-  const donGiaM2 = bang.donGiaM2[`${dv.goi}.${dv.muc}`];
-  if (donGiaM2 === undefined) throw loiDauVao([`Chưa có đơn giá/m² cho gói ${dv.goi}, mức ${dv.muc}`]);
+  const donGiaMacDinh = bang.donGiaM2[`${dv.goi}.${dv.muc}`];
+  const laGiaRieng = dv.don_gia_m2 != null;
+  if (donGiaMacDinh === undefined && !laGiaRieng) {
+    throw loiDauVao([`Chưa có đơn giá/m² cho gói ${dv.goi}, mức ${dv.muc}`]);
+  }
+  const donGiaM2 = laGiaRieng ? dv.don_gia_m2 : donGiaMacDinh;
 
   const chiPhi = Math.round(tongQuyDoi * donGiaM2);
   const duPhong = Math.round(chiPhi * (bang.duPhong ?? 0));
@@ -63,6 +71,8 @@ export function uocTinhNhanh(dv, bang) {
     chiTiet,
     tongQuyDoi,
     donGiaM2,
+    donGiaMacDinh: donGiaMacDinh ?? null,
+    laGiaRieng,
     chiPhi,
     duPhong: { tyLe: bang.duPhong ?? 0, soTien: duPhong },
     tongCong: chiPhi + duPhong,

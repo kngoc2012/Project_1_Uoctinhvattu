@@ -18,7 +18,9 @@ export const CHUYEN_TRANG_THAI = {
 // R7: công trình đã hoàn thành hoặc lưu trữ chỉ được xem
 export const chiDuocXem = (trangThai) => trangThai === 'hoan_thanh' || trangThai === 'luu_tru';
 
-function kiemTra(d, laTaoMoi) {
+export const NGUON_GIA = ['cong_bo', 'thuc_te'];
+
+function kiemTra(d, laTaoMoi, coKhuVuc) {
   const loi = [];
   if (laTaoMoi || 'ten' in d) {
     if (typeof d.ten !== 'string' || !d.ten.trim()) loi.push('ten: không được để trống');
@@ -27,11 +29,14 @@ function kiemTra(d, laTaoMoi) {
   if (d.so_tang != null) kiemTraSoTang(d.so_tang, loi);
   if (d.loai_mong != null) kiemTraThuoc(d.loai_mong, LOAI_MONG, 'loai_mong', loi);
   if (d.loai_mai != null) kiemTraThuoc(d.loai_mai, LOAI_MAI, 'loai_mai', loi);
+  if (d.khu_vuc_id != null && !coKhuVuc(d.khu_vuc_id)) loi.push('khu_vuc_id: khu vực không tồn tại');
+  if (d.nguon_gia != null) kiemTraThuoc(d.nguon_gia, NGUON_GIA, 'nguon_gia', loi);
   if (loi.length) throw loiDauVao(loi);
 }
 
 export function congTrinhService(db) {
   const repo = congTrinhRepo(db);
+  const coKhuVuc = (id) => Boolean(db.prepare('SELECT 1 FROM khu_vuc WHERE id = ?').get(id));
 
   const lay = (id, nguoiDungId) => {
     const ct = repo.layTheoId(id, nguoiDungId);
@@ -48,14 +53,14 @@ export function congTrinhService(db) {
     lay,
 
     tao(nguoiDungId, d = {}) {
-      kiemTra(d, true);
+      kiemTra(d, true, coKhuVuc);
       return lay(repo.them(nguoiDungId, { ...d, ten: d.ten.trim() }), nguoiDungId);
     },
 
     capNhat(id, nguoiDungId, d = {}) {
       const ct = lay(id, nguoiDungId);
       if (chiDuocXem(ct.trang_thai)) throw new LoiNghiepVu(409, 'Công trình đã hoàn thành hoặc lưu trữ, chỉ được xem');
-      kiemTra(d, false);
+      kiemTra(d, false, coKhuVuc);
       repo.capNhat(id, d);
       return lay(id, nguoiDungId);
     },

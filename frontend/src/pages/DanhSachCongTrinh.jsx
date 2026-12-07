@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import FormCongTrinh, { duLieuGui } from '../components/FormCongTrinh.jsx';
 import { LOAI_MAI, LOAI_MONG, TRANG_THAI, dinhDangSo, hienLoi } from '../dinhDang.js';
+import { hienGoiY } from '../khuVuc.js';
 
 const BO_LOC = [{ value: '', label: 'Tất cả' }, ...Object.entries(TRANG_THAI).map(([value, { ten }]) => ({ value, label: ten }))];
 
@@ -83,6 +84,7 @@ export default function DanhSachCongTrinh() {
                 ]}
               >
                 <div>{moTa(ct)}</div>
+                {ct.ten_khu_vuc && <Typography.Text type="secondary">{ct.ten_tinh} – {ct.ten_khu_vuc}{ct.goi_y_khu_vuc ? ` (${hienGoiY(ct.goi_y_khu_vuc)})` : ''}</Typography.Text>}{ct.ten_khu_vuc && ct.chu_nha && <br />}
                 {ct.chu_nha && <Typography.Text type="secondary">Chủ nhà: {ct.chu_nha}</Typography.Text>}
               </Card>
             </Col>

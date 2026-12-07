@@ -34,7 +34,7 @@ function KhungApp({ children }) {
           trigger={['click']}
           menu={{
             items: [
-              { key: 'ten', label: <><b>{nguoiDung.ho_ten}</b><br />{nguoiDung.email}</>, disabled: true },
+              { key: 'ten', label: <><b>{nguoiDung.ho_ten}</b>{nguoiDung.vai_tro === 'admin' ? ' (quản trị viên)' : ''}<br />{nguoiDung.email}</>, disabled: true },
               { type: 'divider' },
               { key: 'thoat', icon: <LogoutOutlined />, label: 'Đăng xuất', onClick: dangXuat },
             ],

@@ -3,6 +3,26 @@
 
 PRAGMA foreign_keys = ON;
 
+-- ===== Khu vực giá =====
+-- 34 tỉnh, thành phố (địa giới từ 01/7/2025). Mỗi tỉnh có khu vực "Toàn tỉnh" và các khu vực con
+-- đúng như Sở Xây dựng tỉnh đó chia trong bảng công bố giá (VD: Ninh Bình khu vực 1–6).
+CREATE TABLE IF NOT EXISTS tinh_thanh (
+  ma          TEXT PRIMARY KEY,           -- VD: ninh-binh
+  ten         TEXT NOT NULL,
+  loai        TEXT NOT NULL CHECK (loai IN ('tinh', 'thanh_pho')),
+  sap_nhap_tu TEXT                        -- các tỉnh cũ hợp thành (nếu có)
+);
+
+CREATE TABLE IF NOT EXISTS khu_vuc (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  tinh_ma  TEXT NOT NULL REFERENCES tinh_thanh(ma),
+  ten      TEXT NOT NULL,                 -- VD: Toàn tỉnh, Khu vực 5
+  goi_y    TEXT,                          -- tên địa phương ngắn gọn để người dùng nhận ra khu vực
+  mo_ta    TEXT,                          -- đầy đủ các phường, xã theo công bố giá
+  thu_tu   INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (tinh_ma, ten)
+);
+
 -- ===== Dữ liệu người dùng và công trình =====
 
 CREATE TABLE IF NOT EXISTS nguoi_dung (
@@ -26,9 +46,11 @@ CREATE TABLE IF NOT EXISTS cong_trinh (
   dia_chi       TEXT,
   dien_tich_san REAL CHECK (dien_tich_san > 0 AND dien_tich_san <= 1000),
   so_tang       INTEGER CHECK (so_tang BETWEEN 1 AND 5),
-  loai_mong     TEXT CHECK (loai_mong IN ('don', 'bang', 'coc')),
+  loai_mong     TEXT CHECK (loai_mong IN ('don', 'bang', 'coc', 'be')),
   loai_mai      TEXT CHECK (loai_mai IN ('ton', 'btct', 'ngoi')),
   co_tang_ham   INTEGER NOT NULL DEFAULT 0 CHECK (co_tang_ham IN (0, 1)),
+  khu_vuc_id    INTEGER REFERENCES khu_vuc(id),   -- quyết định dùng bảng giá nào
+  nguon_gia     TEXT NOT NULL DEFAULT 'cong_bo' CHECK (nguon_gia IN ('cong_bo', 'thuc_te')),
   trang_thai    TEXT NOT NULL DEFAULT 'nhap'
                 CHECK (trang_thai IN ('nhap', 'dang_bao_gia', 'dang_thi_cong', 'hoan_thanh', 'luu_tru')),
   tao_luc       TEXT NOT NULL DEFAULT (datetime('now')),
@@ -67,7 +89,8 @@ CREATE TABLE IF NOT EXISTS vat_tu (
   quy_cach     TEXT,
   don_vi_mua   TEXT,                    -- VD: bao
   he_so_mua    REAL NOT NULL DEFAULT 1 CHECK (he_so_mua > 0), -- số đơn vị tính / 1 đơn vị mua (1 bao = 50 kg)
-  ty_le_hao_hut REAL NOT NULL DEFAULT 0 CHECK (ty_le_hao_hut BETWEEN 0 AND 0.10) -- R5
+  ty_le_hao_hut REAL NOT NULL DEFAULT 0 CHECK (ty_le_hao_hut BETWEEN 0 AND 0.10), -- R5
+  nguon_hao_hut TEXT                    -- mã hiệu trong bảng hao hụt của Bộ Xây dựng
 );
 
 CREATE TABLE IF NOT EXISTS cong_tac (
@@ -84,17 +107,34 @@ CREATE TABLE IF NOT EXISTS dinh_muc (
   vat_tu_id   INTEGER NOT NULL REFERENCES vat_tu(id),
   so_luong    REAL NOT NULL CHECK (so_luong > 0), -- lượng vật tư / 1 đơn vị công tác
   nguon       TEXT,
-  da_xac_nhan INTEGER NOT NULL DEFAULT 0 CHECK (da_xac_nhan IN (0, 1)), -- chủ thầu đã xác nhận
+  -- Thông tư 38/2026: vữa, xi măng của công tác trát, láng, lát, ốp đã gồm hao hụt thi công -> không cộng thêm
+  da_gom_hao_hut INTEGER NOT NULL DEFAULT 0 CHECK (da_gom_hao_hut IN (0, 1)),
   ghi_chu     TEXT,
   PRIMARY KEY (cong_tac_id, vat_tu_id)
 );
 
--- R6: khi tính, dùng bản giá có ngay_ap_dung gần nhất <= ngày tính
+-- Định mức riêng của từng chủ thầu: thay số của Bộ Xây dựng cho riêng công trình của người đó
+CREATE TABLE IF NOT EXISTS dinh_muc_rieng (
+  nguoi_dung_id INTEGER NOT NULL REFERENCES nguoi_dung(id) ON DELETE CASCADE,
+  cong_tac_id   INTEGER NOT NULL REFERENCES cong_tac(id) ON DELETE CASCADE,
+  vat_tu_id     INTEGER NOT NULL REFERENCES vat_tu(id),
+  so_luong      REAL NOT NULL CHECK (so_luong > 0),
+  cap_nhat_luc  TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (nguoi_dung_id, cong_tac_id, vat_tu_id)
+);
+
+-- R6: khi tính, dùng bản giá có ngay_ap_dung gần nhất <= ngày tính, đúng khu vực của công trình
+--   cong_bo: giá Sở Xây dựng công bố (ghi số văn bản), dùng chung, chỉ admin nhập
+--   thuc_te: giá chủ thầu mua thực tế, thuộc riêng người nhập (nguoi_dung_id)
 CREATE TABLE IF NOT EXISTS don_gia (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
   vat_tu_id    INTEGER NOT NULL REFERENCES vat_tu(id),
-  gia          REAL NOT NULL CHECK (gia >= 0),  -- đồng / đơn vị tính
+  khu_vuc_id   INTEGER NOT NULL REFERENCES khu_vuc(id),
+  loai_gia     TEXT NOT NULL CHECK (loai_gia IN ('cong_bo', 'thuc_te')),
+  nguoi_dung_id INTEGER REFERENCES nguoi_dung(id) ON DELETE CASCADE,
+  gia          REAL NOT NULL CHECK (gia >= 0),  -- đồng / đơn vị tính, chưa VAT
   ngay_ap_dung TEXT NOT NULL,                   -- YYYY-MM-DD
+  so_van_ban   TEXT,                            -- VD: 11452/CB-SXD
   nha_cung_cap TEXT,
   nguon        TEXT
 );
@@ -128,4 +168,5 @@ CREATE TABLE IF NOT EXISTS tham_so (
 CREATE INDEX IF NOT EXISTS idx_cong_trinh_nguoi_dung ON cong_trinh(nguoi_dung_id);
 CREATE INDEX IF NOT EXISTS idx_hang_muc_cong_trinh ON hang_muc(cong_trinh_id);
 CREATE INDEX IF NOT EXISTS idx_cau_kien_hang_muc ON cau_kien(hang_muc_id);
-CREATE INDEX IF NOT EXISTS idx_don_gia_vat_tu_ngay ON don_gia(vat_tu_id, ngay_ap_dung);
+CREATE INDEX IF NOT EXISTS idx_don_gia_tra_cuu ON don_gia(vat_tu_id, khu_vuc_id, loai_gia, ngay_ap_dung);
+CREATE INDEX IF NOT EXISTS idx_khu_vuc_tinh ON khu_vuc(tinh_ma);

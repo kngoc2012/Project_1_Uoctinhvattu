@@ -36,7 +36,7 @@ export const NUT_CHUYEN = {
 
 export const chiDuocXem = (trangThai) => trangThai === 'hoan_thanh' || trangThai === 'luu_tru';
 
-export const LOAI_MONG = { don: 'Móng đơn', bang: 'Móng băng', coc: 'Móng cọc' };
+export const LOAI_MONG = { don: 'Móng đơn', bang: 'Móng băng', coc: 'Móng cọc', be: 'Móng bè' };
 export const LOAI_MAI = { ton: 'Mái tôn', btct: 'Mái bê tông', ngoi: 'Mái ngói' };
 export const GOI = { xay_tho: 'Xây thô', tron_goi: 'Trọn gói' };
 export const MUC = { pho_thong: 'Phổ thông', kha: 'Khá', cao_cap: 'Cao cấp' };

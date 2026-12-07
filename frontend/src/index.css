@@ -55,9 +55,56 @@ body {
 }
 
 .so-lon {
-  font-size: 26px;
+  font-size: 32px;
+  line-height: 1.2;
   font-weight: 700;
   color: var(--mau-chinh-dam);
+}
+
+/* Khung có tiêu đề nền cam nâu */
+.the-cam > .ant-card-head {
+  background: var(--mau-chinh);
+  border-bottom: none;
+}
+
+.the-cam > .ant-card-head .ant-card-head-title {
+  color: #fff;
+}
+
+.the-cam > .ant-card-head .ant-card-head-title .anticon {
+  margin-right: 8px;
+}
+
+.the-cam > .ant-card-head .ant-card-extra,
+.the-cam > .ant-card-head .ant-card-extra .ant-typography {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Ô chọn khu vực: tên địa phương nằm dưới "Khu vực N" */
+.kv-muc {
+  max-width: 260px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.kv-goi-y {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mau-chu-phu);
+}
+
+/* Khối tổng chi phí */
+.o-tong {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #fbf3e6;
+  border: 1px solid #ebd3ae;
+}
+
+.o-tong .nhan {
+  color: var(--mau-chinh-dam);
+  font-weight: 600;
 }
 
 /* Trang đăng nhập / đăng ký */

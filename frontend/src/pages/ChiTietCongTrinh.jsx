@@ -5,7 +5,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import FormCongTrinh, { duLieuGui } from '../components/FormCongTrinh.jsx';
+import BocTach from '../components/BocTach.jsx';
 import UocTinhNhanh from '../components/UocTinhNhanh.jsx';
+import { hienGoiY } from '../khuVuc.js';
 import { NUT_CHUYEN, TRANG_THAI, chiDuocXem, hienLoi, thongBao } from '../dinhDang.js';
 
 export default function ChiTietCongTrinh() {
@@ -51,6 +53,7 @@ export default function ChiTietCongTrinh() {
       <Space align="center" wrap style={{ margin: '8px 0 12px' }}>
         <Typography.Title level={3} style={{ margin: 0 }}>{ct.ten}</Typography.Title>
         <Tag color={TRANG_THAI[ct.trang_thai].mau}>{TRANG_THAI[ct.trang_thai].ten}</Tag>
+        {ct.ten_khu_vuc ? <Tag>{ct.ten_tinh} – {ct.ten_khu_vuc}{ct.goi_y_khu_vuc ? ` (${hienGoiY(ct.goi_y_khu_vuc)})` : ''}</Tag> : <Tag color="warning">Chưa chọn khu vực</Tag>}
       </Space>
 
       {NUT_CHUYEN[ct.trang_thai].length > 0 && (
@@ -86,7 +89,7 @@ export default function ChiTietCongTrinh() {
               </Card>
             ),
           },
-          { key: 'chi-tiet', label: 'Chi tiết theo cấu kiện', disabled: true },
+          { key: 'chi-tiet', label: 'Chi tiết theo cấu kiện', children: <BocTach congTrinh={ct} chiXem={xemThoi} /> },
         ]}
       />
     </>
