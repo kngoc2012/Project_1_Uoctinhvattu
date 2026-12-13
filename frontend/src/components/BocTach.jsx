@@ -1,19 +1,42 @@
 // M6 – Bóc tách theo cấu kiện (US05–US08): hạng mục, cấu kiện, khối lượng và vật tư
 import { AppstoreOutlined, CopyOutlined, DeleteOutlined, EditOutlined, HomeOutlined, PlusOutlined } from '@ant-design/icons';
-import { Alert, App, Button, Card, Col, Empty, Form, Input, Modal, Popconfirm, Row, Space, Spin, Table, Tabs, Tag, Typography } from 'antd';
+import { Alert, App, Button, Card, Col, Empty, Form, Input, Modal, Popconfirm, Row, Space, Spin, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { dinhDangSo, hienLoi, thongBao } from '../dinhDang.js';
 import FormCauKien, { CAU_HINH, moTaKichThuoc, sangForm } from './FormCauKien.jsx';
 
+// Đơn vị lưu trong CSDL viết không dấu (vien, m3) -> hiển thị cho dễ đọc
+const TEN_DON_VI = { vien: 'viên', lit: 'lít', m3: 'm³', m2: 'm²' };
+const donVi = (dv) => TEN_DON_VI[dv] ?? dv;
+const soVaDonVi = (so, dv) => `${dinhDangSo(so)} ${donVi(dv)}`;
+
+// US09: số theo định mức, phần hao hụt và số lượng cần mua (đã quy ra bao, viên…)
 const cotVatTu = [
   { title: 'Vật tư', dataIndex: 'ten' },
-  { title: 'Số lượng', dataIndex: 'so_luong', align: 'right', render: dinhDangSo },
-  { title: 'Đơn vị', dataIndex: 'don_vi' },
+  { title: 'Theo định mức', key: 'dm', align: 'right', render: (_, v) => soVaDonVi(v.so_luong, v.don_vi) },
+  {
+    title: <Tooltip title="Hao hụt thi công theo Thông tư 38/2026; trát, láng, lát đã gồm sẵn trong định mức">Hao hụt</Tooltip>,
+    key: 'hh', align: 'right',
+    render: (_, v) => <Typography.Text type="secondary">{v.hao_hut ? `+${soVaDonVi(v.hao_hut, v.don_vi)}` : '—'}</Typography.Text>,
+  },
+  {
+    title: 'Cần mua', key: 'mua', align: 'right',
+    render: (_, v) => (
+      <>
+        <b>{soVaDonVi(v.so_luong_mua, v.don_vi_mua)}</b>
+        {/* Đơn vị mua khác đơn vị tính (kg -> bao) thì ghi thêm số quy đổi để đối chiếu */}
+        {v.don_vi_mua !== v.don_vi && <div><Typography.Text type="secondary">{soVaDonVi(v.can_mua, v.don_vi)}</Typography.Text></div>}
+      </>
+    ),
+  },
 ];
 
-function BangVatTu({ ds }) {
-  return <Table size="small" rowKey="vat_tu_id" pagination={false} columns={cotVatTu} dataSource={ds} />;
+// Vật tư của một cấu kiện: chưa làm tròn ra đơn vị mua (chỉ làm tròn khi đã cộng dồn)
+const cotVatTuCauKien = cotVatTu.slice(0, 3);
+
+function BangVatTu({ ds, cot = cotVatTu }) {
+  return <Table size="small" rowKey="vat_tu_id" pagination={false} columns={cot} dataSource={ds} />;
 }
 
 export default function BocTach({ congTrinh, chiXem }) {
@@ -106,7 +129,7 @@ export default function BocTach({ congTrinh, chiXem }) {
     {
       title: 'Khối lượng', key: 'kl',
       render: (_, ck) => ck.khoiLuong.map((k) => (
-        <div key={k.cong_tac_id}>{dinhDangSo(k.khoi_luong)} {k.don_vi} <Typography.Text type="secondary">{k.ten}</Typography.Text></div>
+        <div key={k.cong_tac_id}>{soVaDonVi(k.khoi_luong, k.don_vi)} <Typography.Text type="secondary">{k.ten}</Typography.Text></div>
       )),
     },
     ...(chiXem ? [] : [{
@@ -163,7 +186,7 @@ export default function BocTach({ congTrinh, chiXem }) {
                 )}
                 <Table size="small" rowKey="id" pagination={false} scroll={{ x: 620 }} columns={cotCauKien} dataSource={hm.cauKien}
                   locale={{ emptyText: 'Chưa có cấu kiện. Nhập kích thước từ bản vẽ.' }}
-                  expandable={{ expandedRowRender: (ck) => <BangVatTu ds={ck.vatTu} />, rowExpandable: (ck) => ck.vatTu.length > 0 }} />
+                  expandable={{ expandedRowRender: (ck) => <BangVatTu ds={ck.vatTu} cot={cotVatTuCauKien} />, rowExpandable: (ck) => ck.vatTu.length > 0 }} />
               </Card>
             ),
           }))}
@@ -179,7 +202,7 @@ export default function BocTach({ congTrinh, chiXem }) {
           )}
           <Col xs={24} lg={12}>
             <Card className="the-cam" title={<><HomeOutlined />Vật tư cả công trình</>} size="small"
-              extra={<Typography.Text type="secondary">chưa cộng hao hụt</Typography.Text>}>
+              extra={<Typography.Text type="secondary">đã cộng hao hụt</Typography.Text>}>
               <BangVatTu ds={duLieu.tongVatTu} />
             </Card>
           </Col>

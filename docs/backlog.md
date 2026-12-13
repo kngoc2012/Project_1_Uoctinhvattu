@@ -14,7 +14,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US06 | Nhập kích thước móng, cột, dầm, sàn, tường | Must | 8 | 2 | Xong |
 | US07 | Tự tính khối lượng và vật tư từng cấu kiện | Must | 8 | 2 | Xong |
 | US08 | Nhân bản cấu kiện, sao chép cả tầng | Should | 3 | 2 | Xong |
-| US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Chưa làm |
+| US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Xong |
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Chưa làm |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Chưa làm |
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Chưa làm |
@@ -106,12 +106,12 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 *Là chủ thầu, tôi muốn biết số vật tư **cần mua** (đã cộng hao hụt, quy ra bao/đơn vị mua) để đặt hàng đúng, không thiếu không thừa.*
 
 Tiêu chí chấp nhận:
-- [ ] Số cần mua = số theo định mức × (1 + tỷ lệ hao hụt của vật tư) – lấy `vat_tu.ty_le_hao_hut` (Thông tư 38)
-- [ ] Công tác **đã gồm hao hụt** (`dinh_muc.da_gom_hao_hut = 1`, ví dụ trát, láng, lát) thì không cộng thêm
-- [ ] Bê tông đổ tại chỗ cộng thêm hao hụt vữa bê tông (`tham_so.HAO_HUT_VUA_BE_TONG` = 2,5%)
-- [ ] Quy ra đơn vị mua và **làm tròn lên**: xi măng theo bao 50 kg (`don_vi_mua`, `he_so_mua`)
-- [ ] Bảng vật tư (hạng mục và cả công trình) có cột: theo định mức, hao hụt, cần mua, đơn vị mua
-- [ ] Unit test đối chiếu ví dụ tính tay
+- [x] Số cần mua = số theo định mức × (1 + tỷ lệ hao hụt của vật tư) – lấy `vat_tu.ty_le_hao_hut` (Thông tư 38)
+- [x] Công tác **đã gồm hao hụt** (`dinh_muc.da_gom_hao_hut = 1`, ví dụ trát, láng, lát) thì không cộng thêm
+- [x] Bê tông đổ tại chỗ cộng thêm hao hụt vữa bê tông (`tham_so.HAO_HUT_VUA_BE_TONG` = 2,5%)
+- [x] Quy ra đơn vị mua và **làm tròn lên**: xi măng theo bao 50 kg (`don_vi_mua`, `he_so_mua`)
+- [x] Bảng vật tư (hạng mục và cả công trình) có cột: theo định mức, hao hụt, cần mua, đơn vị mua
+- [x] Unit test đối chiếu ví dụ tính tay (12 cột M250 → 805,2 kg → 17 bao; tường → 7262 viên) và test API
 
 ### US10 – Tổng chi phí và biểu đồ tỷ lệ
 *Là chủ thầu, tôi muốn biết công trình **hết bao nhiêu tiền** và tiền tập trung ở đâu, để báo giá cho khách.*

@@ -88,6 +88,17 @@ describe('Sprint 2 – bóc tách theo cấu kiện', () => {
     assert.equal(tim(data.tongVatTu, 'XM_PCB30').so_luong, Math.round((2.0909 * 372 + 13.2 * 97.15) * 1000) / 1000);
   });
 
+  it('US09 – vật tư cả công trình có hao hụt và số lượng mua (dữ liệu lấy từ CSDL)', async () => {
+    const { data } = await goi('GET', `/cong-trinh/${ctId}/boc-tach`);
+    const xm = tim(data.tongVatTu, 'XM_PCB30');
+    // Cột: 777,815 kg × 3,525% (vữa bê tông 2,5% và xi măng 1%); tường: 1282,38 kg × 1% (chỉ hao hụt xi măng)
+    assert.equal(xm.hao_hut, Math.round((777.815 * 0.03525 + 1282.38 * 0.01) * 1000) / 1000);
+    assert.equal(xm.don_vi_mua, 'bao');
+    assert.equal(xm.so_luong_mua, 43); // 2100,4 kg ÷ 50 = 42,01 → 43 bao
+    const gach = tim(data.tongVatTu, 'GACH_DAC');
+    assert.equal(gach.so_luong_mua, 7262); // 7154,4 viên × 1,015 = 7261,7 → 7262 viên
+  });
+
   it('US08 – nhân bản cấu kiện và sao chép cả tầng', async () => {
     assert.equal((await goi('POST', `/cau-kien/${cot}/nhan-ban`)).data.ten, 'Cột C1 (bản sao)');
     const tang2 = await goi('POST', `/hang-muc/${tang1}/sao-chep`, { ten: 'Tầng 2' });

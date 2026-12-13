@@ -74,7 +74,8 @@ export const bocTachRepo = (db) => ({
     const congTac = db.prepare('SELECT id, ma, ten, don_vi, nhom FROM cong_tac').all();
     const dinhMuc = db.prepare(
       `SELECT d.cong_tac_id, d.vat_tu_id, COALESCE(r.so_luong, d.so_luong) AS so_luong, r.so_luong AS so_luong_rieng,
-         v.ma AS ma_vat_tu, v.ten AS ten_vat_tu, v.don_vi
+         d.da_gom_hao_hut, v.ma AS ma_vat_tu, v.ten AS ten_vat_tu, v.don_vi,
+         v.ty_le_hao_hut, v.don_vi_mua, v.he_so_mua
        FROM dinh_muc d JOIN vat_tu v ON v.id = d.vat_tu_id
        LEFT JOIN dinh_muc_rieng r ON r.cong_tac_id = d.cong_tac_id AND r.vat_tu_id = d.vat_tu_id AND r.nguoi_dung_id = ?`
     ).all(nguoiDungId ?? null);
@@ -89,6 +90,8 @@ export const bocTachRepo = (db) => ({
       congTacCoRieng: new Set(dinhMuc.filter((d) => d.so_luong_rieng != null).map((d) => d.cong_tac_id)),
       idCotThep: congTac.find((c) => c.ma === 'COT_THEP')?.id,
       idVanKhuon: congTac.find((c) => c.ma === 'VAN_KHUON')?.id,
+      // US09: hao hụt vữa bê tông khi đổ thủ công (Thông tư 38/2026, mã 21.2001)
+      haoHutVuaBeTong: db.prepare("SELECT gia_tri FROM tham_so WHERE ma = 'HAO_HUT_VUA_BE_TONG'").get()?.gia_tri ?? 0,
     };
   },
 });

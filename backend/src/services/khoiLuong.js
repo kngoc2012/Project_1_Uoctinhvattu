@@ -86,10 +86,31 @@ export function khoiLuongCauKien(ck) {
   return { chinh: lamTron(chinh), vanKhuon: lamTron(vanKhuon), thep: lamTron(thep, 2) };
 }
 
+// US09 – Tỷ lệ hao hụt của một dòng định mức (Thông tư 38/2026, Phụ lục VII):
+//   (1 + hao hụt vữa bê tông, chỉ với công tác bê tông) × (1 + hao hụt của vật tư) − 1
+// Định mức "đã gồm hao hụt" (trát, láng, lát) thì không cộng thêm.
+export function tyLeHaoHut({ laCongTacBeTong, haoHutVuaBeTong = 0, tyLeVatTu = 0, daGomHaoHut = false }) {
+  if (daGomHaoHut) return 0;
+  // Làm tròn 6 chữ số: số thực máy tính tính 1,015 − 1 ra 0,014999999999999902
+  return lamTron((1 + (laCongTacBeTong ? haoHutVuaBeTong : 0)) * (1 + tyLeVatTu) - 1, 6);
+}
+
+// Đơn vị mua đếm theo cái (bao, viên, kg…) thì làm tròn lên số nguyên; m³, m² làm tròn lên 0,01
+const DON_VI_DEM = ['bao', 'vien', 'kg', 'lit'];
+
+// US09 – Quy số cần mua ra đơn vị mua, luôn làm tròn LÊN (thiếu 1 kg vẫn phải mua thêm 1 bao)
+export function soLuongMua(canMua, donViMua, heSoMua = 1) {
+  const buoc = DON_VI_DEM.includes(donViMua) ? 1 : 0.01;
+  const soBuoc = Math.ceil(lamTron(canMua / heSoMua / buoc, 6)); // lamTron trước để tránh 16,000000001 → 17
+  return lamTron(soBuoc * buoc, 2);
+}
+
 /**
- * Bóc tách một cấu kiện ra khối lượng các công tác và vật tư (chưa cộng hao hụt).
- * @param bang { congTac: Map<id, {id, ma, ten, don_vi, nhom}>, dinhMuc: Map<congTacId, [{vat_tu_id, ma_vat_tu, ten_vat_tu, don_vi, so_luong}]>,
- *               idCotThep, idVanKhuon }
+ * Bóc tách một cấu kiện ra khối lượng các công tác và vật tư (kèm lượng hao hụt).
+ * @param bang { congTac: Map<id, {id, ma, ten, don_vi, nhom}>,
+ *               dinhMuc: Map<congTacId, [{vat_tu_id, ma_vat_tu, ten_vat_tu, don_vi, so_luong,
+ *                                         ty_le_hao_hut, da_gom_hao_hut, don_vi_mua, he_so_mua}]>,
+ *               idCotThep, idVanKhuon, haoHutVuaBeTong }
  */
 export function bocTachCauKien(ck, bang) {
   const kl = khoiLuongCauKien(ck);
@@ -107,24 +128,45 @@ export function bocTachCauKien(ck, bang) {
 
   const vatTu = congDonVatTu(
     khoiLuong.map((k) =>
-      (bang.dinhMuc.get(k.cong_tac_id) ?? []).map((dm) => ({
-        vat_tu_id: dm.vat_tu_id, ma: dm.ma_vat_tu, ten: dm.ten_vat_tu, don_vi: dm.don_vi,
-        so_luong: k.khoi_luong * dm.so_luong,
-      }))
+      (bang.dinhMuc.get(k.cong_tac_id) ?? []).map((dm) => {
+        const soLuong = k.khoi_luong * dm.so_luong; // số theo định mức
+        const tyLe = tyLeHaoHut({
+          laCongTacBeTong: bang.congTac.get(k.cong_tac_id).nhom === 'be_tong',
+          haoHutVuaBeTong: bang.haoHutVuaBeTong,
+          tyLeVatTu: dm.ty_le_hao_hut,
+          daGomHaoHut: Boolean(dm.da_gom_hao_hut),
+        });
+        return {
+          vat_tu_id: dm.vat_tu_id, ma: dm.ma_vat_tu, ten: dm.ten_vat_tu, don_vi: dm.don_vi,
+          so_luong: soLuong, hao_hut: soLuong * tyLe,
+          don_vi_mua: dm.don_vi_mua ?? dm.don_vi, he_so_mua: dm.he_so_mua ?? 1,
+        };
+      })
     )
   );
   return { khoiLuong, vatTu };
 }
 
-// Cộng dồn nhiều danh sách vật tư theo vat_tu_id
+// Cộng dồn nhiều danh sách vật tư theo vat_tu_id; cộng xong mới tính số cần mua và quy ra đơn vị mua
 export function congDonVatTu(danhSachCacNhom) {
   const tong = new Map();
   for (const vt of danhSachCacNhom.flat()) {
     const cu = tong.get(vt.vat_tu_id);
-    if (cu) cu.so_luong += vt.so_luong;
-    else tong.set(vt.vat_tu_id, { ...vt });
+    if (cu) {
+      cu.so_luong += vt.so_luong;
+      cu.hao_hut += vt.hao_hut ?? 0;
+    } else tong.set(vt.vat_tu_id, { ...vt, hao_hut: vt.hao_hut ?? 0 });
   }
   return [...tong.values()]
-    .map((vt) => ({ ...vt, so_luong: lamTron(vt.so_luong, 3) }))
+    .map((vt) => {
+      const canMua = lamTron(vt.so_luong + vt.hao_hut, 3);
+      return {
+        ...vt,
+        so_luong: lamTron(vt.so_luong, 3),
+        hao_hut: lamTron(vt.hao_hut, 3),
+        can_mua: canMua,
+        so_luong_mua: soLuongMua(canMua, vt.don_vi_mua, vt.he_so_mua),
+      };
+    })
     .sort((a, b) => a.vat_tu_id - b.vat_tu_id);
 }
