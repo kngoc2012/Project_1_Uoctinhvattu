@@ -7,3 +7,7 @@ dist/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Cấu hình riêng của Claude Code; chỉ giữ launch.json (lệnh chạy backend, frontend)
+.claude/*
+!.claude/launch.json
