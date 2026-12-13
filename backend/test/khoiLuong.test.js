@@ -14,9 +14,10 @@ const vt = (vat_tu_id, ma, don_vi, so_luong) => ({ vat_tu_id, ma_vat_tu: ma, ten
 const bang = {
   congTac: new Map(Object.values(CT).map((c) => [c.id, c])),
   dinhMuc: new Map([
-    [1, [vt(10, 'XM', 'kg', 415), vt(11, 'CAT_VANG', 'm3', 0.455), vt(12, 'DA', 'm3', 0.887), vt(13, 'NUOC', 'lit', 185)]],
-    [2, [vt(14, 'GACH', 'vien', 550), vt(10, 'XM', 'kg', 71.63), vt(15, 'CAT_DEN', 'm3', 0.3161)]],
-    [3, [vt(10, 'XM', 'kg', 4.2), vt(15, 'CAT_DEN', 'm3', 0.0185)]],
+    // Định mức theo Phụ lục VII Thông tư 38/2026 (giống backend/db/seed/dinh-muc.csv)
+    [1, [vt(10, 'XM', 'kg', 372), vt(11, 'CAT_VANG', 'm3', 0.486), vt(12, 'DA', 'm3', 0.793), vt(13, 'NUOC', 'lit', 191)]],
+    [2, [vt(14, 'GACH', 'vien', 542), vt(10, 'XM', 'kg', 97.15), vt(15, 'CAT_DEN', 'm3', 0.3219)]],
+    [3, [vt(10, 'XM', 'kg', 5.695), vt(15, 'CAT_DEN', 'm3', 0.01887)]],
     [4, [vt(16, 'THEP', 'kg', 1)]],
     [5, [vt(17, 'VAN', 'm2', 1)]],
   ]),
@@ -60,12 +61,12 @@ describe('Khối lượng theo loại cấu kiện', () => {
 });
 
 describe('Bóc tách ra vật tư', () => {
-  it('12 cột M250 → ≈ 868 kg xi măng, 0,95 m³ cát, 1,85 m³ đá (khớp ví dụ tính tay)', () => {
+  it('12 cột M250 → ≈ 778 kg xi măng, 1,02 m³ cát, 1,66 m³ đá (khớp ví dụ tính tay)', () => {
     const { khoiLuong, vatTu } = bocTachCauKien(cot12, bang);
     assert.deepEqual(khoiLuong.map((k) => k.ma), ['BT_M250', 'VAN_KHUON', 'COT_THEP']);
-    assert.equal(tim(vatTu, 'XM').so_luong, 867.724);
-    assert.equal(tim(vatTu, 'CAT_VANG').so_luong, 0.951);
-    assert.equal(tim(vatTu, 'DA').so_luong, 1.855);
+    assert.equal(tim(vatTu, 'XM').so_luong, 777.815); // 2,0909 × 372
+    assert.equal(tim(vatTu, 'CAT_VANG').so_luong, 1.016);
+    assert.equal(tim(vatTu, 'DA').so_luong, 1.658);
     assert.equal(tim(vatTu, 'THEP').so_luong, 313.63);
     assert.equal(tim(vatTu, 'VAN').so_luong, 38.016);
   });
@@ -75,15 +76,15 @@ describe('Bóc tách ra vật tư', () => {
     assert.ok(!tim(khoiLuong, 'COT_THEP'));
   });
 
-  it('Tường gạch: số viên gạch = m³ xây × 550', () => {
+  it('Tường gạch: số viên gạch = m³ xây × 542', () => {
     const { vatTu } = bocTachCauKien({ loai: 'tuong', ten: 'T', dai: 20, cao: 3.3, rong: 0.22, so_luong: 1, dien_tich_tru: 6, cong_tac_id: 2 }, bang);
-    assert.equal(tim(vatTu, 'GACH').so_luong, 7260);
+    assert.equal(tim(vatTu, 'GACH').so_luong, 7154.4); // 13,2 m³ × 542
   });
 
   it('Cộng dồn xi măng từ nhiều cấu kiện', () => {
     const a = bocTachCauKien(cot12, bang).vatTu;
     const b = bocTachCauKien({ loai: 'hoan_thien', ten: 'Trát', dai: 10, rong: 3, so_luong: 1, cong_tac_id: 3 }, bang).vatTu;
-    assert.equal(tim(congDonVatTu([a, b]), 'XM').so_luong, 867.724 + 126);
+    assert.equal(tim(congDonVatTu([a, b]), 'XM').so_luong, 948.665); // 777,815 + 30 m² trát × 5,695
   });
 });
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Giao diện (PWA) hệ thống ước tính vật tư và chi phí xây dựng",
+  "description": "Giao diện web hệ thống ước tính vật tư và chi phí xây dựng",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.2.1",
-    "vite": "^8.3.6",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite": "^8.3.6"
   }
 }

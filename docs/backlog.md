@@ -18,7 +18,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Chưa làm |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Chưa làm |
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Chưa làm |
-| US13 | Cài app (PWA) lên điện thoại | Should | 3 | 3 | Đã cấu hình PWA, chờ thử trên điện thoại |
+| ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web; giao diện responsive vẫn mở được bằng trình duyệt điện thoại |
 | US14 | So sánh ước tính nhanh với tính chi tiết | Could | 3 | 4 | Chưa làm |
 | US15 | Nhập vật tư đã mua, cảnh báo vượt dự trù | Could | 5 | 4 | Chưa làm |
 
@@ -91,3 +91,61 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 - [x] 61 test tự động đều đạt
 - [x] Định mức xi măng: theo Thông tư 38/2026 (M250 = 372 kg/m³ ở độ sụt 6÷8 cm); số của chủ thầu chỉ để tham khảo
 - [x] Thêm móng bè hệ số 35% (số của chủ thầu, tham khảo; chưa tìm thấy văn bản Bộ Xây dựng quy định hệ số này)
+
+## Sprint 3 – Chi phí và xuất báo giá
+
+**Mục tiêu:** từ vật tư đã bóc tách ra được danh sách cần mua, thành tiền, tổng chi phí; xuất được Excel và PDF.
+
+**Thay đổi phạm vi (13/12/2026):** bỏ US13 (PWA). App là ứng dụng web thuần, chạy trên máy tính; đã gỡ `vite-plugin-pwa` và icon PWA.
+
+### Chuẩn bị
+- [ ] Commit tài liệu ôn tập và bản sửa test (định mức theo Thông tư 38)
+- [ ] Thêm test: không cho chuyển "đang thi công → nháp" (R7)
+
+### US09 – Tổng hợp vật tư có hao hụt
+*Là chủ thầu, tôi muốn biết số vật tư **cần mua** (đã cộng hao hụt, quy ra bao/đơn vị mua) để đặt hàng đúng, không thiếu không thừa.*
+
+Tiêu chí chấp nhận:
+- [ ] Số cần mua = số theo định mức × (1 + tỷ lệ hao hụt của vật tư) – lấy `vat_tu.ty_le_hao_hut` (Thông tư 38)
+- [ ] Công tác **đã gồm hao hụt** (`dinh_muc.da_gom_hao_hut = 1`, ví dụ trát, láng, lát) thì không cộng thêm
+- [ ] Bê tông đổ tại chỗ cộng thêm hao hụt vữa bê tông (`tham_so.HAO_HUT_VUA_BE_TONG` = 2,5%)
+- [ ] Quy ra đơn vị mua và **làm tròn lên**: xi măng theo bao 50 kg (`don_vi_mua`, `he_so_mua`)
+- [ ] Bảng vật tư (hạng mục và cả công trình) có cột: theo định mức, hao hụt, cần mua, đơn vị mua
+- [ ] Unit test đối chiếu ví dụ tính tay
+
+### US10 – Tổng chi phí và biểu đồ tỷ lệ
+*Là chủ thầu, tôi muốn biết công trình **hết bao nhiêu tiền** và tiền tập trung ở đâu, để báo giá cho khách.*
+
+Tiêu chí chấp nhận:
+- [ ] Đơn giá lấy theo **khu vực** và **nguồn giá** của công trình: giá thực tế của chủ thầu → giá công bố của khu vực → giá "Toàn tỉnh"; lấy giá mới nhất có ngày áp dụng không sau hôm nay
+- [ ] Thành tiền từng vật tư = số cần mua × đơn giá
+- [ ] Vật tư **chưa có giá** được báo rõ, không âm thầm tính là 0
+- [ ] Công trình chưa chọn khu vực thì nhắc chọn khu vực
+- [ ] Tổng chi phí = vật tư + nhân công + dự phòng (`tham_so.DU_PHONG` = 10%); cách tính nhân công chốt khi làm
+- [ ] Biểu đồ tỷ lệ chi phí theo vật tư và theo hạng mục
+- [ ] Test API cho phần tính tiền
+
+### US11 – Xuất Excel danh sách vật tư
+*Là chủ thầu, tôi muốn tải danh sách vật tư cần mua về Excel để gửi cửa hàng vật liệu.*
+
+Tiêu chí chấp nhận:
+- [ ] Nút "Xuất Excel" trong tab Chi tiết theo cấu kiện
+- [ ] File gồm: tên công trình, khu vực, ngày lập; bảng vật tư (tên, quy cách, số lượng cần mua, đơn vị mua, đơn giá, thành tiền) và dòng tổng
+- [ ] Mở bằng Excel hiển thị đúng tiếng Việt
+- [ ] Định dạng file (CSV hay .xlsx) chốt khi làm
+
+### US12 – Xuất PDF báo giá
+*Là chủ thầu, tôi muốn có bản báo giá PDF để gửi khách.*
+
+Tiêu chí chấp nhận:
+- [ ] Nút "Báo giá PDF" mở bản in gồm: thông tin công trình, chủ nhà, khu vực, ngày lập; bảng chi phí; nhân công, dự phòng, tổng tiền (có số tiền bằng chữ)
+- [ ] Bản in ẩn menu, nút bấm; vừa khổ A4; tiếng Việt đúng
+- [ ] Lưu thành PDF bằng chức năng In của trình duyệt
+
+### Kết thúc Sprint
+- [ ] Toàn bộ test đạt, build frontend thành công
+- [ ] Cập nhật bảng Product Backlog, gộp `sprint-3` vào `main`, đẩy lên GitHub
+
+**Sprint Review:** cho chủ thầu xem báo giá của một công trình thật.
+
+**Retrospective:** _(ghi sau khi kết thúc Sprint)_
