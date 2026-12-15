@@ -75,7 +75,7 @@ export const bocTachRepo = (db) => ({
     const dinhMuc = db.prepare(
       `SELECT d.cong_tac_id, d.vat_tu_id, COALESCE(r.so_luong, d.so_luong) AS so_luong, r.so_luong AS so_luong_rieng,
          d.da_gom_hao_hut, v.ma AS ma_vat_tu, v.ten AS ten_vat_tu, v.don_vi,
-         v.ty_le_hao_hut, v.don_vi_mua, v.he_so_mua
+         v.quy_cach, v.ty_le_hao_hut, v.don_vi_mua, v.he_so_mua
        FROM dinh_muc d JOIN vat_tu v ON v.id = d.vat_tu_id
        LEFT JOIN dinh_muc_rieng r ON r.cong_tac_id = d.cong_tac_id AND r.vat_tu_id = d.vat_tu_id AND r.nguoi_dung_id = ?`
     ).all(nguoiDungId ?? null);

@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
+import ExcelJS from 'exceljs';
 import { taoCsdl } from '../db/init-db.mjs';
 import { taoApp } from '../src/app.js';
 import { moCsdl } from '../src/db.js';
@@ -169,5 +170,22 @@ describe('Sprint 2 – bóc tách theo cấu kiện', () => {
       loai: 'san', ten: 'Sàn', dai: 5, rong: 20, cao: 0.1, cong_tac_id: congTac.BT_M250,
     })).status, 409);
     assert.equal((await goi('GET', `/cong-trinh/${ctId}/boc-tach`)).status, 200);
+  });
+  it('US11 – xuất Excel: trả file .xlsx đúng tên, đúng nội dung; công trình người khác thì 404', async () => {
+    const res = await fetch(`${base}/cong-trinh/${ctId}/xuat-excel`, { headers: { Authorization: `Bearer ${token}` } });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    const tenFile = decodeURIComponent(res.headers.get('content-disposition').split("filename*=UTF-8''")[1]);
+    assert.equal(tenFile, `Vat tu - ${(await goi('GET', `/cong-trinh/${ctId}`)).data.ten}.xlsx`); // giữ nguyên dấu tiếng Việt
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(Buffer.from(await res.arrayBuffer()));
+    const ws = wb.getWorksheet('Vật tư');
+    const { data } = await goi('GET', `/cong-trinh/${ctId}/boc-tach`);
+    assert.equal(ws.getCell('C2').value, (await goi('GET', `/cong-trinh/${ctId}`)).data.ten);
+    assert.equal(ws.getCell('B8').value, data.chiPhi.vatTu[0].ten);
+    assert.equal(ws.getCell(`G${8 + data.chiPhi.vatTu.length}`).value, data.chiPhi.tienVatTu);
+
+    assert.equal((await fetch(`${base}/cong-trinh/99999/xuat-excel`, { headers: { Authorization: `Bearer ${token}` } })).status, 404);
+    assert.equal((await fetch(`${base}/cong-trinh/${ctId}/xuat-excel`)).status, 401); // không có token
   });
 });

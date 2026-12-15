@@ -6,6 +6,7 @@ import { tinhChiPhi } from './chiPhi.js';
 import { chiDuocXem, congTrinhService } from './congTrinhService.js';
 import { duLieuNenService } from './duLieuNenService.js';
 import { bocTachCauKien, congDonVatTu, kiemTraCauKien } from './khoiLuong.js';
+import { taoFileExcel } from './xuatExcel.js';
 
 const CHI_XEM = 'Công trình đã hoàn thành hoặc lưu trữ, chỉ được xem';
 
@@ -173,6 +174,14 @@ export function bocTachService(db) {
       };
 
       return { hangMuc, tongVatTu, dinhMucRieng, chiPhi };
+    },
+
+    // US11 – File Excel danh sách vật tư: dùng lại kết quả bóc tách ở trên, không tính lại
+    async xuatExcel(congTrinhId, nguoiDungId) {
+      const ct = congTrinh.lay(congTrinhId, nguoiDungId); // không phải công trình của mình → 404
+      const { chiPhi } = this.bocTach(congTrinhId, nguoiDungId);
+      const tenSach = ct.ten.replace(/[\\/:*?"<>|]/g, '-'); // bỏ ký tự Windows không cho dùng trong tên file
+      return { tenFile: `Vat tu - ${tenSach}.xlsx`, noiDung: await taoFileExcel({ congTrinh: ct, chiPhi }) };
     },
   };
 }

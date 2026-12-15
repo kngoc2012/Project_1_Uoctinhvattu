@@ -1,8 +1,8 @@
 // M6 – Bóc tách theo cấu kiện (US05–US08): hạng mục, cấu kiện, khối lượng và vật tư
-import { AppstoreOutlined, CopyOutlined, DeleteOutlined, EditOutlined, HomeOutlined, PlusOutlined } from '@ant-design/icons';
+import { AppstoreOutlined, CopyOutlined, DeleteOutlined, EditOutlined, FileExcelOutlined, HomeOutlined, PlusOutlined } from '@ant-design/icons';
 import { Alert, App, Button, Card, Col, Empty, Form, Input, Modal, Popconfirm, Row, Space, Spin, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../api.js';
+import { api, taiFile } from '../api.js';
 import { dinhDangSo, dinhDangTien, hienLoi, thongBao } from '../dinhDang.js';
 import FormCauKien, { CAU_HINH, moTaKichThuoc, sangForm } from './FormCauKien.jsx';
 import BieuDoChiPhi from './BieuDoChiPhi.jsx';
@@ -63,6 +63,7 @@ export default function BocTach({ congTrinh, chiXem }) {
   const [hmChon, setHmChon] = useState(null);
   const [hopTen, setHopTen] = useState(null); // { kieu: 'them' | 'doiTen' | 'saoChep', hm }
   const [hopCauKien, setHopCauKien] = useState(null); // { hangMucId, cauKien? }
+  const [dangXuat, setDangXuat] = useState(false); // nút Xuất Excel quay vòng trong lúc chờ file
   const [formTen] = Form.useForm();
   const [formCk] = Form.useForm();
   const oTen = useRef(null);
@@ -81,6 +82,18 @@ export default function BocTach({ congTrinh, chiXem }) {
     tai();
     api('/du-lieu-nen/cong-tac').then(setCongTac).catch(hienLoi);
   }, [tai]);
+
+  // US11 – máy chủ tạo file .xlsx, trình duyệt lưu về thư mục Tải xuống
+  const xuatExcel = async () => {
+    setDangXuat(true);
+    try {
+      thongBao.success(`Đã tải ${await taiFile(`/cong-trinh/${congTrinh.id}/xuat-excel`)}`);
+    } catch (e) {
+      hienLoi(e);
+    } finally {
+      setDangXuat(false);
+    }
+  };
 
   const chay = async (fn, thongBaoXong) => {
     try {
@@ -225,7 +238,12 @@ export default function BocTach({ congTrinh, chiXem }) {
           </Col>
           <Col xs={24}>
             <Card className="the-cam" title={<><HomeOutlined />Vật tư cả công trình</>} size="small"
-              extra={<Typography.Text type="secondary">đã cộng hao hụt</Typography.Text>}>
+              extra={(
+                <Space>
+                  <Typography.Text type="secondary">đã cộng hao hụt</Typography.Text>
+                  <Button size="small" icon={<FileExcelOutlined />} loading={dangXuat} onClick={xuatExcel}>Xuất Excel</Button>
+                </Space>
+              )}>
               {/* chiPhi.vatTu = tongVatTu kèm đơn giá, thành tiền */}
               <BangVatTu ds={duLieu.chiPhi.vatTu} cot={[...cotVatTu, ...cotTien]} />
             </Card>

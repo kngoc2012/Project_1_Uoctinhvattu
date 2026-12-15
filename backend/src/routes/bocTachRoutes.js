@@ -12,6 +12,18 @@ export function bocTachRoutes(db) {
   r.get('/cong-trinh/:id/hang-muc', (req, res) => res.json(sv.danhSachHangMuc(id(req), nd(req))));
   r.post('/cong-trinh/:id/hang-muc', (req, res) => res.status(201).json(sv.themHangMuc(id(req), nd(req), b(req))));
   r.get('/cong-trinh/:id/boc-tach', (req, res) => res.json(sv.bocTach(id(req), nd(req))));
+  // US11 – trả về file .xlsx thay vì JSON. Hàm async nên lỗi phải chuyển cho next() (Express 4 không tự bắt)
+  r.get('/cong-trinh/:id/xuat-excel', (req, res, next) => {
+    sv.xuatExcel(id(req), nd(req))
+      .then(({ tenFile, noiDung }) => {
+        // Content-Type: loại file .xlsx. Content-Disposition: "attachment" = file để tải về, kèm tên file.
+        // Header HTTP chỉ an toàn với chữ không dấu, nên tên có dấu tiếng Việt gửi ở dạng mã hóa filename*=UTF-8''
+        res.type('xlsx');
+        res.set('Content-Disposition', `attachment; filename="vat-tu.xlsx"; filename*=UTF-8''${encodeURIComponent(tenFile)}`);
+        res.send(noiDung);
+      })
+      .catch(next);
+  });
 
   r.put('/hang-muc/:id', (req, res) => res.json(sv.suaHangMuc(id(req), nd(req), b(req))));
   r.delete('/hang-muc/:id', (req, res) => xongKhongNoiDung(res, sv.xoaHangMuc(id(req), nd(req))));

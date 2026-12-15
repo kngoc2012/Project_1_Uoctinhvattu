@@ -137,7 +137,7 @@ export function bocTachCauKien(ck, bang) {
           daGomHaoHut: Boolean(dm.da_gom_hao_hut),
         });
         return {
-          vat_tu_id: dm.vat_tu_id, ma: dm.ma_vat_tu, ten: dm.ten_vat_tu, don_vi: dm.don_vi,
+          vat_tu_id: dm.vat_tu_id, ma: dm.ma_vat_tu, ten: dm.ten_vat_tu, don_vi: dm.don_vi, quy_cach: dm.quy_cach ?? null,
           so_luong: soLuong, hao_hut: soLuong * tyLe,
           don_vi_mua: dm.don_vi_mua ?? dm.don_vi, he_so_mua: dm.he_so_mua ?? 1,
         };

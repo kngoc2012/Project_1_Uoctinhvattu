@@ -40,3 +40,23 @@ export async function api(duongDan, { method = 'GET', body } = {}) {
   }
   return data;
 }
+
+// US11 – Tải file từ API (VD: Excel). Không dùng được link <a href="/api/..."> vì link không gửi kèm token,
+// nên phải fetch (có token) → nhận nội dung file (blob) → tạo link tạm trỏ tới blob → bấm hộ để trình duyệt lưu file.
+export async function taiFile(duongDan) {
+  const token = layToken();
+  const res = await fetch(`/api${duongDan}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null); // lỗi thì máy chủ vẫn trả JSON {loi}
+    throw new Error(data?.loi ?? 'Không tải được file');
+  }
+  // Tên file nằm trong header Content-Disposition, dạng filename*=UTF-8''<tên đã mã hóa>
+  const tenMaHoa = res.headers.get('Content-Disposition')?.split("filename*=UTF-8''")[1];
+  const tenFile = tenMaHoa ? decodeURIComponent(tenMaHoa) : 'tai-ve';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await res.blob());
+  a.download = tenFile;
+  a.click();
+  URL.revokeObjectURL(a.href); // trả lại bộ nhớ
+  return tenFile;
+}

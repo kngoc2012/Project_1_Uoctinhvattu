@@ -16,7 +16,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US08 | Nhân bản cấu kiện, sao chép cả tầng | Should | 3 | 2 | Xong |
 | US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Xong |
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Xong |
-| US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Chưa làm |
+| US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Xong |
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Chưa làm |
 | ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web; giao diện responsive vẫn mở được bằng trình duyệt điện thoại |
 | US14 | So sánh ước tính nhanh với tính chi tiết | Could | 3 | 4 | Chưa làm |
@@ -129,10 +129,10 @@ Tiêu chí chấp nhận:
 *Là chủ thầu, tôi muốn tải danh sách vật tư cần mua về Excel để gửi cửa hàng vật liệu.*
 
 Tiêu chí chấp nhận:
-- [ ] Nút "Xuất Excel" trong tab Chi tiết theo cấu kiện
-- [ ] File gồm: tên công trình, khu vực, ngày lập; bảng vật tư (tên, quy cách, số lượng cần mua, đơn vị mua, đơn giá, thành tiền) và dòng tổng
-- [ ] Mở bằng Excel hiển thị đúng tiếng Việt
-- [ ] Định dạng file (CSV hay .xlsx) chốt khi làm
+- [x] Nút "Xuất Excel" trong tab Chi tiết theo cấu kiện
+- [x] File gồm: tên công trình, khu vực, ngày lập; bảng vật tư (tên, quy cách, số lượng cần mua, đơn vị mua, đơn giá, thành tiền) và dòng tổng
+- [x] Mở bằng Excel hiển thị đúng tiếng Việt
+- [x] Định dạng file: **.xlsx** (in đậm, định dạng tiền, giữ tiếng Việt; CSV không làm được)
 
 ### US12 – Xuất PDF báo giá
 *Là chủ thầu, tôi muốn có bản báo giá PDF để gửi khách.*
