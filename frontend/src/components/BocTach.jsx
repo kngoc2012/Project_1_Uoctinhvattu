@@ -3,8 +3,10 @@ import { AppstoreOutlined, CopyOutlined, DeleteOutlined, EditOutlined, HomeOutli
 import { Alert, App, Button, Card, Col, Empty, Form, Input, Modal, Popconfirm, Row, Space, Spin, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
-import { dinhDangSo, hienLoi, thongBao } from '../dinhDang.js';
+import { dinhDangSo, dinhDangTien, hienLoi, thongBao } from '../dinhDang.js';
 import FormCauKien, { CAU_HINH, moTaKichThuoc, sangForm } from './FormCauKien.jsx';
+import BieuDoChiPhi from './BieuDoChiPhi.jsx';
+import TheChiPhi from './TheChiPhi.jsx';
 
 // Đơn vị lưu trong CSDL viết không dấu (vien, m3) -> hiển thị cho dễ đọc
 const TEN_DON_VI = { vien: 'viên', lit: 'lít', m3: 'm³', m2: 'm²' };
@@ -30,6 +32,21 @@ const cotVatTu = [
       </>
     ),
   },
+];
+
+// US10: đơn giá (theo đơn vị trong định mức) và thành tiền của vật tư cả công trình
+const LOAI_GIA = { cong_bo: 'công bố', thuc_te: 'thực tế' };
+const cotTien = [
+  {
+    title: 'Đơn giá', key: 'gia', align: 'right',
+    render: (_, v) => (v.don_gia == null ? <Tag color="warning">Chưa có giá</Tag> : (
+      <Tooltip title={`${v.nguon_don_gia.so_van_ban ?? v.nguon_don_gia.nha_cung_cap ?? ''} · áp dụng từ ${v.nguon_don_gia.ngay_ap_dung} · ${v.nguon_don_gia.ten_khu_vuc}`}>
+        {dinhDangTien(v.don_gia)}/{donVi(v.don_vi)}
+        <div><Typography.Text type="secondary">giá {LOAI_GIA[v.nguon_don_gia.loai_gia]}</Typography.Text></div>
+      </Tooltip>
+    )),
+  },
+  { title: 'Thành tiền', dataIndex: 'thanh_tien', align: 'right', render: (t) => <b>{dinhDangTien(t)}</b> },
 ];
 
 // Vật tư của một cấu kiện: chưa làm tròn ra đơn vị mua (chỉ làm tròn khi đã cộng dồn)
@@ -201,9 +218,16 @@ export default function BocTach({ congTrinh, chiXem }) {
             </Col>
           )}
           <Col xs={24} lg={12}>
+            <Space direction="vertical" size={16} style={{ width: '100%' }}>
+              <TheChiPhi chiPhi={duLieu.chiPhi} />
+              <BieuDoChiPhi chiPhi={duLieu.chiPhi} />
+            </Space>
+          </Col>
+          <Col xs={24}>
             <Card className="the-cam" title={<><HomeOutlined />Vật tư cả công trình</>} size="small"
               extra={<Typography.Text type="secondary">đã cộng hao hụt</Typography.Text>}>
-              <BangVatTu ds={duLieu.tongVatTu} />
+              {/* chiPhi.vatTu = tongVatTu kèm đơn giá, thành tiền */}
+              <BangVatTu ds={duLieu.chiPhi.vatTu} cot={[...cotVatTu, ...cotTien]} />
             </Card>
           </Col>
         </Row>

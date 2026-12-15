@@ -285,3 +285,10 @@ body {
     display: none;
   }
 }
+
+/* US10 – Biểu đồ tỷ lệ chi phí (BieuDoChiPhi.jsx): thanh ngang mảnh, đầu thanh bo 4px */
+.bieu-do { display: flex; flex-direction: column; gap: 12px; }
+.bd-dong { cursor: default; }
+.bd-nhan { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 13px; color: var(--mau-chu); }
+.bd-ray { height: 10px; background: #f1ede6; border-radius: 0 4px 4px 0; }
+.bd-thanh { height: 100%; min-width: 2px; background: var(--mau-chinh); border-radius: 0 4px 4px 0; }

@@ -2,7 +2,9 @@
 import { giaoDich } from '../db.js';
 import { LoiNghiepVu, khongTimThay, loiDauVao } from '../loi.js';
 import { bocTachRepo } from '../repositories/bocTachRepo.js';
+import { tinhChiPhi } from './chiPhi.js';
 import { chiDuocXem, congTrinhService } from './congTrinhService.js';
+import { duLieuNenService } from './duLieuNenService.js';
 import { bocTachCauKien, congDonVatTu, kiemTraCauKien } from './khoiLuong.js';
 
 const CHI_XEM = 'Công trình đã hoàn thành hoặc lưu trữ, chỉ được xem';
@@ -27,6 +29,29 @@ function chuanHoaCauKien(d) {
 export function bocTachService(db) {
   const repo = bocTachRepo(db);
   const congTrinh = congTrinhService(db);
+  const duLieuNen = duLieuNenService(db);
+
+  // US10 – Đơn giá từng vật tư theo khu vực và nguồn giá của công trình.
+  // Dùng giá thực tế: lấy giá thực tế của chủ thầu, vật tư nào chưa nhập thì dùng giá công bố.
+  // Trong mỗi loại giá: đúng khu vực trước, chưa có thì lấy giá "Toàn tỉnh" (xem duLieuNenRepo).
+  const bangGia = (ct, dsVatTu, nguoiDungId) => {
+    const gia = new Map();
+    if (!ct.khu_vuc_id) return gia; // chưa chọn khu vực: chưa có giá nào
+    const thuTu = ct.nguon_gia === 'thuc_te' ? ['thuc_te', 'cong_bo'] : ['cong_bo'];
+    for (const vt of dsVatTu) {
+      for (const loaiGia of thuTu) {
+        const g = duLieuNen.giaTaiKhuVuc(vt.vat_tu_id, ct.khu_vuc_id, loaiGia, undefined, nguoiDungId);
+        if (g) {
+          gia.set(vt.vat_tu_id, { ...g, loai_gia: loaiGia });
+          break;
+        }
+      }
+    }
+    return gia;
+  };
+
+  // Tham số dùng chung: đơn giá nhân công / m² sàn và tỷ lệ dự phòng (admin sửa ở Dữ liệu nền)
+  const thamSo = (ma) => duLieuNen.danhSachThamSo().find((t) => t.ma === ma)?.gia_tri ?? null;
 
   const congTrinhSuaDuoc = (id, nguoiDungId) => {
     const ct = congTrinh.lay(id, nguoiDungId);
@@ -117,9 +142,9 @@ export function bocTachService(db) {
       return repo.layCauKien(repo.nhanBanCauKien(id), nguoiDungId);
     },
 
-    // US07 – bóc tách cả công trình: theo cấu kiện, cộng theo hạng mục và toàn công trình (chưa tính hao hụt)
+    // US07, US09, US10 – bóc tách cả công trình: vật tư theo cấu kiện, hạng mục, toàn công trình (có hao hụt) và chi phí
     bocTach(congTrinhId, nguoiDungId) {
-      congTrinh.lay(congTrinhId, nguoiDungId);
+      const ct = congTrinh.lay(congTrinhId, nguoiDungId);
       const bang = repo.bangDinhMuc(nguoiDungId);
       const cauKien = repo.cauKienCuaCongTrinh(congTrinhId);
 
@@ -134,7 +159,20 @@ export function bocTachService(db) {
       const idDung = new Set(hangMuc.flatMap((hm) => hm.cauKien.flatMap((ck) => ck.khoiLuong.map((k) => k.cong_tac_id))));
       const dinhMucRieng = [...idDung].filter((id) => bang.congTacCoRieng.has(id)).map((id) => bang.congTac.get(id).ten);
 
-      return { hangMuc, tongVatTu: congDonVatTu(hangMuc.map((hm) => hm.tongVatTu)), dinhMucRieng };
+      const tongVatTu = congDonVatTu(hangMuc.map((hm) => hm.tongVatTu));
+
+      // US10 – Chi phí: vật tư × đơn giá + nhân công + dự phòng
+      const chiPhi = {
+        ...tinhChiPhi({
+          tongVatTu, hangMuc, giaVatTu: bangGia(ct, tongVatTu, nguoiDungId),
+          dienTichSan: ct.dien_tich_san, soTang: ct.so_tang,
+          nhanCongM2: thamSo('NHAN_CONG_M2'), tyLeDuPhong: thamSo('DU_PHONG') ?? 0,
+        }),
+        nguonGia: ct.nguon_gia,
+        chuaChonKhuVuc: !ct.khu_vuc_id,
+      };
+
+      return { hangMuc, tongVatTu, dinhMucRieng, chiPhi };
     },
   };
 }

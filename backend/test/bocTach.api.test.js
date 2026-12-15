@@ -99,6 +99,42 @@ describe('Sprint 2 – bóc tách theo cấu kiện', () => {
     assert.equal(gach.so_luong_mua, 7262); // 7154,4 viên × 1,015 = 7261,7 → 7262 viên
   });
 
+  it('US10 – chưa chọn khu vực thì chưa có giá, báo cho giao diện biết', async () => {
+    const { data } = await goi('GET', `/cong-trinh/${ctId}/boc-tach`);
+    assert.equal(data.chiPhi.chuaChonKhuVuc, true);
+    assert.equal(data.chiPhi.tienVatTu, 0);
+    assert.ok(data.chiPhi.thieuGia.includes('Xi măng PCB30'));
+    assert.equal(data.chiPhi.nhanCong, null); // chưa nhập diện tích sàn, số tầng
+  });
+
+  it('US10 – giá công bố Ninh Bình khu vực 5 (11452/CB-SXD), nhân công, dự phòng 10%', async () => {
+    const kv5 = db.prepare("SELECT id FROM khu_vuc WHERE tinh_ma = 'ninh-binh' AND ten = 'Khu vực 5'").get().id;
+    await goi('PUT', `/cong-trinh/${ctId}`, { khu_vuc_id: kv5, nguon_gia: 'cong_bo', dien_tich_san: 100, so_tang: 3 });
+    const { chiPhi } = (await goi('GET', `/cong-trinh/${ctId}/boc-tach`)).data;
+    const xm = tim(chiPhi.vatTu, 'XM_PCB30');
+    assert.equal(xm.don_gia, 1732); // đồng/kg
+    assert.equal(xm.nguon_don_gia.so_van_ban, '11452/CB-SXD');
+    assert.equal(xm.thanh_tien, 43 * 50 * 1732); // 43 bao
+    assert.equal(tim(chiPhi.vatTu, 'GACH_DAC').thanh_tien, 7262 * 2000);
+    assert.ok(chiPhi.thieuGia.includes('Nước thi công')); // công bố giá không có nước
+    assert.equal(chiPhi.nhanCong.soTien, 1500000 * 100 * 3);
+    assert.equal(chiPhi.duPhong.soTien, Math.round((chiPhi.tienVatTu + chiPhi.nhanCong.soTien) * 0.1));
+    assert.equal(chiPhi.tongCong, chiPhi.tienVatTu + chiPhi.nhanCong.soTien + chiPhi.duPhong.soTien);
+  });
+
+  it('US10 – dùng giá thực tế: lấy giá chủ thầu đã nhập, vật tư chưa nhập thì dùng giá công bố', async () => {
+    // Giả sử chủ thầu chưa nhập giá thực tế của gạch (CSDL tạm của test)
+    db.prepare("DELETE FROM don_gia WHERE loai_gia = 'thuc_te' AND vat_tu_id = (SELECT id FROM vat_tu WHERE ma = 'GACH_DAC')").run();
+    await goi('PUT', `/cong-trinh/${ctId}`, { nguon_gia: 'thuc_te' });
+    const { chiPhi } = (await goi('GET', `/cong-trinh/${ctId}/boc-tach`)).data;
+    const xm = tim(chiPhi.vatTu, 'XM_PCB30');
+    assert.equal(xm.don_gia, 1400); // giá mẫu thực tế 70.000 đ/bao
+    assert.equal(xm.nguon_don_gia.loai_gia, 'thuc_te');
+    const gach = tim(chiPhi.vatTu, 'GACH_DAC');
+    assert.equal(gach.nguon_don_gia.loai_gia, 'cong_bo'); // chưa có giá thực tế → dùng giá công bố
+    assert.equal(gach.don_gia, 2000);
+  });
+
   it('US08 – nhân bản cấu kiện và sao chép cả tầng', async () => {
     assert.equal((await goi('POST', `/cau-kien/${cot}/nhan-ban`)).data.ten, 'Cột C1 (bản sao)');
     const tang2 = await goi('POST', `/hang-muc/${tang1}/sao-chep`, { ten: 'Tầng 2' });

@@ -15,7 +15,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US07 | Tự tính khối lượng và vật tư từng cấu kiện | Must | 8 | 2 | Xong |
 | US08 | Nhân bản cấu kiện, sao chép cả tầng | Should | 3 | 2 | Xong |
 | US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Xong |
-| US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Chưa làm |
+| US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Xong |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Chưa làm |
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Chưa làm |
 | ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web; giao diện responsive vẫn mở được bằng trình duyệt điện thoại |
@@ -117,13 +117,13 @@ Tiêu chí chấp nhận:
 *Là chủ thầu, tôi muốn biết công trình **hết bao nhiêu tiền** và tiền tập trung ở đâu, để báo giá cho khách.*
 
 Tiêu chí chấp nhận:
-- [ ] Đơn giá lấy theo **khu vực** và **nguồn giá** của công trình: giá thực tế của chủ thầu → giá công bố của khu vực → giá "Toàn tỉnh"; lấy giá mới nhất có ngày áp dụng không sau hôm nay
-- [ ] Thành tiền từng vật tư = số cần mua × đơn giá
-- [ ] Vật tư **chưa có giá** được báo rõ, không âm thầm tính là 0
-- [ ] Công trình chưa chọn khu vực thì nhắc chọn khu vực
-- [ ] Tổng chi phí = vật tư + nhân công + dự phòng (`tham_so.DU_PHONG` = 10%); cách tính nhân công chốt khi làm
-- [ ] Biểu đồ tỷ lệ chi phí theo vật tư và theo hạng mục
-- [ ] Test API cho phần tính tiền
+- [x] Đơn giá lấy theo **khu vực** và **nguồn giá** của công trình: giá thực tế của chủ thầu → giá công bố của khu vực → giá "Toàn tỉnh"; lấy giá mới nhất có ngày áp dụng không sau hôm nay
+- [x] Thành tiền từng vật tư = số cần mua × đơn giá
+- [x] Vật tư **chưa có giá** được báo rõ, không âm thầm tính là 0
+- [x] Công trình chưa chọn khu vực thì nhắc chọn khu vực
+- [x] Tổng chi phí = vật tư + nhân công + dự phòng (`tham_so.DU_PHONG` = 10%); nhân công = `tham_so.NHAN_CONG_M2` × diện tích sàn × số tầng
+- [x] Biểu đồ tỷ lệ chi phí theo vật tư và theo hạng mục
+- [x] Test API cho phần tính tiền
 
 ### US11 – Xuất Excel danh sách vật tư
 *Là chủ thầu, tôi muốn tải danh sách vật tư cần mua về Excel để gửi cửa hàng vật liệu.*
