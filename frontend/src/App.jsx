@@ -2,6 +2,7 @@ import { DatabaseOutlined, HomeOutlined, LogoutOutlined } from '@ant-design/icon
 import { Avatar, Dropdown, Menu, Spin } from 'antd';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
+import BaoGia from './pages/BaoGia.jsx';
 import ChiTietCongTrinh from './pages/ChiTietCongTrinh.jsx';
 import DangKy from './pages/DangKy.jsx';
 import DangNhap from './pages/DangNhap.jsx';
@@ -69,6 +70,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<DanhSachCongTrinh />} />
         <Route path="/cong-trinh/:id" element={<ChiTietCongTrinh />} />
+        <Route path="/cong-trinh/:id/bao-gia" element={<BaoGia />} />
         <Route path="/du-lieu-nen" element={<DuLieuNen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

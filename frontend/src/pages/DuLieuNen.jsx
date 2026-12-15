@@ -87,7 +87,7 @@ function TabHeSo() {
   useEffect(() => { tai(); }, [tai]);
 
   return (
-    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+    <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       {!laAdmin && <Typography.Text type="secondary">Số liệu dùng chung, chỉ quản trị viên được sửa. Đơn giá/m² cho từng công trình có thể đổi ngay trong form ước tính nhanh.</Typography.Text>}
       <div>
         <Typography.Title level={5}>Hệ số quy đổi diện tích</Typography.Title>

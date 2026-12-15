@@ -292,3 +292,42 @@ body {
 .bd-nhan { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 13px; color: var(--mau-chu); }
 .bd-ray { height: 10px; background: #f1ede6; border-radius: 0 4px 4px 0; }
 .bd-thanh { height: 100%; min-width: 2px; background: var(--mau-chinh); border-radius: 0 4px 4px 0; }
+
+/* US12 – Trang báo giá: trên màn hình hiện như một tờ giấy A4 */
+.thanh-bao-gia { max-width: 210mm; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.to-bao-gia { max-width: 210mm; margin: 0 auto; padding: 16mm 15mm; background: #fff; color: #000; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12); font-size: 13px; line-height: 1.45;
+  border-top: 4px solid var(--mau-chinh); }
+/* Màu chỉ đặt ở chữ và đường kẻ (luôn được in); nền chỉ là phụ, mất nền khi in vẫn đọc rõ */
+.to-bao-gia h1 { text-align: center; font-size: 18px; margin: 18px 0 14px; color: var(--mau-chinh-dam); }
+.to-bao-gia h2 { font-size: 14px; margin: 16px 0 6px; color: var(--mau-chinh-dam); }
+.bg-dau { display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--mau-chinh); padding-bottom: 8px; }
+.bg-ngay { font-style: italic; }
+.bg-thong-tin td { padding: 2px 8px 2px 0; vertical-align: top; }
+.bg-thong-tin td:first-child { white-space: nowrap; }
+.bg-bang { width: 100%; border-collapse: collapse; }
+.bg-bang th, .bg-bang td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+.bg-bang th { background: #f5e6d3; color: var(--mau-chinh-dam); }
+.bg-bang .so { text-align: right; white-space: nowrap; }
+.bg-bang .giua { text-align: center; }
+.bg-bang .nho { font-size: 11px; }
+.bg-bang .dam td { font-weight: bold; }
+.bg-bang .tong td { font-size: 14px; background: #f5e6d3; color: var(--mau-chinh-dam); }
+.bg-chu { margin: 8px 0 0; }
+.bg-chu i { color: var(--mau-chinh-dam); }
+.bg-ghi-chu { margin: 0; padding-left: 18px; }
+.bg-ky { display: flex; justify-content: space-around; text-align: center; margin-top: 24px; }
+.bg-ten-ky { margin-top: 64px; font-weight: bold; }
+
+/* US12 – Bản in: chỉ áp dụng khi bấm In (Ctrl+P) hoặc "Lưu dưới dạng PDF" */
+@page { size: A4; margin: 12mm; }
+@media print {
+  .dau-trang, .khong-in, .ant-message { display: none !important; } /* ẩn menu, nút, cảnh báo, thông báo */
+  body, .trang { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .to-bao-gia { max-width: none; margin: 0; padding: 0; box-shadow: none; border-top: none;
+    font-size: 12px; print-color-adjust: exact; -webkit-print-color-adjust: exact; } /* chữ nhỏ hơn chút; xin in cả màu nền nhạt */
+  .to-bao-gia h1 { margin: 12px 0 10px; }
+  .bg-ten-ky { margin-top: 48px; }
+  .bg-bang thead { display: table-header-group; } /* bảng dài sang trang 2 thì lặp lại tiêu đề cột */
+  .bg-bang tr, .bg-chu, .bg-ky { break-inside: avoid; } /* không cắt đôi một dòng, phần ký tên */
+  .to-bao-gia h2 { break-after: avoid; } /* không để tiêu đề mục nằm cuối trang, bảng sang trang sau */
+}

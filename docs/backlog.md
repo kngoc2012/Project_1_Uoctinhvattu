@@ -17,7 +17,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US09 | Tổng hợp vật tư có hao hụt | Must | 5 | 3 | Xong |
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Xong |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Xong |
-| US12 | Xuất PDF báo giá | Should | 3 | 3 | Chưa làm |
+| US12 | Xuất PDF báo giá | Should | 3 | 3 | Xong |
 | ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web; giao diện responsive vẫn mở được bằng trình duyệt điện thoại |
 | US14 | So sánh ước tính nhanh với tính chi tiết | Could | 3 | 4 | Chưa làm |
 | US15 | Nhập vật tư đã mua, cảnh báo vượt dự trù | Could | 5 | 4 | Chưa làm |
@@ -138,13 +138,13 @@ Tiêu chí chấp nhận:
 *Là chủ thầu, tôi muốn có bản báo giá PDF để gửi khách.*
 
 Tiêu chí chấp nhận:
-- [ ] Nút "Báo giá PDF" mở bản in gồm: thông tin công trình, chủ nhà, khu vực, ngày lập; bảng chi phí; nhân công, dự phòng, tổng tiền (có số tiền bằng chữ)
-- [ ] Bản in ẩn menu, nút bấm; vừa khổ A4; tiếng Việt đúng
-- [ ] Lưu thành PDF bằng chức năng In của trình duyệt
+- [x] Nút "Báo giá PDF" mở bản in gồm: thông tin công trình, chủ nhà, khu vực, ngày lập; bảng chi phí; nhân công, dự phòng, tổng tiền (có số tiền bằng chữ)
+- [x] Bản in ẩn menu, nút bấm; vừa khổ A4; tiếng Việt đúng
+- [x] Lưu thành PDF bằng chức năng In của trình duyệt
 
 ### Kết thúc Sprint
-- [ ] Toàn bộ test đạt, build frontend thành công
-- [ ] Cập nhật bảng Product Backlog, gộp `sprint-3` vào `main`, đẩy lên GitHub
+- [x] Toàn bộ test đạt, build frontend thành công
+- [x] Cập nhật bảng Product Backlog, gộp `sprint-3` vào `main`, đẩy lên GitHub
 
 **Sprint Review:** cho chủ thầu xem báo giá của một công trình thật.
 
