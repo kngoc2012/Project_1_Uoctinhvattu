@@ -67,5 +67,5 @@ Mở http://localhost:5173, đăng ký tài khoản (tài khoản đầu tiên l
 | Sprint 0 | Khảo sát, thiết kế CSDL, dữ liệu nền | Xong |
 | Sprint 1 | Nền tảng + ước tính nhanh | Xong, chờ chủ thầu dùng thử |
 | Sprint 2 | Tính chi tiết theo cấu kiện | Xong, chờ chủ thầu dùng thử |
-| Sprint 3 | Tổng hợp vật tư, chi phí, xuất file, PWA | Chưa bắt đầu |
+| Sprint 3 | Tổng hợp vật tư (hao hụt), chi phí, xuất Excel và báo giá PDF | Xong |
 | Sprint 4 | Kiểm chứng, hoàn thiện | Chưa bắt đầu |

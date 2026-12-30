@@ -1,20 +1,25 @@
-import { DatabaseOutlined, HomeOutlined, LogoutOutlined } from '@ant-design/icons';
+import { DatabaseOutlined, HomeOutlined, LogoutOutlined, TeamOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Dropdown, Menu, Spin } from 'antd';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { useAuth } from './auth.jsx';
+import { useAuth, useLaAdmin } from './auth.jsx';
 import BaoGia from './pages/BaoGia.jsx';
 import ChiTietCongTrinh from './pages/ChiTietCongTrinh.jsx';
 import DangKy from './pages/DangKy.jsx';
 import DangNhap from './pages/DangNhap.jsx';
 import DanhSachCongTrinh from './pages/DanhSachCongTrinh.jsx';
+import DoiMatKhauTam from './pages/DoiMatKhauTam.jsx';
 import DuLieuNen from './pages/DuLieuNen.jsx';
+import QuanLyTaiKhoan from './pages/QuanLyTaiKhoan.jsx';
+import TaiKhoanCuaToi from './pages/TaiKhoanCuaToi.jsx';
 
 const chuCaiDau = (ten) => ten.trim().split(/\s+/).at(-1)?.[0]?.toUpperCase() ?? '?';
 
 function KhungApp({ children }) {
   const { nguoiDung, dangXuat } = useAuth();
+  const laAdmin = useLaAdmin();
   const { pathname } = useLocation();
-  const mucChon = pathname.startsWith('/du-lieu-nen') ? 'du-lieu-nen' : 'cong-trinh';
+  // Trang "Tài khoản của tôi" mở từ ảnh đại diện nên không thuộc mục nào trên thanh menu
+  const mucChon = { '/du-lieu-nen': 'du-lieu-nen', '/tai-khoan': 'tai-khoan', '/tai-khoan-cua-toi': '' }[pathname] ?? 'cong-trinh';
 
   return (
     <>
@@ -29,6 +34,7 @@ function KhungApp({ children }) {
           items={[
             { key: 'cong-trinh', icon: <HomeOutlined />, label: <Link to="/">Công trình</Link> },
             { key: 'du-lieu-nen', icon: <DatabaseOutlined />, label: <Link to="/du-lieu-nen">Dữ liệu nền</Link> },
+            ...(laAdmin ? [{ key: 'tai-khoan', icon: <TeamOutlined />, label: <Link to="/tai-khoan">Tài khoản</Link> }] : []),
           ]}
         />
         <Dropdown
@@ -37,6 +43,7 @@ function KhungApp({ children }) {
             items: [
               { key: 'ten', label: <><b>{nguoiDung.ho_ten}</b>{nguoiDung.vai_tro === 'admin' ? ' (quản trị viên)' : ''}<br />{nguoiDung.email}</>, disabled: true },
               { type: 'divider' },
+              { key: 'tai-khoan', icon: <UserOutlined />, label: <Link to="/tai-khoan-cua-toi">Tài khoản của tôi</Link> },
               { key: 'thoat', icon: <LogoutOutlined />, label: 'Đăng xuất', onClick: dangXuat },
             ],
           }}
@@ -53,6 +60,7 @@ function KhungApp({ children }) {
 
 export default function App() {
   const { nguoiDung, dangTai } = useAuth();
+  const laAdmin = useLaAdmin();
 
   if (dangTai) return <Spin fullscreen />;
   if (!nguoiDung) {
@@ -65,6 +73,9 @@ export default function App() {
     );
   }
 
+  // US16: đang dùng mật khẩu tạm thì mở trang nào cũng về trang đổi mật khẩu
+  if (nguoiDung.phai_doi_mat_khau) return <DoiMatKhauTam />;
+
   return (
     <KhungApp>
       <Routes>
@@ -72,6 +83,8 @@ export default function App() {
         <Route path="/cong-trinh/:id" element={<ChiTietCongTrinh />} />
         <Route path="/cong-trinh/:id/bao-gia" element={<BaoGia />} />
         <Route path="/du-lieu-nen" element={<DuLieuNen />} />
+        {laAdmin && <Route path="/tai-khoan" element={<QuanLyTaiKhoan />} />}
+        <Route path="/tai-khoan-cua-toi" element={<TaiKhoanCuaToi />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </KhungApp>

@@ -1,4 +1,4 @@
-// Bố cục chung cho trang đăng nhập / đăng ký:
+// Bố cục chung cho trang đăng nhập / đăng ký / đổi mật khẩu tạm:
 // máy tính chia đôi (form + khung khẩu hiệu), điện thoại một cột (ẩn khung khẩu hiệu)
 import { ArrowRightOutlined, CalculatorOutlined, FileExcelOutlined, ProfileOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
@@ -13,10 +13,11 @@ const TINH_NANG = [
 export default function KhungXacThuc({ cheDo, children }) {
   const dieuHuong = useNavigate();
   const laDangKy = cheDo === 'dang-ky';
+  const laDoiMatKhau = cheDo === 'doi-mat-khau'; // đã đăng nhập rồi nên không có nút chuyển trang
 
   return (
     <div className="xt-nen">
-      <div className={`xt-khung ${cheDo}`}>
+      <div className={`xt-khung ${laDangKy ? 'dang-ky' : 'dang-nhap'}`}>
         <div className="xt-form" key={cheDo}>
           <div className="logo" style={{ marginBottom: 28 }}>
             <img src="/icon.svg" alt="" width={36} height={36} />
@@ -45,9 +46,11 @@ export default function KhungXacThuc({ cheDo, children }) {
               <li key={t.ten}><span className="bieu-tuong">{t.icon}</span>{t.ten}</li>
             ))}
           </ul>
-          <Button size="large" className="xt-nut-vien" onClick={() => dieuHuong(laDangKy ? '/dang-nhap' : '/dang-ky')}>
-            {laDangKy ? 'Đăng nhập' : 'Tạo tài khoản'} <ArrowRightOutlined />
-          </Button>
+          {!laDoiMatKhau && (
+            <Button size="large" className="xt-nut-vien" onClick={() => dieuHuong(laDangKy ? '/dang-nhap' : '/dang-ky')}>
+              {laDangKy ? 'Đăng nhập' : 'Tạo tài khoản'} <ArrowRightOutlined />
+            </Button>
+          )}
         </aside>
       </div>
     </div>

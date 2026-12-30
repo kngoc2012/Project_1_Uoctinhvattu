@@ -8,7 +8,10 @@ export function authRoutes(db) {
 
   r.post('/dang-ky', (req, res) => res.status(201).json(sv.dangKy(req.body)));
   r.post('/dang-nhap', (req, res) => res.json(sv.dangNhap(req.body)));
-  r.get('/toi', yeuCauDangNhap, (req, res) => res.json(sv.layThongTin(req.nguoiDung.id)));
+  const dangNhap = yeuCauDangNhap(db);
+  r.get('/toi', dangNhap, (req, res) => res.json(sv.layThongTin(req.nguoiDung.id)));
+  r.put('/toi', dangNhap, (req, res) => res.json(sv.suaThongTin(req.nguoiDung.id, req.body)));
+  r.put('/mat-khau', dangNhap, (req, res) => res.json(sv.doiMatKhau(req.nguoiDung.id, req.body)));
 
   return r;
 }

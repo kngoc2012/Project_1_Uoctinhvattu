@@ -33,7 +33,10 @@ CREATE TABLE IF NOT EXISTS nguoi_dung (
   tinh_thanh    TEXT,
   mat_khau_hash TEXT NOT NULL,
   vai_tro       TEXT NOT NULL DEFAULT 'chu_thau' CHECK (vai_tro IN ('admin', 'chu_thau')),
-  tao_luc       TEXT NOT NULL DEFAULT (datetime('now'))
+  tao_luc       TEXT NOT NULL DEFAULT (datetime('now')),
+  -- US16: thêm cột ở đây thì thêm cả vào nangCapCsdl() trong src/db.js, để CSDL đang dùng cũng có
+  phien_ban_token   INTEGER NOT NULL DEFAULT 0, -- tăng 1 mỗi lần đổi mật khẩu, token cũ hết hiệu lực
+  phai_doi_mat_khau INTEGER NOT NULL DEFAULT 0  -- 1: đang dùng mật khẩu tạm do admin đặt lại
 );
 
 -- R1: diện tích sàn > 0 và <= 1000 m2, số tầng 1-5

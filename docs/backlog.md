@@ -18,9 +18,10 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US10 | Tổng chi phí và biểu đồ tỷ lệ | Must | 5 | 3 | Xong |
 | US11 | Xuất Excel danh sách vật tư | Should | 3 | 3 | Xong |
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Xong |
-| ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web; giao diện responsive vẫn mở được bằng trình duyệt điện thoại |
-| US14 | So sánh ước tính nhanh với tính chi tiết | Could | 3 | 4 | Chưa làm |
+| ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web trên máy tính |
+| ~~US14~~ | ~~So sánh ước tính nhanh với tính chi tiết~~ | – | – | – | **Bỏ khỏi phạm vi** (30/12/2026) |
 | US15 | Nhập vật tư đã mua, cảnh báo vượt dự trù | Could | 5 | 4 | Chưa làm |
+| US16 | Quên mật khẩu: admin đặt lại, người dùng tự đổi mật khẩu | Should | 3 | 4 | Xong |
 
 ## Sprint 0 – Hiểu nghiệp vụ, chuẩn bị dữ liệu
 
@@ -144,8 +145,43 @@ Tiêu chí chấp nhận:
 
 ### Kết thúc Sprint
 - [x] Toàn bộ test đạt, build frontend thành công
-- [x] Cập nhật bảng Product Backlog, gộp `sprint-3` vào `main`, đẩy lên GitHub
+- [ ] Cập nhật bảng Product Backlog, gộp `sprint-3` vào `main`, đẩy lên GitHub
 
 **Sprint Review:** cho chủ thầu xem báo giá của một công trình thật.
 
 **Retrospective:** _(ghi sau khi kết thúc Sprint)_
+
+## Sprint 4 – Theo dõi mua vật tư, tài khoản, kiểm chứng
+
+**Mục tiêu:** theo dõi vật tư đã mua so với dự trù khi thi công; xử lý được việc quên mật khẩu; kiểm chứng kết quả với công trình thật.
+
+**Thay đổi phạm vi (30/12/2026):** bỏ US14, thêm US16.
+
+### US16 – Quên mật khẩu, đổi mật khẩu
+*Là người dùng quên mật khẩu, tôi muốn nhờ quản trị viên đặt lại để vào lại được tài khoản mà không mất dữ liệu công trình.*
+
+Tiêu chí chấp nhận:
+- [x] Admin có trang danh sách tài khoản (họ tên, email, số điện thoại, vai trò) và nút "Đặt lại mật khẩu"; chủ thầu không vào được
+- [x] Đặt lại thì máy chủ tạo mật khẩu tạm ngẫu nhiên, chỉ hiện một lần cho admin để admin tự báo cho người dùng (app không gửi email, tin nhắn); CSDL chỉ lưu bản đã băm
+- [x] Đăng nhập bằng mật khẩu tạm thì bắt buộc đổi mật khẩu mới trước khi dùng tiếp
+- [x] Người dùng tự đổi mật khẩu được trong menu tài khoản, phải nhập đúng mật khẩu cũ
+- [x] Trang "Tài khoản của tôi": sửa được họ tên, số điện thoại, email, tỉnh thành; số điện thoại và email không được trùng tài khoản khác
+- [x] Đổi hoặc đặt lại mật khẩu thì các phiên đăng nhập cũ hết hiệu lực
+- [x] Nâng cấp CSDL đang dùng mà không mất dữ liệu; có test API
+
+### US15 – Nhập vật tư đã mua, cảnh báo vượt dự trù
+*Là chủ thầu đang thi công, tôi muốn ghi lại vật tư đã mua để biết đã mua bao nhiêu so với dự trù và phát hiện sớm khi vượt.*
+
+Tiêu chí chấp nhận:
+- [ ] Công trình "Đang thi công" ghi được từng lần mua: vật tư, số lượng theo đơn vị mua (bao, viên…), đơn giá, ngày mua, ghi chú; sửa, xóa được
+- [ ] Bảng so sánh từng vật tư: dự trù, đã mua, còn lại, phần trăm
+- [ ] Cảnh báo khi đã mua vượt dự trù, ghi rõ vượt bao nhiêu
+- [ ] Tổng tiền đã mua so với tiền vật tư dự trù
+- [ ] Công trình hoàn thành hoặc lưu trữ thì chỉ được xem (R7); có test API
+
+### Kiểm chứng
+- [ ] Nhập một công trình thật của chủ thầu, so kết quả với vật tư đã mua thực tế
+
+### Kết thúc Sprint
+- [ ] Toàn bộ test đạt, build frontend thành công
+- [ ] Cập nhật bảng Product Backlog, gộp `sprint-4` vào `main`, đẩy lên GitHub

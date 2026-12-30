@@ -46,7 +46,7 @@ export default function DangNhap() {
           </Form.Item>
           <a onClick={() => modal.info({
             title: 'Quên mật khẩu',
-            content: 'Chức năng đặt lại mật khẩu qua email sẽ có ở bản sau. Hiện tại hãy liên hệ người quản trị (tài khoản đăng ký đầu tiên) để được hỗ trợ.',
+            content: 'Hãy liên hệ người quản trị để được cấp mật khẩu tạm. Đăng nhập bằng mật khẩu tạm xong, bạn sẽ đặt mật khẩu mới của riêng mình.',
             okText: 'Đã hiểu',
           })}>Quên mật khẩu?</a>
         </div>

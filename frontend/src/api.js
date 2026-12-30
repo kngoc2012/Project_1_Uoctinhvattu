@@ -10,6 +10,15 @@ export function layToken() {
   }
 }
 
+// Token đang được ghi nhớ lâu dài hay chỉ tới khi đóng trình duyệt
+export function dangGhiNho() {
+  try {
+    return localStorage.getItem(KHOA_TOKEN) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function luuToken(token, ghiNho = true) {
   try {
     localStorage.removeItem(KHOA_TOKEN);

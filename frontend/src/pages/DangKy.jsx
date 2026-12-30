@@ -8,8 +8,8 @@ import { hienLoi } from '../dinhDang.js';
 import { hienMatKhau } from './DangNhap.jsx';
 
 // Khớp với kiểm tra ở backend (authService)
-const SO_DIEN_THOAI = /^(0|\+84)\d{9}$/;
-const MAT_KHAU = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+export const SO_DIEN_THOAI = /^(0|\+84)\d{9}$/;
+export const MAT_KHAU = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
 export default function DangKy() {
   const { dangKy } = useAuth();
