@@ -5,15 +5,13 @@ import dayjs from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { useLaAdmin } from '../auth.jsx';
-import { dinhDangTien, hienLoi, thongBao } from '../dinhDang.js';
+import { dinhDangNhap, dinhDangTien, docSoNhap, hienLoi, thongBao } from '../dinhDang.js';
 import { TEN_NGUON_GIA, duongDanKhuVuc, hienGoiY, useKhuVuc } from '../khuVuc.js';
 import ChonKhuVuc from './ChonKhuVuc.jsx';
 import OSo from './OSo.jsx';
 
 const KHOA_KHU_VUC = 'uoc-tinh-khu-vuc-gia';
 const TEN_LOAI_GIA = { cong_bo: 'Công bố', thuc_te: 'Thực tế' };
-const dinhDangNhap = (v) => (v ? Number(v).toLocaleString('vi-VN') : '');
-const docSoNhap = (v) => v.replace(/\D/g, '');
 
 function nhoKhuVuc(id) {
   try {

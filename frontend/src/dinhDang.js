@@ -5,6 +5,15 @@ const so = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
 export const dinhDangSo = (v) => (v == null ? '—' : so.format(v));
 export const dinhDangTien = (v) => (v == null ? '—' : `${so.format(Math.round(v))} đ`);
 
+// Đơn vị lưu trong CSDL viết không dấu (vien, m3) -> hiển thị cho dễ đọc
+const TEN_DON_VI = { vien: 'viên', lit: 'lít', m3: 'm³', m2: 'm²' };
+export const donVi = (dv) => TEN_DON_VI[dv] ?? dv;
+export const soVaDonVi = (v, dv) => `${dinhDangSo(v)} ${donVi(dv)}`;
+
+// Ô nhập tiền: hiện dấu chấm hàng nghìn khi gõ, đọc lại chỉ lấy chữ số
+export const dinhDangNhap = (v) => (v ? Number(v).toLocaleString('vi-VN') : '');
+export const docSoNhap = (v) => v.replace(/\D/g, '');
+
 // 1.600.000.000 -> "1,6 tỷ"
 export function tienRutGon(v) {
   if (v == null) return '—';

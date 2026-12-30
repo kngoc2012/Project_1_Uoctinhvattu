@@ -7,6 +7,7 @@ import { api } from '../api.js';
 import FormCongTrinh, { duLieuGui } from '../components/FormCongTrinh.jsx';
 import BocTach from '../components/BocTach.jsx';
 import UocTinhNhanh from '../components/UocTinhNhanh.jsx';
+import VatTuDaMua from '../components/VatTuDaMua.jsx';
 import { hienGoiY } from '../khuVuc.js';
 import { NUT_CHUYEN, TRANG_THAI, chiDuocXem, hienLoi, thongBao } from '../dinhDang.js';
 
@@ -90,6 +91,8 @@ export default function ChiTietCongTrinh() {
             ),
           },
           { key: 'chi-tiet', label: 'Chi tiết theo cấu kiện', children: <BocTach congTrinh={ct} chiXem={xemThoi} /> },
+          // destroyOnHidden: mỗi lần mở tab là tải lại, vì dự trù thay đổi khi sửa cấu kiện ở tab bên cạnh
+          { key: 'da-mua', label: 'Vật tư đã mua', destroyOnHidden: true, children: <VatTuDaMua congTrinh={ct} /> },
         ]}
       />
     </>

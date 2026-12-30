@@ -20,7 +20,7 @@ Cập nhật cột **Trạng thái** mỗi khi xong một User Story. Chi tiết
 | US12 | Xuất PDF báo giá | Should | 3 | 3 | Xong |
 | ~~US13~~ | ~~Cài app (PWA) lên điện thoại~~ | – | – | – | **Bỏ khỏi phạm vi** (13/12/2026): chỉ làm ứng dụng web trên máy tính |
 | ~~US14~~ | ~~So sánh ước tính nhanh với tính chi tiết~~ | – | – | – | **Bỏ khỏi phạm vi** (30/12/2026) |
-| US15 | Nhập vật tư đã mua, cảnh báo vượt dự trù | Could | 5 | 4 | Chưa làm |
+| US15 | Nhập vật tư đã mua, cảnh báo vượt dự trù | Could | 5 | 4 | Xong |
 | US16 | Quên mật khẩu: admin đặt lại, người dùng tự đổi mật khẩu | Should | 3 | 4 | Xong |
 
 ## Sprint 0 – Hiểu nghiệp vụ, chuẩn bị dữ liệu
@@ -173,11 +173,11 @@ Tiêu chí chấp nhận:
 *Là chủ thầu đang thi công, tôi muốn ghi lại vật tư đã mua để biết đã mua bao nhiêu so với dự trù và phát hiện sớm khi vượt.*
 
 Tiêu chí chấp nhận:
-- [ ] Công trình "Đang thi công" ghi được từng lần mua: vật tư, số lượng theo đơn vị mua (bao, viên…), đơn giá, ngày mua, ghi chú; sửa, xóa được
-- [ ] Bảng so sánh từng vật tư: dự trù, đã mua, còn lại, phần trăm
-- [ ] Cảnh báo khi đã mua vượt dự trù, ghi rõ vượt bao nhiêu
-- [ ] Tổng tiền đã mua so với tiền vật tư dự trù
-- [ ] Công trình hoàn thành hoặc lưu trữ thì chỉ được xem (R7); có test API
+- [x] Công trình "Đang thi công" ghi được từng lần mua: vật tư, số lượng theo đơn vị mua (bao, viên…), đơn giá, ngày mua, ghi chú; sửa, xóa được
+- [x] Bảng so sánh từng vật tư: dự trù, đã mua, còn lại, phần trăm
+- [x] Cảnh báo khi đã mua vượt dự trù, ghi rõ vượt bao nhiêu
+- [x] Tổng tiền đã mua so với tiền vật tư dự trù
+- [x] Công trình hoàn thành hoặc lưu trữ thì chỉ được xem (R7); có test API
 
 ### Kiểm chứng
 - [ ] Nhập một công trình thật của chủ thầu, so kết quả với vật tư đã mua thực tế

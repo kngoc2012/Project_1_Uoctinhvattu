@@ -4,15 +4,10 @@ import { Alert, App, Button, Card, Col, Empty, Form, Input, Modal, Popconfirm, R
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, taiFile } from '../api.js';
-import { dinhDangSo, dinhDangTien, hienLoi, thongBao } from '../dinhDang.js';
+import { dinhDangTien, donVi, hienLoi, soVaDonVi, thongBao } from '../dinhDang.js';
 import FormCauKien, { CAU_HINH, moTaKichThuoc, sangForm } from './FormCauKien.jsx';
 import BieuDoChiPhi from './BieuDoChiPhi.jsx';
 import TheChiPhi from './TheChiPhi.jsx';
-
-// Đơn vị lưu trong CSDL viết không dấu (vien, m3) -> hiển thị cho dễ đọc
-const TEN_DON_VI = { vien: 'viên', lit: 'lít', m3: 'm³', m2: 'm²' };
-const donVi = (dv) => TEN_DON_VI[dv] ?? dv;
-const soVaDonVi = (so, dv) => `${dinhDangSo(so)} ${donVi(dv)}`;
 
 // US09: số theo định mức, phần hao hụt và số lượng cần mua (đã quy ra bao, viên…)
 const cotVatTu = [

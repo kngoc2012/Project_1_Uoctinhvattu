@@ -168,6 +168,19 @@ CREATE TABLE IF NOT EXISTS tham_so (
   nguon   TEXT
 );
 
+-- US15: mỗi dòng là một lần mua vật tư khi đang thi công; so với dự trù tính từ bóc tách nên không lưu dự trù
+CREATE TABLE IF NOT EXISTS lan_mua (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  cong_trinh_id INTEGER NOT NULL REFERENCES cong_trinh(id) ON DELETE CASCADE,
+  vat_tu_id     INTEGER NOT NULL REFERENCES vat_tu(id),
+  so_luong      REAL NOT NULL CHECK (so_luong > 0),  -- theo đơn vị mua (bao, viên, m3...)
+  don_gia       REAL NOT NULL CHECK (don_gia >= 0),  -- đồng / đơn vị mua
+  ngay_mua      TEXT NOT NULL,                       -- YYYY-MM-DD
+  ghi_chu       TEXT,
+  tao_luc       TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_lan_mua_cong_trinh ON lan_mua(cong_trinh_id);
 CREATE INDEX IF NOT EXISTS idx_cong_trinh_nguoi_dung ON cong_trinh(nguoi_dung_id);
 CREATE INDEX IF NOT EXISTS idx_hang_muc_cong_trinh ON hang_muc(cong_trinh_id);
 CREATE INDEX IF NOT EXISTS idx_cau_kien_hang_muc ON cau_kien(hang_muc_id);
